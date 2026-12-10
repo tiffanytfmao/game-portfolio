@@ -20,13 +20,12 @@ const WORK_GROUPS = [
     label: 'UI/UX',
     projects: [
       { id: 'cocoon',       label: 'Cocoon', star: true },
-      { id: 'creativemode', label: 'YC Redesign' },
-      { id: 'tintura',      label: 'Tintura' },
     ],
   },
   {
     label: 'Games',
     projects: [
+      { id: 'hideandsqueak', label: 'Hide & Squeak', star: true },
       { id: 'wonder', label: 'Wonder Workshop', star: true },
       { id: 'graft',  label: 'Graft!' },
     ],

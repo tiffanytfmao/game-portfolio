@@ -11,6 +11,16 @@ import { scrollToId } from '../utils/scroll'
 // both featured and a game; Palbits is both a game and physical-digital.
 const PROJECTS = [
   {
+    id: 'hideandsqueak',
+    title: 'Hide & Squeak',
+    description: 'How can a cooperative game support communication between deaf, hard of hearing, and hearing players through its core mechanics?',
+    tags: ['Game Design', 'Accessibility', 'Research', 'Multiplayer'],
+    image: asset('hide and squeak assets/thumb.jpg'),
+    rotate: -1.0,
+    featured: true,
+    categories: ['games'],
+  },
+  {
     id: 'wonder',
     title: 'Wonder Workshop',
     description: 'Designing a cozy game for children about the slow joy of crafting things by hand.',
@@ -43,25 +53,6 @@ const PROJECTS = [
     image: asset('graft assets/title-menu.png'),
     rotate: 1.0,
     categories: ['games'],
-  },
-  {
-    id: 'creativemode',
-    title: 'YC Redesign',
-    description: 'Rethinking how a YC-backed platform surfaces its best community creations.',
-    tags: ['UX/UI', 'Discovery', 'SEO Strategy', 'Startup'],
-    image: asset('creativemode assets/thumb.png'),
-    rotate: -1.0,
-    featured: true,
-    categories: ['product'],
-  },
-  {
-    id: 'tintura',
-    title: 'Tintura',
-    description: 'A diary that remembers moments by their colors — spec to shipped in two days.',
-    tags: ['UX/UI', 'Web App', 'AI-Assisted'],
-    image: asset('tintura assets/thumb.png'),
-    rotate: 1.0,
-    categories: ['product'],
   },
   {
     id: 'berky',

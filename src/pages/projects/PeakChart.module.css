@@ -1,0 +1,99 @@
+/* PEAK session chart. Text uses the case study font and sizes. */
+
+.chart {
+  margin: 28px 0 36px;
+  font-family: var(--cs-sans);
+  color: var(--cs-ink);
+}
+
+.title {
+  font-size: var(--cs-h2);
+  font-weight: var(--weight-medium);
+  margin: 0 0 12px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0 6px;
+}
+
+.icon {
+  width: min(120px, 80%);
+  height: auto;
+}
+
+.plot {
+  position: relative;
+  height: 170px;
+  margin-top: 4px;
+}
+
+.lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.point {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  /* centre the dot on the point: score sits above, note below */
+  transform: translateY(calc(-1 * (var(--score-h) + 14px)));
+  --score-h: 40px;
+}
+
+.score {
+  height: var(--score-h);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: var(--score-h);
+  color: #6B5B95;
+}
+
+.dot {
+  width: 28px;
+  height: 28px;
+}
+
+.note {
+  font-size: var(--cs-text);
+  font-weight: 300;
+  color: var(--cs-body);
+  margin-top: 6px;
+  line-height: 1.35;
+  padding: 0 4px;
+}
+
+.rule {
+  display: block;
+  width: 100%;
+  height: 6px;
+  margin: 18px 0 14px;
+  overflow: visible;
+}
+
+.round {
+  font-size: var(--cs-h2);
+  font-weight: 700;
+}
+
+.audio {
+  font-size: var(--cs-text);
+  font-weight: 300;
+  color: var(--cs-body);
+  line-height: 1.35;
+  margin-top: 4px;
+}

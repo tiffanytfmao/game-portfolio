@@ -9,22 +9,13 @@ import styles from './NextCaseStudy.module.css'
 // Kept in sync with the Featured Work grid.
 const PROJECTS = [
   {
-    id: 'tintura',
-    title: 'Tintura',
-    description: 'A diary that remembers moments by their colors — spec to shipped in two days.',
-    tags: ['UX/UI', 'Web App', 'AI-Assisted'],
-    accent: '#A8564B',
-    accentLight: '#F1DED0',
-    image: asset('tintura assets/thumb.png'),
-  },
-  {
-    id: 'creativemode',
-    title: 'YC Redesign',
-    description: 'Rethinking how a YC-backed platform surfaces its best community creations.',
-    tags: ['UX/UI', 'Discovery', 'SEO Strategy', 'Startup'],
-    accent: '#2F5D45',
-    accentLight: '#D5E8DC',
-    image: asset('creativemode assets/thumb.png'),
+    id: 'hideandsqueak',
+    title: 'Hide & Squeak',
+    description: 'How can a cooperative game support communication between deaf, hard of hearing, and hearing players through its core mechanics?',
+    tags: ['Game Design', 'Accessibility', 'Research'],
+    accent: '#6B5B95',
+    accentLight: '#E6E0F0',
+    image: asset('hide and squeak assets/thumb.jpg'),
   },
   {
     id: 'wonder',

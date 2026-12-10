@@ -4,29 +4,12 @@ import WonderWorkshop from './WonderWorkshop'
 import Cocoon from './Cocoon'
 import Palbits from './Palbits'
 import Berky from './Berky'
-import Tintura from './Tintura'
-import CreativeMode from './CreativeMode'
+import HideAndSqueak from './HideAndSqueak'
 import Nudge from './Nudge'
 import Graft from './Graft'
 import styles from './ProjectCaseStudy.module.css'
 
 const PROJECT_META = {
-  creativemode: {
-    title: 'YC Redesign',
-    subtitle: 'UX/UI · Discovery · YC Startup',
-    accent: '#2F7D53',
-    accentLight: '#D8EFDE',
-    year: '2025',
-    blurb: 'Redesigning discovery for a YC-backed platform where anyone can turn a text prompt into a Minecraft mod.',
-  },
-  tintura: {
-    title: 'Tintura',
-    subtitle: 'UX/UI · Web App · AI-Assisted Build',
-    accent: '#A8564B',
-    accentLight: '#F1DED0',
-    year: '2026',
-    blurb: 'A diary that remembers moments by their colors, taken from written spec to deployed product in two days.',
-  },
   wonder: {
     title: 'Wonder Workshop',
     subtitle: 'Game Design · UX/UI · Research · Children',
@@ -67,8 +50,7 @@ export default function ProjectCaseStudy() {
   if (id === 'cocoon') return <Cocoon />
   if (id === 'palbits') return <Palbits />
   if (id === 'berky') return <Berky />
-  if (id === 'tintura') return <Tintura />
-  if (id === 'creativemode') return <CreativeMode />
+  if (id === 'hideandsqueak') return <HideAndSqueak />
   if (id === 'nudge') return <Nudge />
   if (id === 'graft') return <Graft />
   const meta = PROJECT_META[id] ?? {

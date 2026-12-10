@@ -25,10 +25,38 @@ const SECTIONS = [
 
 const META = [
   { label: 'When',    value: 'Fall 2026' },
-  { label: 'Role',    value: 'MDes thesis · research, game design, art and UI' },
+  { label: 'Role',    value: 'Product designer, MDes thesis' },
   { label: 'Advisor', value: 'Yoon Bahk' },
   { label: 'Built',   value: 'Web game, built with an AI coding agent' },
 ]
+
+const SCOPE = [
+  ['Research', 'Survey of 12 co-op players, a PEAK session, 2 practitioner interviews'],
+  ['Design', 'Game design, UX and UI, art, four playtest rounds'],
+  ['Result', 'A playable web game and seven guidelines. All groups said they found it fun and would play again.'],
+]
+
+/* Small pieces of game art beside section headings. Decorative only. */
+const DECO = {
+  terms:      ['person-1.png'],
+  why:        ['monster-wandering.png'],
+  survey:     ['person-2.png'],
+  peak:       ['monster-listening.png'],
+  game:       ['person-4.png', 'key.png'],
+  playtests:  ['person-3.png', 'revive-charm.png'],
+  guidelines: ['monster-coming-toward-sound.png'],
+  next:       ['person-5.png', 'monster-asleep.png'],
+}
+
+function Deco({ id }) {
+  return (
+    <div className={h.deco} aria-hidden="true">
+      {DECO[id].map((src) => (
+        <img key={src} src={`${BASE}/${src}`} alt="" loading="lazy" className={src.startsWith('person') ? h.decoPerson : src.startsWith('monster') ? h.decoMonster : h.decoItem} />
+      ))}
+    </div>
+  )
+}
 
 const TERMS = [
   ['Friendslop', 'Relatively simple co-op games where the majority of the entertainment comes from the group dynamics and improvisation of the players themselves (Wood, 2025).'],
@@ -85,19 +113,20 @@ const GUIDELINES = [
   {
     text: 'All methods of communication should have the same impact in game and take similar effort.',
     body: 'A typed line makes the same glow as a spoken one, and pings and emotes take one click or drag while you keep moving.',
-    images: [{ src: 'g5-emote-wheel.jpg', alt: 'The emote wheel open around a player: haha, here, a question mark, run and wait, one per direction, with here picked' }],
+    images: [{ src: 'g5-emote-wheel.jpg', alt: 'The emote wheel open around a player: haha, here, a question mark, run and wait, one per direction' }],
   },
   {
     text: 'Succeeding does not depend on speaking, and time-sensitive information should not rely on speech alone.',
     body: null,
-    images: [{ src: 'g6-edge-marker.jpg', alt: 'Two players beside a hiding spot while a marker at the edge of the screen shows where the monster is' }],
+    images: [{ src: 'g6-monster-following.jpg', alt: 'A full round screen: the monster follows two players through a hallway with a marker over it, the Settings button at the top, the minimap and the sound controls at the bottom' }],
   },
   {
+    stack: true,
     text: 'Allow each player to set volume by source, mono or stereo, and how sensitive the game is to their voice.',
     body: 'People have different ways of processing audio. One DHH player could not monitor his volume and a shout gave away his hiding spot, so I added a mic check to adjust in-game volume perception.',
     images: [
-      { src: 'g7-audio-settings.jpg', alt: 'The Audio tab of Settings in Hide and Squeak: microphone mode, captions, stereo or mono, and master, sound effect and music volume' },
-      { src: 'g7-mic-check.jpg', alt: 'The mic check in the foyer: it asks the player to say a line and shows their level against whisper, talk and shout marks' },
+      { src: 'g7-settings-general.png', alt: 'The General tab of Settings: difficulty and text size, with the controls listed below' },
+      { src: 'g7-settings-audio.png', alt: 'The Audio tab of Settings: microphone mode, captions, mono or stereo, master, sound effect and music volume, and a Redo Mic Test button' },
     ],
   },
 ]
@@ -128,17 +157,31 @@ export default function HideAndSqueak() {
       <Section
         id="overview"
         label="Overview"
-        claim="A cozy, top-down hide and seek game for up to five friends remotely."
+        claim="I designed a co-op game, and seven guidelines for developers, so deaf, hard of hearing, and hearing friends can play together."
       >
         <p className={cs.prose}>
           Many co-op multiplayer games run on voice chat, and players who cannot hear or understand
           it get left out of the fun or end up relying on their friends, while accessibility usually
-          gets tacked on at the end of development. I wanted to know how a game's own mechanics could
-          help deaf, hard of hearing, and hearing friends communicate. Through research and playtests
-          with friends I made Hide &amp; Squeak, a cozy hide and seek game, and seven guidelines for
-          developers. I hope this encourages more games that are designed with accessibility in mind
-          and are still fun.
+          gets tacked on at the end of development.
         </p>
+        <p className={cs.prose}>
+          I wanted to know how a game's own mechanics could help deaf, hard of hearing, and hearing
+          friends communicate. I surveyed co-op players, ran a play session of PEAK, interviewed two
+          accessibility practitioners and ran four rounds of playtests with friends.
+        </p>
+        <table className={h.table}>
+          <tbody>
+            {SCOPE.map(([k, v]) => (
+              <tr key={k}><td>{k}</td><td>{v}</td></tr>
+            ))}
+          </tbody>
+        </table>
+        <a className={h.title} href={PLAY_URL} target="_blank" rel="noopener noreferrer" aria-label="Play Hide & Squeak (opens the game)">
+          <video autoPlay muted loop playsInline poster={`${BASE}/title-screen-poster.jpg`} aria-hidden="true">
+            <source src={`${BASE}/title-screen.webm`} type="video/webm" />
+            <source src={`${BASE}/title-screen.mp4`} type="video/mp4" />
+          </video>
+        </a>
         <p className={cs.prose}>
           <a className={cs.proseLink} href={PLAY_URL} target="_blank" rel="noopener noreferrer">
             Play Hide &amp; Squeak ↗
@@ -147,7 +190,7 @@ export default function HideAndSqueak() {
       </Section>
 
       {/* ── Four Terms ── */}
-      <Section id="terms" label="Four Terms" claim="I want to introduce four terms before we start.">
+      <Section id="terms" aside={<Deco id="terms" />} label="Four Terms" claim="I want to introduce four terms before we start.">
         <table className={h.table}>
           <tbody>
             {TERMS.map(([term, def]) => (
@@ -159,7 +202,7 @@ export default function HideAndSqueak() {
 
       {/* ── Why It Matters ── */}
       <Section
-        id="why"
+        id="why" aside={<Deco id="why" />}
         label="Why It Matters"
         claim="Most of the fun in these games comes from friends talking to each other."
       >
@@ -176,7 +219,7 @@ export default function HideAndSqueak() {
 
       {/* ── Survey ── */}
       <Section
-        id="survey"
+        id="survey" aside={<Deco id="survey" />}
         label="Survey"
         claim="I surveyed twelve co-op game players, a third of which were DHH or had an audio processing disorder."
       >
@@ -195,7 +238,7 @@ export default function HideAndSqueak() {
 
       {/* ── Playing PEAK ── */}
       <Section
-        id="peak"
+        id="peak" aside={<Deco id="peak" />}
         label="Playing PEAK"
         claim="I ran sessions of PEAK to explore how DHH players interact with friendslop games."
       >
@@ -220,7 +263,7 @@ export default function HideAndSqueak() {
 
       {/* ── The Game ── */}
       <Section
-        id="game"
+        id="game" aside={<Deco id="game" />}
         label="The Game"
         claim="I built a game, Hide & Squeak, to test what I had learned."
       >
@@ -243,7 +286,7 @@ export default function HideAndSqueak() {
 
       {/* ── Playtests ── */}
       <Section
-        id="playtests"
+        id="playtests" aside={<Deco id="playtests" />}
         label="Playtests"
         claim="All groups said they found it fun and would play again."
       >
@@ -267,7 +310,7 @@ export default function HideAndSqueak() {
 
       {/* ── Seven Guidelines ── */}
       <Section
-        id="guidelines"
+        id="guidelines" aside={<Deco id="guidelines" />}
         label="Seven Guidelines"
         claim="What I learned from building and testing the game became seven guidelines."
       >
@@ -278,7 +321,7 @@ export default function HideAndSqueak() {
             {g.images.length === 1 ? (
               <Shot {...g.images[0]} />
             ) : (
-              <div className={h.pair}>
+              <div className={g.stack ? h.stack : h.pair}>
                 {g.images.map((img) => <Shot key={img.src} {...img} />)}
               </div>
             )}
@@ -297,6 +340,7 @@ export default function HideAndSqueak() {
           different kind of co-op game, and work with game developers to iterate on them for a wider
           set of games.
         </p>
+        <Deco id="next" />
       </Section>
     </CaseStudyLayout>
   )

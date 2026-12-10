@@ -192,7 +192,7 @@ export default function CaseStudyLayout({
  * One section: mono label + serif claim in the left column, prose and
  * media in the right.
  */
-export function Section({ id, label, claim, question, children }) {
+export function Section({ id, label, claim, question, aside, children }) {
   const register = useContext(RegistryContext)
   const labelId = `${id}-label`
   return (
@@ -218,6 +218,7 @@ export function Section({ id, label, claim, question, children }) {
         )}
         {claim && <h2 className={styles.claim}>{claim}</h2>}
         {question && <h2 className={styles.question}>{question}</h2>}
+        {aside}
       </div>
       <div className={styles.sectionRight}>{children}</div>
     </section>

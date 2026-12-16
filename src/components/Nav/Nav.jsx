@@ -20,6 +20,7 @@ const WORK_GROUPS = [
     label: 'UI/UX',
     projects: [
       { id: 'cocoon',       label: 'Cocoon', star: true },
+      { id: 'astrocade-creation', label: 'Astrocade' },
     ],
   },
   {

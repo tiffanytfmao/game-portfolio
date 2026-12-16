@@ -213,6 +213,14 @@
   gap: 14px;
   margin: -28px 0 60px;
 }
+/* The negative top margin above tucks the tags up under the hero image,
+   which carries 60px of space below it. A case study with no hero image has
+   the meta row directly above instead, and the same pull-up drew the tags
+   over it. There the tags sit below the meta row with space between. */
+.metaFields + .heroFooter,
+.title + .heroFooter {
+  margin-top: 28px;
+}
 .heroTags {
   display: flex;
   flex-wrap: wrap;

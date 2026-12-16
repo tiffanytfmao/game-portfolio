@@ -45,6 +45,16 @@ const PROJECTS = [
     categories: ['product'],
   },
   {
+    id: 'astrocade-creation',
+    title: 'Astrocade',
+    description: 'Redesigning how creators start a game in an app where people make games by describing them to an AI.',
+    tags: ['Product Design', 'Data Analysis', 'AI'],
+    image: asset('astrocade assets/thumb.jpg'),
+    rotate: 1.0,
+    featured: true,
+    categories: ['product'],
+  },
+  {
     id: 'graft',
     title: 'Graft!',
     description: 'Game UI/UX for a cozy jam game about grafting plants to green the places that need it.',

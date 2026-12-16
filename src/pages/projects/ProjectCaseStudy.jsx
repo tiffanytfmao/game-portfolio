@@ -1,4 +1,4 @@
-import { useParams, Link } from 'react-router-dom'
+import { useParams, useSearchParams, Link } from 'react-router-dom'
 import CatSprite from '../../components/CatSprite/CatSprite'
 import WonderWorkshop from './WonderWorkshop'
 import Cocoon from './Cocoon'
@@ -7,6 +7,7 @@ import Berky from './Berky'
 import HideAndSqueak from './HideAndSqueak'
 import Nudge from './Nudge'
 import Graft from './Graft'
+import LockedCaseStudy, { isLocked } from './LockedCaseStudy'
 import styles from './ProjectCaseStudy.module.css'
 
 const PROJECT_META = {
@@ -44,8 +45,20 @@ const PROJECT_META = {
   },
 }
 
+/* Local-only drafts. private/ is gitignored, so the deployed site never has
+   them. They are also left out of every production build, including one
+   made on a machine that has the folder, so a build can be checked for
+   leaks. In dev, add ?lock to a draft's URL to see its lock screen. */
+const LOCAL_DRAFTS = import.meta.env.DEV
+  ? import.meta.glob('/private/*/index.jsx', { eager: true })
+  : {}
+
 export default function ProjectCaseStudy() {
   const { id } = useParams()
+  const [params] = useSearchParams()
+  const Draft = params.has('lock') ? null : LOCAL_DRAFTS[`/private/${id}/index.jsx`]?.default
+  if (Draft) return <Draft />
+  if (isLocked(id)) return <LockedCaseStudy id={id} />
   if (id === 'wonder') return <WonderWorkshop />
   if (id === 'cocoon') return <Cocoon />
   if (id === 'palbits') return <Palbits />

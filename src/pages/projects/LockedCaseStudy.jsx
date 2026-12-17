@@ -17,14 +17,14 @@ const ITERATIONS = 600000
 
 const LOCKED = {
   'astrocade-creation': {
-    title: 'Using Product Data to Redesign How Creators Start a Game on Astrocade',
+    title: 'Redesigning How Creators Start a Game on Astrocade',
     breadcrumbLabel: 'Astrocade',
     meta: [
       { label: 'When', value: 'Oct 2026 – Present' },
       { label: 'Role', value: 'Product Designer · Contract' },
       { label: 'Platform', value: 'Mobile app first, then desktop' },
     ],
-    tags: ['Product Design', 'Data Analysis', 'AI', 'Experiment Design'],
+    tags: ['Product Design', 'AI', 'Prototyping', 'Experiment Design'],
     intro: [
       'Astrocade is an app where people make games by describing them to an AI assistant.',
       'I redesigned the start of game creation, from the first screen to the first playable game.',
@@ -91,6 +91,11 @@ export default function LockedCaseStudy({ id }) {
       breadcrumbLabel={info.breadcrumbLabel}
       meta={info.meta}
       tags={info.tags}
+      heroMedia={{
+        src: asset('astrocade assets/thumb.jpg'),
+        alt: 'The Create screen in the Astrocade app today, with the question What game would you like to create and an Inspire Me button',
+        maxWidth: 1080,
+      }}
       sections={[{ id: 'overview', label: 'Overview' }]}
     >
       <Section id="overview" label="Overview">

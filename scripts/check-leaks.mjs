@@ -18,7 +18,7 @@ if (!existsSync(priv)) { console.log('check-leaks: no private folder here, nothi
 
 // Sentences that are public on purpose. Each one is on the lock screen.
 const PUBLIC_ON_PURPOSE = [
-  'Using Product Data to Redesign How Creators Start a Game on Astrocade',
+  'Redesigning How Creators Start a Game on Astrocade',
   'Product Designer · Contract',
   'Mobile app first, then desktop',
   'Oct 2026 – Present',

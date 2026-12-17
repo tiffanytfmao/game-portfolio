@@ -218,7 +218,7 @@ export default function Cocoon() {
         </p>
         <figure className={cs.figure}>
           <img
-            src={`${BASE}/full%20final%202.png`}
+            src={`${BASE}/planner-date-error-pair.png`}
             alt="Overview of the pregnancy disability leave planner flow"
             className={cs.media}
           />

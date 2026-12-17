@@ -186,7 +186,7 @@ export default function Cocoon() {
           <img
             src={`${BASE}/parental%20leave%20gap%20brainstorm%201.png`}
             alt="FigJam brainstorm mapping the parental leave product gaps"
-            className={`${cs.media} ${cs.blurred}`}
+            className={cs.media}
           />
           <figcaption className={cs.caption}>
             Mapping the gaps in FigJam · Blurred for privacy
@@ -248,7 +248,7 @@ export default function Cocoon() {
           <img
             src={`${BASE}/design%20studio%20sketch.png`}
             alt="Design studio sketches exploring the leave planner"
-            className={`${cs.media} ${cs.blurred}`}
+            className={cs.media}
           />
           <figcaption className={cs.caption}>Design studio sketches · Blurred for privacy</figcaption>
         </figure>
@@ -305,7 +305,7 @@ export default function Cocoon() {
           <img
             src={`${BASE}/flow%201.png`}
             alt="Blurred flow of the three-step progressive SHC disclosure form"
-            className={`${cs.media} ${cs.blurred}`}
+            className={cs.media}
           />
           <figcaption className={cs.caption}>Blurred for privacy</figcaption>
         </figure>
@@ -326,7 +326,7 @@ export default function Cocoon() {
           <img
             src={`${BASE}/flow%202.png`}
             alt="Blurred flow of the employer-side leave approval experience"
-            className={`${cs.media} ${cs.blurred}`}
+            className={cs.media}
           />
           <figcaption className={cs.caption}>Blurred for privacy</figcaption>
         </figure>
@@ -346,7 +346,7 @@ export default function Cocoon() {
           <img
             src={`${BASE}/flow%203.png`}
             alt="Blurred flow showing estimated pay visibility in the leave planner"
-            className={`${cs.media} ${cs.blurred}`}
+            className={cs.media}
           />
           <figcaption className={cs.caption}>Blurred for privacy</figcaption>
         </figure>

@@ -211,6 +211,15 @@ export default function Nudge() {
           get confusing fast if the signals blur together. So I gave the system three signals, each
           for a different level of urgency. Every reminder has to pick one.
         </p>
+        <figure className={cs.figure}>
+          <video
+            className={cs.media}
+            src={`${BASE}/hook-glow.mp4`}
+            poster={`${BASE}/hook-glow-poster.jpg`}
+            aria-label="The wall-mounted hook box with a scarf on one hook, as the light strip behind it fades up to a soft pink glow"
+            controls muted loop playsInline preload="metadata"
+          />
+        </figure>
         <div className={cs.cols3}>
           {SIGNALS.map((s) => (
             <div key={s.name} className={cs.block}>

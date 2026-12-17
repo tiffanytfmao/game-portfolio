@@ -282,6 +282,15 @@ export default function HideAndSqueak() {
             ))}
           </tbody>
         </table>
+        <figure className={cs.figure}>
+          <video
+            className={cs.media}
+            src={`${BASE}/glow-monster.mp4`}
+            poster={`${BASE}/glow-monster-poster.jpg`}
+            aria-label="In a mansion corridor a speech bubble reading over here appears above the player Tiff, rings of light spread out from her, and the monster turns and walks toward her as she runs away"
+            controls muted loop playsInline preload="metadata"
+          />
+        </figure>
         <figure className={`${cs.figure} ${cs.wide}`}>
           <img src={`${BASE}/mansion-map.jpg`} alt="The full map of the mansion in Hide and Squeak, painted rooms seen from above: bedrooms, a dining room, a conservatory with a fountain, a ballroom and a foyer" className={cs.media} loading="lazy" />
         </figure>

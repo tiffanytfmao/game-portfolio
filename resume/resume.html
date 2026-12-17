@@ -11,7 +11,7 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
     font-family: 'Inter', sans-serif;
-    font-size: 8.15pt;
+    font-size: 8.9pt;
     line-height: 1.35;
     color: #222;
   }
@@ -24,7 +24,7 @@
   .contact { margin-top: 3pt; font-size: 7.6pt; color: #444; }
   .contact .muted { color: #999; }
 
-  .summary { padding: 7pt 0; font-size: 8.15pt; border-bottom: 0.6pt solid #ddd; }
+  .summary { padding: 7pt 0; font-size: 8.9pt; border-bottom: 0.6pt solid #ddd; }
 
   section {
     display: grid;
@@ -43,7 +43,7 @@
     padding-top: 1.5pt;
   }
 
-  .job { margin-bottom: 4.5pt; }
+  .job { margin-bottom: 7pt; }
   .job:last-child { margin-bottom: 0; }
   .job-head { display: flex; justify-content: space-between; align-items: baseline; }
   .job-head h3 { font-size: 9.4pt; font-weight: 600; color: #111; }
@@ -59,105 +59,94 @@
 
   .edu { display: flex; justify-content: space-between; margin-bottom: 3pt; }
   .edu .meta { font-size: 7.6pt; color: #888; }
+  a { color: inherit; text-decoration: none; }
 </style>
 </head>
 <body>
   <header>
     <h1>Tiffany Mao</h1><span class="title">PRODUCT DESIGNER</span>
-    <p class="contact">tiffanymao.com · tiffanytfmao@berkeley.edu · linkedin.com/in/tiffanytfmao · <span class="muted">Sunnyvale, CA</span></p>
+    <p class="contact"><a href="https://tiffanymao.com">tiffanymao.com</a> · <a href="mailto:tiffanytfmao@berkeley.edu">tiffanytfmao@berkeley.edu</a> · <a href="https://www.linkedin.com/in/tiffanytfmao">linkedin.com/in/tiffanytfmao</a> · <span class="muted">Sunnyvale, CA</span></p>
   </header>
 
-  <p class="summary"><b>Product designer who ships her own front-end.</b> I make consumer products that feel playful and alive (0→1 app flows, design systems, educational games, and physical interfaces), shaped by work across Astrocade, a Series A startup, Meta, and freelance clients.</p>
+  <p class="summary">Product designer with an engineer’s background and a soft spot for play. I turn complex systems into intuitive experiences across AI, games and everyday digital products.</p>
 
   <section>
     <h2>Experience</h2>
     <div>
       <div class="job">
-        <div class="job-head"><h3>Designer <span class="muted">/ Astrocade</span></h3><span class="meta">Oct 2026 – Present</span></div>
+        <div class="job-head"><h3>Product Designer <span class="muted">/ Astrocade</span></h3><span class="meta">Oct – Dec 2026 · Contract</span></div>
         <ul>
-          <li>Designing the creator experience for an <b>AI game-creation platform with 10M monthly players</b>, where anyone can make and play games by describing them in plain language.</li>
-          <li>Audited the creator experience end to end, tracing <b>7 core flows</b> across web, mobile, and backend code; the founders used the resulting roadmap to pick the team's next design project.</li>
-          <li>Driving the redesign of how new creators get from an idea to their <b>first playable game</b>, backed by teardowns of 8 AI game makers, a prompt study (SQL + LLM classification), and four prototyped directions.</li>
+          <li>Led the end-to-end redesign of Astrocade’s AI game creation experience as the <b>sole designer</b>, from initial prompt to first playable game.</li>
+          <li>Analyzed <b>1M+ brainstorming sessions</b> using SQL and Amplitude to inform onboarding for creators starting with or without a game idea.</li>
+          <li>Designed two AI collaboration modes around creators’ desired level of control, allowing them to delegate design decisions or customize their game plan before generation.</li>
+          <li>Scoped an A/B test for the redesigned entry point, defining success metrics, guardrails and minimum detectable effects.</li>
         </ul>
       </div>
 
       <div class="job">
         <div class="job-head"><h3>Freelance Product Designer</h3><span class="meta">Aug 2024 – Aug 2025 · Remote</span></div>
         <ul>
-          <li>Led <b>0→1 design for a pre-seed AI startup</b> as the only designer: brand, design system, and the entire MVP flow from blank page to shippable product.</li>
-          <li>Redesigned the explore page for a <b>YC-backed no-code game-modding platform</b>, rebuilding discovery around how players and creators actually browse: SEO-informed IA plus community browsing patterns.</li>
-          <li>Rebuilt a software studio's site with dark/light mode and redesigned its pricing page, turning a broken conversion flow into a working one.</li>
+          <li>Delivered MVP flows, design systems and content discovery experiences for three startups across AI, gaming and software development.</li>
         </ul>
       </div>
 
       <div class="job">
-        <div class="job-head"><h3>Design Engineer <span class="muted">/ Cocoon</span></h3><span class="meta">Apr 2023 – Jun 2024 · San Francisco</span></div>
+        <div class="job-head"><h3>Full-Stack Developer (Design Engineering) <span class="muted">/ Cocoon</span></h3><span class="meta">Apr 2023 – Jun 2024 · San Francisco</span></div>
         <ul>
-          <li>Owned UX for pregnancy &amp; disability leave across <b>3 core flows</b> (user interviews, legal alignment, and production React components), serving <b>50+ companies</b>.</li>
-          <li>Built Cocoon's <b>first design system</b>: 20+ shared components adopted by 15 engineers, letting a 6-person team ship consistent UI without a designer in every loop.</li>
-          <li>Led the company's first brand refresh, bringing visual consistency and ADA compliance to every user touchpoint.</li>
-          <li>Drove alignment across design, engineering, legal, and ops through stakeholder interviews and design reviews, managing sign-off across 3 departments from kickoff to launch.</li>
+          <li>Designed and launched Cocoon’s first pregnancy disability leave product in <b>6 weeks</b>, addressing a key sales blocker and completing its California leave offering.</li>
+          <li>Translated complex leave regulations into a unified experience for medical certification, employer approvals and estimated pay.</li>
+          <li>Established Cocoon’s first design system, building <b>20+ reusable components adopted by 15 engineers</b>.</li>
+          <li>Led front-end implementation of a company-wide rebrand, translating brand guidelines into visual and interaction design decisions across the product.</li>
         </ul>
       </div>
 
       <div class="job">
         <div class="job-head"><h3>Software Engineer <span class="muted">/ Meta</span></h3><span class="meta">Sep – Nov 2022 · Menlo Park</span></div>
         <ul>
-          <li>Revamped Android UI components for Facebook's <b>video sharing</b> team, improving legibility and color accessibility across sizes at consumer scale.</li>
-          <li>Designed and built React components for an internal pipeline tool, cutting user-error friction in a high-volume engineering workflow.</li>
+          <li>Redesigned Android UI components for Facebook’s video sharing experience, improving legibility and color accessibility across screen sizes.</li>
         </ul>
       </div>
 
       <div class="job">
         <div class="job-head"><h3>iOS Software Engineer Intern <span class="muted">/ Meta</span></h3><span class="meta">Jun – Aug 2021 · Remote</span></div>
         <ul>
-          <li>Shipped cross-posting components for <b>Facebook and Instagram Stories</b>, delivering a design-accurate eligibility page to millions of users.</li>
-          <li>Audited Figma plugin graphics for color and text accessibility to meet WCAG compliance.</li>
+          <li>Shipped cross-posting features for Facebook and Instagram Stories, including the eligibility experience used by millions of people.</li>
         </ul>
       </div>
     </div>
   </section>
 
   <section>
-    <h2>Play &amp;<br>Product</h2>
+    <h2>Selected<br>Projects</h2>
     <div>
       <div class="job">
-        <div class="job-head"><h3>Graft! <span class="muted">/ cozy game about grafting plants</span></h3><span class="meta">3rd Place Judge's Award from IndieCade Game Jam · 2026</span></div>
+        <div class="job-head"><h3>Master’s Thesis <span class="muted">/ Game Accessibility</span></h3><span class="meta">UC Berkeley · 2026</span></div>
         <ul>
-          <li>Sole designer on a <b>6-person jam team</b>. Owned every user interaction and screen (menus, minigames, letters, and trait panels), set the hand-drawn visual direction, and built the UI prefabs in Unity for engineers to wire up.</li>
+          <li>Designed and developed a cooperative multiplayer game for deaf, hard-of-hearing and hearing players, integrating visualized sound and nonverbal communication into core gameplay.</li>
+          <li>Synthesized player surveys, expert interviews and <b>4 rounds of playtesting</b> into <b>7 accessibility guidelines</b> for multiplayer game developers.</li>
         </ul>
       </div>
-
       <div class="job">
-        <div class="job-head"><h3>The Wonder Workshop <span class="muted">/ cozy crafting game for kids</span></h3><span class="meta">UC Berkeley × Common Sense Media · 2026</span></div>
+        <div class="job-head"><h3>Graft! <span class="muted">/ Game UI/UX Design</span></h3><span class="meta">3rd Place Judge’s Award · IndieCade Climate Jam 2026</span></div>
         <ul>
-          <li>Co-designed a crafting game for <b>ages 9–11</b> around a <b>zero-failure-state model</b>, so kids stay engaged through intrinsic motivation rather than punishment mechanics.</li>
-          <li>Developed 3 critter companions, lesson structures, and core loops that teach color, texture, and form through play; designed scrapbook and order-book mechanics that build creative confidence without prescribing a right answer.</li>
-        </ul>
-      </div>
-
-      <div class="job">
-        <div class="job-head"><h3>PalBits <span class="muted">/ customizable game controller</span></h3><span class="meta">UC Berkeley · 2025</span></div>
-        <ul>
-          <li>Designed a modular handheld controller for <b>ages 8–12</b> where swappable physical parts evolve your in‑game character; modeled the parts in Fusion 360.</li>
+          <li>Owned UI art direction and UX design for a six-person team, from hand-drawn interface concepts to implementation in Unity.</li>
         </ul>
       </div>
     </div>
   </section>
-
   <section>
     <h2>Skills</h2>
     <dl class="skills">
-      <dt>Design</dt><dd>Product &amp; interaction design, 0→1 product, visual design, design systems, game &amp; play design, branding</dd>
-      <dt>Research</dt><dd>User interviews, usability testing, prototyping, analytics (SQL, Amplitude), accessibility (WCAG / ADA)</dd>
-      <dt>Build</dt><dd>HTML/CSS, JavaScript, React, p5.js · Figma, Framer, Adobe CC, Procreate, Claude Code</dd>
+      <dt>Design</dt><dd>Product design, interaction design, visual design, design systems, prototyping, accessibility</dd>
+      <dt>Research</dt><dd>User interviews, usability testing, competitive analysis, product analytics, experiment design</dd>
+      <dt>Tools</dt><dd>Claude Code, Figma Make, Adobe CC, Figma, FigJam, Amplitude</dd>
+      <dt>Technical</dt><dd>HTML/CSS, JavaScript, React, SQL, Unity</dd>
     </dl>
   </section>
-
   <section>
     <h2>Education</h2>
     <div>
-      <div class="edu"><span><b>University of California, Berkeley</b> <span class="muted">· Master of Design (MDes)</span></span><span class="meta">Expected Dec 2026</span></div>
+      <div class="edu"><span><b>University of California, Berkeley</b> <span class="muted">· Master of Design (MDes)</span></span><span class="meta">Dec 2026</span></div>
       <div class="edu"><span><b>University of California, Berkeley</b> <span class="muted">· B.A. Computer Science</span></span><span class="meta">2022</span></div>
     </div>
   </section>

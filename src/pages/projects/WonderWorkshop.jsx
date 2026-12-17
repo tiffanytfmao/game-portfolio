@@ -170,6 +170,20 @@ export default function WonderWorkshop() {
         <span className={styles.backDiamond} aria-hidden="true">◆</span> Back
       </Link>
 
+      {/* Title and facts, on the same grid as the body so they line up with the article */}
+      <div className={styles.body} style={{ paddingTop: 'var(--space-16)', paddingBottom: 0 }}>
+        <div aria-hidden="true" />
+        <header>
+          <h1 className={styles.projectTitle}>Wonder Workshop</h1>
+          <div className={styles.metaRow}>
+            <div className={styles.metaItem}><span className={styles.metaKey}>Year</span><span className={styles.metaVal}>2026</span></div>
+            <div className={styles.metaItem}><span className={styles.metaKey}>Team</span><span className={styles.metaVal}>4 people</span></div>
+            <div className={styles.metaItem}><span className={styles.metaKey}>Class</span><span className={styles.metaVal}>DESINV211 · UC Berkeley</span></div>
+            <div className={styles.metaItem}><span className={styles.metaKey}>Platform</span><span className={styles.metaVal}>Browser · Mobile</span></div>
+          </div>
+        </header>
+      </div>
+
       {/* Hero */}
       <div className={styles.hero}>
         <img
@@ -220,18 +234,16 @@ export default function WonderWorkshop() {
         {/* ── Content ── */}
         <article className={styles.content}>
 
+          <img
+            src={`${BASE}/gameplay%202.jpeg`}
+            alt="Wonder Workshop game screen: Barnaby the dog stands in the workshop and asks who needs help today, beside a clipboard with three character cards for Hugh, Puff and Rowan, each listing suggested craft supplies."
+            style={{ display: 'block', width: '100%', height: 'auto', borderRadius: 'var(--radius-md)', marginBottom: 'var(--space-10)' }}
+          />
+
           {/* Overview */}
           <section id="overview" ref={el => { sectionRefs.current['overview'] = el }} tabIndex={-1} className={styles.section}>
             <span className={styles.sectionLabel}>Overview</span>
-            <h1 className={styles.projectTitle}>Wonder Workshop</h1>
             <p className={styles.tagline}>A crafting game that asks what digital spaces could look like if they were built around making.</p>
-
-            <div className={styles.metaRow}>
-              <div className={styles.metaItem}><span className={styles.metaKey}>Year</span><span className={styles.metaVal}>2026</span></div>
-              <div className={styles.metaItem}><span className={styles.metaKey}>Team</span><span className={styles.metaVal}>4 people</span></div>
-              <div className={styles.metaItem}><span className={styles.metaKey}>Class</span><span className={styles.metaVal}>DESINV211 · UC Berkeley</span></div>
-              <div className={styles.metaItem}><span className={styles.metaKey}>Platform</span><span className={styles.metaVal}>Browser · Mobile</span></div>
-            </div>
 
             <p className={styles.prose}>
               Wonder Workshop is a browser-based crafting game for children aged 9 to 12, set inside a hand-built workshop world where kids complete real physical craft tasks alongside material-based creature characters. The challenge was designing a digital experience that <strong>actively supports creativity</strong> rather than rewarding consumption.
@@ -317,21 +329,20 @@ export default function WonderWorkshop() {
 
           {/* The Pivot */}
           <section id="pivot" ref={el => { sectionRefs.current['pivot'] = el }} tabIndex={-1} className={`${styles.section} ${styles.sectionRelative}`}>
-            <img src={`${BASE}/Mentordog.gif`} alt="" className={`${styles.charFloatRight} ${styles.charFloatRightLow}`} />
             <h2 className={styles.sectionLabel}>The Pivot</h2>
 
-            <div className={styles.pivotVisual}>
+            <div className={styles.pivotVisual} style={{ flexDirection: 'column', alignItems: 'stretch' }}>
               <figure className={styles.pivotFig}>
                 <img src={`${BASE}/skrawl%20screns.png`} alt="Skrawl initial prototype screens" className={styles.pivotImg} />
                 <figcaption className={styles.pivotCaption}>Initial prototype: critter battle system</figcaption>
               </figure>
-              <span className={styles.pivotArrow} aria-hidden="true">→</span>
               <figure className={styles.pivotFig}>
                 <img src={`${BASE}/gameplay%201.jpeg`} alt="Wonder Workshop final game" className={styles.pivotImg} />
                 <figcaption className={styles.pivotCaption}>Final: Wonder Workshop</figcaption>
               </figure>
             </div>
 
+            <img src={`${BASE}/Mentordog.gif`} alt="" className={`${styles.charFloatRight} ${styles.charFloatRightLow}`} />
             <h3 className={styles.pivotSubhead}>The initial concept</h3>
             <p className={styles.prose}>
               Our original pitch was a Pokédex-style battle card game. Kids craft physical creatures, an app scans them, and stats are assigned based on how they were made — how many colors used, whether there are 3D elements, unusual materials, natural objects. The creatures battle a grey algorithmic antagonist representing soulless digital emptiness. Five stats, turn structures, threat cards. The mechanic was coherent and the concept worked.

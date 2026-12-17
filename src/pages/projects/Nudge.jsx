@@ -112,6 +112,14 @@ export default function Nudge() {
           walk past, so it arrives at the only moment it's useful — the last few seconds before you
           leave.
         </p>
+        <figure className={cs.figure}>
+          <img
+            src={`${BASE}/hook-box-wall.png`}
+            alt="Hook box mounted on a wall glowing with a scarf hanging from a hook"
+            className={cs.media}
+          />
+          <figcaption className={cs.caption}>Mounted and running — the glow state, doing its job quietly</figcaption>
+        </figure>
         <p className={cs.prose}>
           The project started as <em>Perch</em>, a much bigger idea about smart furniture in general.
           Narrowing it to a single moment in a single room is most of what made it work.
@@ -277,15 +285,6 @@ export default function Nudge() {
             </div>
           ))}
         </div>
-
-        <figure className={cs.figure}>
-          <img
-            src={`${BASE}/hook-box-wall.png`}
-            alt="Hook box mounted on a wall glowing with a scarf hanging from a hook"
-            className={cs.media}
-          />
-          <figcaption className={cs.caption}>Mounted and running — the glow state, doing its job quietly</figcaption>
-        </figure>
 
         <div className={cs.cols2}>
           {PRINCIPLES.map((p) => (

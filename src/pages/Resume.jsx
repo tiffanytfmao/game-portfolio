@@ -56,7 +56,7 @@ export default function Resume() {
           <div className={styles.info}>
             <h2 className={styles.name}>Tiffany Mao</h2>
             <p className={styles.role}>Product Designer · Design Engineer</p>
-            <p className={styles.updated}>Last updated November 2026</p>
+            <p className={styles.updated}>Last updated December 2026</p>
 
             <a
               href={RESUME_URL}

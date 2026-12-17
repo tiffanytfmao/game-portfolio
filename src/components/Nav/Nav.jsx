@@ -13,6 +13,18 @@ const TABS = [
   { id: 'resume',     label: 'Resume' },
 ]
 
+// A plain padlock for password-protected case studies. The words reach
+// screen readers; sighted readers get the icon alone.
+const LockIcon = () => (
+  <>
+    <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ marginLeft: 6, flexShrink: 0, verticalAlign: '-1px' }}>
+      <rect x="3" y="7" width="10" height="7" rx="1.5" />
+      <path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" />
+    </svg>
+    <span style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0 0 0 0)' }}> (password required)</span>
+  </>
+)
+
 // Grouped by discipline so the dropdown reads as a small site map rather than
 // a flat list. Each project sits under its primary category.
 const WORK_GROUPS = [
@@ -20,7 +32,7 @@ const WORK_GROUPS = [
     label: 'UI/UX',
     projects: [
       { id: 'cocoon',       label: 'Cocoon', star: true },
-      { id: 'astrocade-creation', label: 'Astrocade · Locked' },
+      { id: 'astrocade-creation', label: 'Astrocade', locked: true },
     ],
   },
   {
@@ -175,6 +187,7 @@ export default function Nav({ muted, onToggleMute }) {
                                 >
                                   {p.label}
                                   {p.star && <span className={styles.dropStar} aria-hidden="true">★</span>}
+                                  {p.locked && <LockIcon />}
                                 </Link>
                               </li>
                             ))}
@@ -271,6 +284,7 @@ export default function Nav({ muted, onToggleMute }) {
                   <span className={styles.mobileTabDiamond} aria-hidden="true">◆</span>
                   {p.label}
                   {p.star && <span className={styles.dropStar} aria-hidden="true">★</span>}
+                                  {p.locked && <LockIcon />}
                 </Link>
               ))}
             </li>

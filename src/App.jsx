@@ -19,13 +19,16 @@ function RouteChange({ mainRef }) {
     // scroll there. Goes through the helper so Lenis's internal position
     // stays in sync with the document's.
     scrollToTop({ immediate: true })
-    ReactGA.send({ hitType: 'pageview', page: pathname })
 
     // Skip the initial mount — the page was not navigated to, it was loaded.
+    // ReactGA.initialize in main.jsx already sent the page view for the load,
+    // so sending another here would count the first page twice.
     if (isFirstRender.current) {
       isFirstRender.current = false
       return
     }
+
+    ReactGA.send({ hitType: 'pageview', page: pathname })
 
     mainRef.current?.focus({ preventScroll: true })
     // Read the title after the new route has set it.

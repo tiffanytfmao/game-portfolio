@@ -2,6 +2,7 @@ import { useState } from 'react'
 import * as react from 'react'
 import * as jsx from 'react/jsx-runtime'
 import { Link } from 'react-router-dom'
+import ReactGA from 'react-ga4'
 import CaseStudyLayout, { Section } from '../../components/CaseStudyLayout/CaseStudyLayout'
 import * as layout from '../../components/CaseStudyLayout/CaseStudyLayout'
 import cs from './caseStudy.module.css'
@@ -74,6 +75,9 @@ export default function LockedCaseStudy({ id }) {
     try {
       const Unlocked = await unlock(id, password)
       setPage(() => Unlocked)
+      // Records that the case study was opened, never the password. GA ties
+      // the event to the visit, so it shows up under that visit's utm_source.
+      ReactGA.event('case_study_unlock', { case_study: id })
     } catch (err) {
       setStatus(err.message === 'missing' ? 'missing' : 'wrong')
     }

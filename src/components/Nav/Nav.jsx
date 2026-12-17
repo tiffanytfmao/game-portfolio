@@ -20,7 +20,7 @@ const WORK_GROUPS = [
     label: 'UI/UX',
     projects: [
       { id: 'cocoon',       label: 'Cocoon', star: true },
-      { id: 'astrocade-creation', label: 'Astrocade' },
+      { id: 'astrocade-creation', label: 'Astrocade · Locked' },
     ],
   },
   {
@@ -53,7 +53,7 @@ const TabLabel = ({ children }) => (
   </span>
 )
 
-export default function Nav() {
+export default function Nav({ muted, onToggleMute }) {
   const [active, setActive] = useState('home')
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
@@ -200,6 +200,13 @@ export default function Nav() {
 
         {/* Icon links + hamburger */}
         <div className={styles.right}>
+          <button
+            className={`${styles.iconBtn} ${styles.mobileSound}`}
+            onClick={onToggleMute}
+            aria-label={muted ? 'Unmute sounds' : 'Mute sounds'}
+          >
+            {muted ? '🔇' : '🔊'}
+          </button>
           <a
             className={styles.iconBtn}
             href="mailto:tiffanytfmao@berkeley.edu"

@@ -36,6 +36,7 @@ export default function Resume() {
               and eats the clicks and keystrokes meant for the control. */}
           <div className={styles.preview}>
             <iframe
+              loading="lazy"
               src={asset('docs/resume.pdf') + '#toolbar=0&navpanes=0&scrollbar=0'}
               className={styles.previewFrame}
               title="Resume preview"

@@ -1,13 +1,11 @@
 /* ────────────────────────────────────────────────────────────
    AudioManager — Web Audio API tone generator, no audio files
    All sounds are synthesized programmatically.
-   Muted by default on mobile; respects user mute toggle.
+   Sounds are opt-in on all devices.
    ──────────────────────────────────────────────────────────── */
 
 let ctx = null
-let muted = typeof window !== 'undefined'
-  ? window.matchMedia('(pointer: coarse)').matches
-  : true
+let muted = true
 
 function getCtx() {
   if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)()

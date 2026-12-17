@@ -21,6 +21,28 @@ const PROJECTS = [
     categories: ['games'],
   },
   {
+    id: 'cocoon',
+    title: 'Cocoon — Series A Startup',
+    description: 'Helping startup HR teams stop drowning in spreadsheets when someone goes on leave.',
+    tags: ['UX/UI', 'B2B', 'Startup'],
+    video: asset('cocoon assets/planner.mp4'),
+    image: asset('cocoon assets/planner.png'),
+    rotate: -1.5,
+    featured: true,
+    categories: ['product'],
+  },
+  {
+    id: 'astrocade-creation',
+    title: 'Astrocade',
+    description: 'Redesigning how creators start a game in an app where people make games by describing them to an AI.',
+    tags: ['Product Design', 'Data Analysis', 'AI'],
+    image: asset('astrocade assets/thumb.jpg'),
+    rotate: 1.0,
+    locked: true,
+    featured: true,
+    categories: ['product'],
+  },
+  {
     id: 'wonder',
     title: 'Wonder Workshop',
     description: 'Designing a cozy game for children about the slow joy of crafting things by hand.',
@@ -33,26 +55,6 @@ const PROJECTS = [
     rotate: -1.5,
     featured: true,
     categories: ['games'],
-  },
-  {
-    id: 'cocoon',
-    title: 'Cocoon — Series A Startup',
-    description: 'Helping startup HR teams stop drowning in spreadsheets when someone goes on leave.',
-    tags: ['UX/UI', 'B2B', 'Startup'],
-    image: asset('cocoon assets/cocoon.gif'),
-    rotate: -1.5,
-    featured: true,
-    categories: ['product'],
-  },
-  {
-    id: 'astrocade-creation',
-    title: 'Astrocade',
-    description: 'Redesigning how creators start a game in an app where people make games by describing them to an AI.',
-    tags: ['Product Design', 'Data Analysis', 'AI'],
-    image: asset('astrocade assets/thumb.jpg'),
-    rotate: 1.0,
-    featured: true,
-    categories: ['product'],
   },
   {
     id: 'graft',
@@ -73,7 +75,7 @@ const PROJECTS = [
     video: asset('berky assets/berky thumbnail.mov'),
     loopDuration: 4,
     rotate: 1.2,
-    featured: true,
+    featured: false,
     categories: ['physical'],
   },
   {
@@ -135,7 +137,7 @@ const DEFAULT_TAB = 'selected'
 
 export default function Work() {
   const [searchParams, setSearchParams] = useSearchParams()
-  const [ref, inView] = useInView()
+  const [ref, inView] = useInView(0)
   const didDeepLinkScroll = useRef(false)
 
   const paramTab = searchParams.get('tab')
@@ -156,7 +158,7 @@ export default function Work() {
     if (!paramTab || paramTab === DEFAULT_TAB) return
     const el = document.getElementById('work')
     if (!el) return
-    // Let the loading screen finish before jumping.
+    // Let the initial layout finish before jumping.
     const t = setTimeout(() => {
       scrollToId(el.id)
     }, 400)

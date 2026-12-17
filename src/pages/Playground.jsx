@@ -23,6 +23,7 @@ const ITEMS = [
   {
     id: 'cat-tv',
     src: asset('playground assets/cat tv.png'),
+    width: 4096, height: 3072,
     label: 'Cat Bed TV',
     sub: 'p5.js sketch',
     link: 'https://editor.p5js.org/tiffanytfmao/sketches/ADqW7Fvj4',
@@ -31,6 +32,7 @@ const ITEMS = [
   {
     id: 'yoons-game',
     src: asset('playground assets/yoons game.png'),
+    width: 1920, height: 1080,
     label: 'Help Me Yoon!',
     sub: 'web game',
     link: 'https://tiffanytfmao.github.io/help-me-yoon/',
@@ -48,6 +50,7 @@ const ITEMS = [
   {
     id: 'nudge',
     src: asset('nudge assets/diffuser-side.png'),
+    width: 848, height: 480,
     label: 'Nudge',
     sub: 'case study',
     to: '/projects/nudge',
@@ -57,6 +60,7 @@ const ITEMS = [
   {
     id: 'sketch',
     src: asset('playground assets/sketch.png'),
+    width: 1668, height: 2388,
     label: 'Sketches',
     sub: null,
     link: null,
@@ -65,6 +69,7 @@ const ITEMS = [
   {
     id: 'spiderverse',
     src: asset('playground assets/spiderverse.png'),
+    width: 3333, height: 1482,
     label: 'Spiderverse Fan Art',
     sub: null,
     link: null,
@@ -73,6 +78,7 @@ const ITEMS = [
   {
     id: 'keycap',
     src: asset('playground assets/keycap design.png'),
+    width: 1800, height: 1200,
     label: 'Keycap Design',
     sub: null,
     link: null,
@@ -81,6 +87,7 @@ const ITEMS = [
   {
     id: 'a4',
     src: asset('playground assets/A4 - 4.png'),
+    width: 1190, height: 1684,
     label: 'Print Design',
     sub: null,
     link: null,
@@ -120,6 +127,7 @@ function Embed({ item }) {
   return (
     <div ref={wrapRef} className={styles.embedWrap} style={{ height: displayH }}>
       <iframe
+        loading="lazy"
         src={item.iframe}
         className={styles.embedFrame}
         style={item.iframeNativeW ? {
@@ -287,7 +295,9 @@ export default function Playground() {
               ) : (
                 <div className={styles.imgWrap}>
                   <img
+                    loading="lazy" decoding="async"
                     src={item.src}
+                    width={item.width} height={item.height}
                     alt={item.label}
                     className={styles.img}
                     draggable={false}

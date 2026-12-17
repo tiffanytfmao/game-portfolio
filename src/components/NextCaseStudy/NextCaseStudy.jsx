@@ -6,7 +6,7 @@ import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion'
 import styles from './NextCaseStudy.module.css'
 
 // Order drives the "next case study" sequence (wraps around at the end).
-// Kept in sync with the Featured Work grid.
+// Keep the public sequence free of password gates.
 const PROJECTS = [
   {
     id: 'hideandsqueak',
@@ -36,15 +36,6 @@ const PROJECTS = [
     image: asset('graft assets/title-menu.png'),
   },
   {
-    id: 'cocoon',
-    title: 'Cocoon',
-    description: 'Helping startup HR teams stop drowning in spreadsheets when someone goes on leave.',
-    tags: ['UX/UI', 'B2B', 'Startup'],
-    accent: '#E58BA4',
-    accentLight: '#F6D4DD',
-    image: asset('cocoon assets/cocoon.gif'),
-  },
-  {
     id: 'berky',
     title: 'Berky the Worm',
     description: "Turning Berkeley's composting problem into a community playground.",
@@ -53,6 +44,15 @@ const PROJECTS = [
     accentLight: '#D4DEAD',
     video: asset('berky assets/berky thumbnail.mov'),
     image: asset('berky assets/mockup berky.png'),
+  },
+  {
+    id: 'nudge',
+    title: 'Nudge',
+    description: 'Smart entryway furniture that reminds you before you forget — no screens involved.',
+    tags: ['Physical-Digital', 'Research', 'Interaction Design'],
+    accent: '#B9761F',
+    accentLight: '#FAFAFA',
+    image: asset('nudge assets/hook-box-wall.png'),
   },
   {
     id: 'palbits',
@@ -64,13 +64,13 @@ const PROJECTS = [
     image: asset('palbit assets/kids using controller v2.png'),
   },
   {
-    id: 'nudge',
-    title: 'Nudge',
-    description: 'Smart entryway furniture that reminds you before you forget — no screens involved.',
-    tags: ['Physical-Digital', 'Research', 'Interaction Design'],
-    accent: '#B9761F',
-    accentLight: '#FAFAFA',
-    image: asset('nudge assets/hook-box-wall.png'),
+    id: 'cocoon',
+    title: 'Cocoon',
+    description: 'Helping startup HR teams stop drowning in spreadsheets when someone goes on leave.',
+    tags: ['UX/UI', 'B2B', 'Startup'],
+    accent: '#E58BA4',
+    accentLight: '#F6D4DD',
+    image: asset('cocoon assets/planner.png'),
   },
 ]
 

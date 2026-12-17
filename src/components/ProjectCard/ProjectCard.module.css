@@ -175,3 +175,8 @@
   color: var(--color-gold);
   opacity: 0.4;
 }
+
+@media (max-width: 600px) {
+  .tag:nth-child(n + 3) { display: none; }
+  .desc { font-size: 1rem; }
+}

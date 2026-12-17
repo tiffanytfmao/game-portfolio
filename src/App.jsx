@@ -53,7 +53,9 @@ import ProjectCaseStudy from './pages/projects/ProjectCaseStudy'
 import { playLoadComplete, getMuted, toggleMute } from './sounds/AudioManager'
 import styles from './App.module.css'
 
-let hasLoaded = false
+// Keep the homepage intro, but let direct project and filter links open immediately.
+let hasLoaded = location.pathname !== '/' || Boolean(location.search || location.hash) ||
+  window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 export default function App() {
   // Two flags, not one: the pill starts flying to the nav before the loader
@@ -148,7 +150,7 @@ export default function App() {
       >
         <a className="skip-link" href="#main-content">Skip to main content</a>
 
-        <Nav />
+        <Nav muted={muted} onToggleMute={() => setMutedState(toggleMute())} />
 
         <button
           className={styles.muteBtn}

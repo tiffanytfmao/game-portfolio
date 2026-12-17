@@ -424,7 +424,7 @@
 @media (max-width: 768px) {
   .tabs { display: none; }
   .hamburger { display: flex; }
-  .iconBtn:not(:last-child) { display: none; }
+  .right > a.iconBtn { display: none; }
   /* .tabs carried `margin-left: auto`, so hiding it left nothing to push
      the icons to the right edge and the hamburger sat mid-bar. */
   .right {
@@ -442,4 +442,8 @@
     width: 100%;
     border-left: none;
   }
+}
+
+@media (min-width: 769px) {
+  .mobileSound { display: none; }
 }

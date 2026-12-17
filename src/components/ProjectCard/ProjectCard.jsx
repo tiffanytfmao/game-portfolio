@@ -21,7 +21,7 @@ export default function ProjectCard({ project, index = 0, style = {} }) {
   // not the edge case — falling back to the still keeps the card intact.
   const [videoFailed, setVideoFailed] = useState(false)
   const wideScreen = useMediaQuery(WIDE_SCREEN)
-  const showVideo = Boolean(project.video) && wideScreen && !videoFailed
+  const showVideo = Boolean(project.video) && wideScreen && !reducedMotion && !videoFailed
 
   function setVideoRef(el) {
     if (el) {
@@ -114,6 +114,7 @@ export default function ProjectCard({ project, index = 0, style = {} }) {
       {/* Content */}
       <div className={styles.content}>
         <h3 className={styles.title}>{project.title}</h3>
+        {project.locked && <p className={styles.award}>Password required</p>}
         {project.award && (
           <p className={styles.award}>
             <span className={styles.awardStar} aria-hidden="true">★</span>

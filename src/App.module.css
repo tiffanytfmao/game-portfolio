@@ -45,3 +45,7 @@
     transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% + var(--dy, 0px))) rotate(45deg) scale(0.1);
   }
 }
+
+@media (max-width: 768px) {
+  .muteBtn { display: none; }
+}

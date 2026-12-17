@@ -19,7 +19,7 @@ const FRAME_DURATIONS = [
   110,
 ]
 
-const IDLE_SRC = asset('cat/idle cat.png')
+const IDLE_SRC = asset('cat/idle-small.png')
 
 const MAX_AFFECTION = 5
 const GAUGE_FADE_MS = 2500

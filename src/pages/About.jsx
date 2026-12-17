@@ -134,11 +134,11 @@ export default function About() {
                 column, where the testimonials opposite run longer. */}
             <div className={styles.polaroids}>
               <figure className={styles.polaroid} style={{ '--rot': '-3deg' }}>
-                <img src={asset('portraits/tiff.jpg')} alt="Tiffany Mao" />
+                <img loading="lazy" decoding="async" src={asset('portraits/tiff.jpg')} alt="Tiffany Mao" />
                 <figcaption>hello!</figcaption>
               </figure>
               <figure className={styles.polaroid} style={{ '--rot': '2.5deg' }}>
-                <img src={asset('portraits/portrait.png')} alt="Illustrated portrait of Tiffany" />
+                <img loading="lazy" decoding="async" src={asset('portraits/portrait.png')} alt="Illustrated portrait of Tiffany" />
                 <figcaption>me, but drawn</figcaption>
               </figure>
             </div>

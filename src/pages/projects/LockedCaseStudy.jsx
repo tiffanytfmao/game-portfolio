@@ -7,7 +7,6 @@ import * as layout from '../../components/CaseStudyLayout/CaseStudyLayout'
 import cs from './caseStudy.module.css'
 import h from './HideAndSqueak.module.css'
 import { asset } from '../../utils/asset'
-import { scrollToId } from '../../utils/scroll'
 
 /* A case study whose content is encrypted in this public repo.
    scripts/encrypt-case-study.mjs writes public/locked/<id>.bin from the
@@ -21,15 +20,15 @@ const LOCKED = {
     title: 'Using Product Data to Redesign How Creators Start a Game on Astrocade',
     breadcrumbLabel: 'Astrocade',
     meta: [
-      { label: 'When', value: 'October to December 2026' },
-      { label: 'Role', value: 'Product designer, three days a week' },
+      { label: 'When', value: 'Oct 2026 – Present' },
+      { label: 'Role', value: 'Product Designer · Contract' },
       { label: 'Platform', value: 'Mobile app first, then desktop' },
     ],
     tags: ['Product Design', 'Data Analysis', 'AI', 'Experiment Design'],
     intro: [
       'Astrocade is an app where people make games by describing them to an AI assistant.',
       'I redesigned the start of game creation, from the first screen to the first playable game.',
-      'The work has not shipped, so this case study is password protected.',
+      'This redesign hasn’t shipped. The case study is password protected.',
     ],
   },
 }
@@ -127,11 +126,13 @@ export default function LockedCaseStudy({ id }) {
           </p>
         </form>
         <p className={cs.prose}>
-          If you would like to read it,{' '}
-          <Link to="/" className={cs.proseLink} onClick={() => setTimeout(() => scrollToId('contact'), 120)}>
-            contact me
-          </Link>{' '}
-          and I will send the password.
+          To request access, email{' '}
+          <a className={cs.proseLink} href="mailto:tiffanytfmao@berkeley.edu?subject=Astrocade%20case%20study%20access">
+            tiffanytfmao@berkeley.edu
+          </a>.
+        </p>
+        <p className={cs.prose}>
+          <Link className={cs.proseLink} to="/projects/cocoon">Read my public Cocoon case study →</Link>
         </p>
       </Section>
     </CaseStudyLayout>

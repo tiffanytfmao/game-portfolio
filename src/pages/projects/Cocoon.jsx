@@ -112,7 +112,8 @@ export default function Cocoon() {
       breadcrumbLabel="Cocoon"
       meta={META}
       heroMedia={{
-        src: `${BASE}/cocoon.gif`,
+        src: `${BASE}/planner.mp4`,
+        poster: `${BASE}/planner.png`,
         alt: 'Animated walkthrough of the launched Cocoon PDL leave planner',
         maxWidth: 640,
       }}
@@ -365,16 +366,6 @@ export default function Cocoon() {
             <p className={cs.blockBody}>{s.body}</p>
           </div>
         ))}
-
-        <figure className={cs.figure}>
-          <img
-            src={`${BASE}/cocoon.gif`}
-            alt="Animated walkthrough of the launched Cocoon PDL leave planner"
-            className={cs.media}
-            style={{ maxWidth: 640 }}
-          />
-          <figcaption className={cs.caption}>Walkthrough of launched PDL planner</figcaption>
-        </figure>
       </Section>
 
       {/* ── Reflection ── */}

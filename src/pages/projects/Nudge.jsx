@@ -112,6 +112,14 @@ export default function Nudge() {
           walk past, so it arrives at the only moment it's useful — the last few seconds before you
           leave.
         </p>
+        <figure className={cs.figure}>
+          <img
+            src={`${BASE}/hook-box-wall.png`}
+            alt="Hook box mounted on a wall glowing with a scarf hanging from a hook"
+            className={cs.media}
+          />
+          <figcaption className={cs.caption}>Mounted and running — the glow state, doing its job quietly</figcaption>
+        </figure>
         <p className={cs.prose}>
           The project started as <em>Perch</em>, a much bigger idea about smart furniture in general.
           Narrowing it to a single moment in a single room is most of what made it work.
@@ -203,6 +211,15 @@ export default function Nudge() {
           get confusing fast if the signals blur together. So I gave the system three signals, each
           for a different level of urgency. Every reminder has to pick one.
         </p>
+        <figure className={cs.figure}>
+          <video
+            className={cs.media}
+            src={`${BASE}/hook-glow.mp4`}
+            poster={`${BASE}/hook-glow-poster.jpg`}
+            aria-label="The wall-mounted hook box with a scarf on one hook, as the light strip behind it fades up to a soft pink glow"
+            controls muted loop playsInline preload="metadata"
+          />
+        </figure>
         <div className={cs.cols3}>
           {SIGNALS.map((s) => (
             <div key={s.name} className={cs.block}>
@@ -277,15 +294,6 @@ export default function Nudge() {
             </div>
           ))}
         </div>
-
-        <figure className={cs.figure}>
-          <img
-            src={`${BASE}/hook-box-wall.png`}
-            alt="Hook box mounted on a wall glowing with a scarf hanging from a hook"
-            className={cs.media}
-          />
-          <figcaption className={cs.caption}>Mounted and running — the glow state, doing its job quietly</figcaption>
-        </figure>
 
         <div className={cs.cols2}>
           {PRINCIPLES.map((p) => (

@@ -508,3 +508,16 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* ── Full-width figures ─────────────────────────────────────────────
+   A board, a comparison pair or a closing image can use the whole
+   article width instead of the right column. The figure reaches left
+   across the label column and its gap. Below 901px the section is a
+   single column already, so the class does nothing there.
+   ------------------------------------------------------------------ */
+@media (min-width: 1181px) {
+  .wide { margin-left: -244px; width: calc(100% + 244px); }
+}
+@media (min-width: 901px) and (max-width: 1180px) {
+  .wide { margin-left: -204px; width: calc(100% + 204px); }
+}

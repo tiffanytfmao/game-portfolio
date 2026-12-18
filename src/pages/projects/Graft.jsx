@@ -103,7 +103,7 @@ export default function Graft() {
       title="Graft! — designing the UI for a cozy game about grafting plants"
       breadcrumbLabel="Graft!"
       meta={META}
-      heroMedia={{ src: `${BASE}/title-menu.png`, alt: 'Graft! title screen, set inside a soft 3D greenhouse', maxWidth: 1100 }}
+      heroMedia={{ src: `${BASE}/trait-selection.png`, alt: 'The trait selection screen, with two facing notebook pages listing scion traits on the left and rootstock traits on the right, with one trait selected', maxWidth: 1100 }}
       sections={SECTIONS}
       tags={['Game Design', 'UX/UI', 'Unity']}
       skipTo="grafting"
@@ -175,15 +175,17 @@ export default function Graft() {
           creams and greens, rounded shapes, and a handwritten typeface give it a papery, personable
           feel that sits comfortably on top of the 3D world.
         </p>
-        <div className={g.pair}>
-          <figure className={cs.figure} style={{ margin: 0 }}>
-            <img src={`${BASE}/pause-menu.png`} alt="Pause menu with Resume, Settings, Main Menu, and a Controls card" className={cs.media} />
-            <figcaption className={cs.caption}>Pause: sprout-topped buttons and a hand-drawn wordmark.</figcaption>
-          </figure>
-          <figure className={cs.figure} style={{ margin: 0 }}>
-            <img src={`${BASE}/settings-menu.png`} alt="Settings menu with Music Volume and SFX Volume sliders and a Close button" className={cs.media} />
-            <figcaption className={cs.caption}>Settings: the same rounded buttons and green sliders carry across screens.</figcaption>
-          </figure>
+        <div>
+          <div className={g.pair}>
+            <figure className={cs.figure} style={{ margin: 0 }}>
+              <img src={`${BASE}/pause-menu.png`} alt="Pause menu with Resume, Settings, Main Menu, and a Controls card" className={cs.media} />
+              <figcaption className={cs.caption}>Pause: sprout-topped buttons and a hand-drawn wordmark.</figcaption>
+            </figure>
+            <figure className={cs.figure} style={{ margin: 0 }}>
+              <img src={`${BASE}/settings-menu.png`} alt="Settings menu with Music Volume and SFX Volume sliders and a Close button" className={cs.media} />
+              <figcaption className={cs.caption}>Settings: the same rounded buttons and green sliders carry across screens.</figcaption>
+            </figure>
+          </div>
         </div>
         <div className={cs.cols2}>
           {DIRECTION.map((d) => (
@@ -232,15 +234,17 @@ export default function Graft() {
           picking from a field journal. Locked traits stay on the page as a <strong>?</strong>, so you
           can always see there is more to earn.
         </p>
-        <div className={g.pair}>
-          <figure className={cs.figure} style={{ margin: 0 }}>
-            <img src={`${BASE}/trait-selection-locked.png`} alt="Trait selection early on, with only two traits unlocked" className={cs.media} />
-            <figcaption className={cs.caption}>Early: two traits unlocked.</figcaption>
-          </figure>
-          <figure className={cs.figure} style={{ margin: 0 }}>
-            <img src={`${BASE}/trait-selection.png`} alt="Trait selection later, with more traits unlocked and one selected" className={cs.media} />
-            <figcaption className={cs.caption}>Later: more unlocked, one picked.</figcaption>
-          </figure>
+        <div className={cs.wide}>
+          <div className={g.pair}>
+            <figure className={cs.figure} style={{ margin: 0 }}>
+              <img src={`${BASE}/trait-selection-locked.png`} alt="Trait selection early on, with only two traits unlocked" className={cs.media} />
+              <figcaption className={cs.caption}>Early: two traits unlocked.</figcaption>
+            </figure>
+            <figure className={cs.figure} style={{ margin: 0 }}>
+              <img src={`${BASE}/trait-selection.png`} alt="Trait selection later, with more traits unlocked and one selected" className={cs.media} />
+              <figcaption className={cs.caption}>Later: more unlocked, one picked.</figcaption>
+            </figure>
+          </div>
         </div>
       </Section>
 
@@ -251,15 +255,17 @@ export default function Graft() {
           one action. In cutting, you drag along a dotted line to slice the stem. In waxing, you stop
           three moving bars inside a green zone.
         </p>
-        <div className={g.pair}>
-          <figure className={cs.figure} style={{ margin: 0 }}>
-            <img src={`${BASE}/cutting-minigame.png`} alt="Cutting minigame: drag scissors along a dotted line across a plant stem" className={cs.media} />
-            <figcaption className={cs.caption}>Cutting: drag along the dotted line to make the cut.</figcaption>
-          </figure>
-          <figure className={cs.figure} style={{ margin: 0 }}>
-            <img src={`${BASE}/waxing-minigame.png`} alt="Waxing minigame: three bars to stop inside a green zone, with a Go button" className={cs.media} />
-            <figcaption className={cs.caption}>Waxing: stop each bar in the green zone by pressing Go!</figcaption>
-          </figure>
+        <div className={cs.wide}>
+          <div className={g.pair}>
+            <figure className={cs.figure} style={{ margin: 0 }}>
+              <img src={`${BASE}/cutting-minigame.png`} alt="Cutting minigame: drag scissors along a dotted line across a plant stem" className={cs.media} />
+              <figcaption className={cs.caption}>Cutting: drag along the dotted line to make the cut.</figcaption>
+            </figure>
+            <figure className={cs.figure} style={{ margin: 0 }}>
+              <img src={`${BASE}/waxing-minigame.png`} alt="Waxing minigame: three bars to stop inside a green zone, with a Go button" className={cs.media} />
+              <figcaption className={cs.caption}>Waxing: stop each bar in the green zone by pressing Go!</figcaption>
+            </figure>
+          </div>
         </div>
       </Section>
 
@@ -297,6 +303,9 @@ export default function Graft() {
 
       {/* ── Constraints ── */}
       <Section id="constraints" label="Constraints" claim="A jam timeline forced honest calls.">
+        <figure className={cs.figure}>
+          <img src={`${BASE}/title-menu.png`} alt="Graft! title screen, set inside a soft 3D greenhouse" className={cs.media} />
+        </figure>
         <div className={cs.stack} style={{ marginTop: 0 }}>
           <div className={cs.block}>
             <p className={cs.blockTitle}>Art: not everything could be diegetic</p>

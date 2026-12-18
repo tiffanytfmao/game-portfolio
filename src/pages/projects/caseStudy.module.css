@@ -585,3 +585,23 @@
   }
   .page[data-layout="single"] [class*="guideline"] > [class*="stack"] > * { margin: 0; }
 }
+
+/* Single column: a guideline whose screenshot is close to square sets
+   the screenshot beside its text, so it is not shown oversized. */
+@media (min-width: 901px) {
+  .page[data-layout="single"] [class*="guideline"]:has(> figure img[src*="g5-emote-wheel"]) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
+    grid-template-rows: auto auto;
+    column-gap: 40px;
+    align-content: center;
+  }
+  .page[data-layout="single"] [class*="guideline"]:has(> figure img[src*="g5-emote-wheel"]) > p { grid-column: 1; }
+  .page[data-layout="single"] [class*="guideline"]:has(> figure img[src*="g5-emote-wheel"]) > p:first-child { align-self: end; }
+  .page[data-layout="single"] [class*="guideline"]:has(> figure img[src*="g5-emote-wheel"]) > p:nth-child(2) { align-self: start; }
+  .page[data-layout="single"] [class*="guideline"]:has(> figure img[src*="g5-emote-wheel"]) > figure {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    margin: 0;
+  }
+}

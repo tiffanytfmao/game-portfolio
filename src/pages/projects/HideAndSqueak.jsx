@@ -14,7 +14,7 @@ const PLAY_URL = 'https://hide-and-squeak-1ksq.onrender.com'
 const SECTIONS = [
   { id: 'overview',   label: 'Overview' },
   { id: 'terms',      label: 'Four Terms' },
-  { id: 'why',        label: 'Why It Matters' },
+  { id: 'why',        label: 'Voice Chat' },
   { id: 'survey',     label: 'Survey' },
   { id: 'peak',       label: 'Playing PEAK' },
   { id: 'game',       label: 'The Game' },
@@ -31,9 +31,9 @@ const META = [
 ]
 
 const SCOPE = [
-  ['Research', 'Survey of 12 co-op players, a PEAK session, 2 practitioner interviews'],
+  ['Research', 'Survey of 12 co-op players, a PEAK session, 2 interviews with accessibility practitioners'],
   ['Design', 'Game design, UX and UI, art, four playtest rounds'],
-  ['Result', 'A playable web game and seven guidelines. All groups said they found it fun and would play again.'],
+  ['Result', 'I made a playable web game and seven guidelines, and all groups said they found the game fun and would play again.'],
 ]
 
 /* Small pieces of game art beside section headings. Decorative only. */
@@ -61,8 +61,8 @@ function Deco({ id }) {
 const TERMS = [
   ['Friendslop', 'Relatively simple co-op games where the majority of the entertainment comes from the group dynamics and improvisation of the players themselves (Wood, 2025).'],
   ['Proximity chat', 'You can only hear nearby characters.'],
-  ['DHH', 'Deaf and hard of hearing.'],
-  ['Mixed-hearing', 'Friends with different hearing who play together.'],
+  ['DHH', 'DHH stands for deaf and hard of hearing.'],
+  ['Mixed-hearing', 'Mixed-hearing groups are friends with different hearing who play together.'],
 ]
 
 const SURVEY = [
@@ -90,43 +90,43 @@ const GUIDELINES = [
   {
     text: 'Key sounds that impact gameplay are translated into visuals for everyone directly as part of the game.',
     body: 'In Hide & Squeak the visualized sound is what the monster follows. Hearing and DHH players all rely on the same visual indicators.',
-    images: [{ src: 'g1-glow.jpg', alt: 'A player talking in a round: a soft glow shows how far her voice reaches, a caption with her name sits above her, and a marker shows where the monster is' }],
+    images: [{ src: 'g1-glow.jpg', alt: 'A player talks during a round. A soft glow shows how far her voice reaches, a caption with her name sits above her, and a marker shows where the monster is.' }],
   },
   {
     text: 'Each key sound should get a one-time easily identifiable visual indicator rather than a continuous visual stream.',
     body: 'My first iteration drew rings the whole time someone talked, and testers found it too stimulating, which was backed by previous research (Wuertz et al., 2018). After the last playtest the rings still felt too prominent, so the game now shows each player’s sound as one soft glow.',
-    images: [{ src: 'g2-one-glow.jpg', alt: 'Two players in a lit room, one talking and one typing, each with a soft glow around them' }],
+    images: [{ src: 'g2-one-glow.jpg', alt: 'Two players stand in a lit room, one talking and one typing, and each has a soft glow around them.' }],
   },
   {
     text: 'Captions are short and identify the speaker.',
     body: 'The shorter the time it takes to read and process one, the better, because while you’re reading a long caption you can’t watch the other parts of the game.',
     images: [
-      { src: 'g3-caption.jpg', alt: 'A caption bubble in Hide and Squeak: a short line of speech with the speaker’s name and face on a tag above it' },
-      { src: 'g3-transcript.jpg', alt: 'The chat transcript in Hide and Squeak: three recent lines in a column, each starting with the speaker’s face and name in their colour' },
+      { src: 'g3-caption.jpg', alt: 'A caption bubble in Hide and Squeak shows a short line of speech with the speaker’s name and face on a tag above it.' },
+      { src: 'g3-transcript.jpg', alt: 'The chat transcript in Hide and Squeak shows three recent lines in a column, each starting with the speaker’s face and name in their colour.' },
     ],
   },
   {
     text: 'Ways to communicate without voice are built into the game itself.',
     body: 'Typed chat, pings and emotes are built into Hide & Squeak. Players should not have to make a game accessible for themselves, since it puts the burden on the people who need it most.',
-    images: [{ src: 'g4-foyer-controls.jpg', alt: 'The foyer with the controls listed beside it: ping, emote, scream and chat, while one player types and two talk' }],
+    images: [{ src: 'g4-foyer-controls.jpg', alt: 'In the foyer one player types and two talk, and the ping, emote, scream and chat controls are listed beside the room.' }],
   },
   {
     text: 'All methods of communication should have the same impact in game and take similar effort.',
     body: 'A typed line makes the same glow as a spoken one, and pings and emotes take one click or drag while you keep moving.',
-    images: [{ src: 'g5-emote-wheel.jpg', alt: 'The emote wheel open around a player: haha, here, a question mark, run and wait, one per direction' }],
+    images: [{ src: 'g5-emote-wheel.jpg', alt: 'The emote wheel is open around a player and shows haha, here, a question mark, run and wait, one in each direction.' }],
   },
   {
     text: 'Succeeding does not depend on speaking, and time-sensitive information should not rely on speech alone.',
     body: null,
-    images: [{ src: 'g6-monster-following.jpg', alt: 'A full round screen: the monster follows two players through a hallway with a marker over it, the Settings button at the top, the minimap and the sound controls at the bottom' }],
+    images: [{ src: 'g6-monster-following.jpg', alt: 'On the full screen during a round, the monster follows two players through a hallway with a marker over it, the Settings button is at the top, and the minimap and sound controls are at the bottom.' }],
   },
   {
     stack: true,
     text: 'Allow each player to set volume by source, mono or stereo, and how sensitive the game is to their voice.',
     body: 'People have different ways of processing audio. One DHH player could not monitor his volume and a shout gave away his hiding spot, so I added a mic check to adjust in-game volume perception.',
     images: [
-      { src: 'g7-settings-general.png', alt: 'The General tab of Settings: difficulty and text size, with the controls listed below' },
-      { src: 'g7-settings-audio.png', alt: 'The Audio tab of Settings: microphone mode, captions, mono or stereo, master, sound effect and music volume, and a Redo Mic Test button' },
+      { src: 'g7-settings-general.png', alt: 'The General tab of Settings has difficulty and text size, with the controls listed below.' },
+      { src: 'g7-settings-audio.png', alt: 'The Audio tab of Settings has microphone mode, captions, mono or stereo, master, sound effect and music volume, and a Redo Mic Test button.' },
     ],
   },
 ]
@@ -147,7 +147,7 @@ export default function HideAndSqueak() {
       title="Hide & Squeak: Building Access to Player Talk into a Co-op Game for Mixed-Hearing Groups"
       breadcrumbLabel="Hide & Squeak"
       meta={META}
-      heroMedia={{ src: `${BASE}/g1-glow.jpg`, alt: 'A round of Hide and Squeak seen from above: two players stand in a lit circle of the mansion, a soft glow shows how far one player’s voice reaches, a caption with her name, Isabella, sits above her, and a marker in the corner points toward the monster', maxWidth: 1680 }}
+      heroMedia={{ src: `${BASE}/g1-glow.jpg`, alt: 'In a round of Hide and Squeak seen from above, two players stand in a lit circle of the mansion, a soft glow shows how far one player’s voice reaches, a caption with her name, Isabella, sits above her, and a marker in the corner points toward the monster.', maxWidth: 1680 }}
       sections={SECTIONS}
       tags={['Game Design', 'Accessibility', 'Research', 'Multiplayer']}
       skipTo="guidelines"
@@ -167,8 +167,7 @@ export default function HideAndSqueak() {
         </p>
         <p className={cs.prose}>
           I wanted to know how a game's own mechanics could help deaf, hard of hearing, and hearing
-          friends communicate. I surveyed co-op players, ran a play session of PEAK, interviewed two
-          accessibility practitioners and ran four rounds of playtests with friends.
+          friends communicate.
         </p>
         <table className={h.table}>
           <tbody>
@@ -191,7 +190,7 @@ export default function HideAndSqueak() {
       </Section>
 
       {/* ── Four Terms ── */}
-      <Section id="terms" aside={<Deco id="terms" />} label="Four Terms" claim="I want to introduce four terms before we start.">
+      <Section id="terms" aside={<Deco id="terms" />} label="Four Terms" claim="I use four terms on this page.">
         <table className={h.table}>
           <tbody>
             {TERMS.map(([term, def]) => (
@@ -204,16 +203,16 @@ export default function HideAndSqueak() {
       {/* ── Why It Matters ── */}
       <Section
         id="why" aside={<Deco id="why" />}
-        label="Why It Matters"
+        label="Voice Chat"
         claim="Most of the fun in these games comes from friends talking to each other."
       >
         <p className={cs.prose}>
           Players who did not speak in games were overlooked, and silence could be interpreted as
-          hostility (Wadley et al., 2015). So what happens to players who can’t hear or process
-          audio when games rely solely on voice chat?
+          hostility (Wadley et al., 2015). Players who can’t hear or process audio are left out when a
+          game relies only on voice chat.
         </p>
         <p className={cs.prose}>
-          The answer is usually captions. However, even at larger game companies, accessibility is
+          The usual fix is captions. However, even at larger game companies, accessibility is
           usually tacked on at the end and disabled users are rarely directly tested with.
         </p>
       </Section>
@@ -266,7 +265,7 @@ export default function HideAndSqueak() {
       <Section
         id="game" aside={<Deco id="game" />}
         label="The Game"
-        claim="I built a game, Hide & Squeak, to test what I had learned."
+        claim="I built Hide & Squeak, a co-op web game for mixed-hearing groups."
       >
         <p className={cs.prose}>
           Players sneak through a mansion collecting keys while a monster that only hears hunts them.
@@ -293,7 +292,7 @@ export default function HideAndSqueak() {
           />
         </figure>
         <figure className={`${cs.figure} ${cs.wide}`}>
-          <img src={`${BASE}/mansion-map.jpg`} alt="The full map of the mansion in Hide and Squeak, painted rooms seen from above: bedrooms, a dining room, a conservatory with a fountain, a ballroom and a foyer" className={cs.media} loading="lazy" />
+          <img src={`${BASE}/mansion-map.jpg`} alt="The full map of the mansion in Hide and Squeak is painted from above and shows bedrooms, a dining room, a conservatory with a fountain, a ballroom and a foyer." className={cs.media} loading="lazy" />
         </figure>
       </Section>
 
@@ -325,7 +324,7 @@ export default function HideAndSqueak() {
       <Section
         id="guidelines" aside={<Deco id="guidelines" />}
         label="Seven Guidelines"
-        claim="What I learned from building and testing the game became seven guidelines."
+        claim="I wrote seven guidelines for developers from building and testing Hide & Squeak."
       >
         {GUIDELINES.map((g, i) => (
           <div key={g.text} className={h.guideline}>
@@ -346,7 +345,7 @@ export default function HideAndSqueak() {
       <Section
         id="next"
         label="Next Steps"
-        claim="I learned that accessibility is less about adding more features and visuals and more about how to design information directly into the system."
+        claim="I plan to test with more DHH players and try the guidelines on a different kind of co-op game."
       >
         <p className={cs.prose}>
           Next I want to test with more DHH players in a remote setting, try the guidelines on a

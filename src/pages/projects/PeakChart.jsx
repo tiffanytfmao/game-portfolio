@@ -5,7 +5,7 @@ import s from './PeakChart.module.css'
    real page text in the site font; only the lines and doodles are drawn. */
 
 const PEAK = {
-  title: 'How connected P1 felt, from 1 to 5',
+  title: 'P1 rated how connected she felt, from 1 to 5',
   rounds: [
     { round: 'Round 1', audio: 'game audio in mono', score: 2, note: '3 or 4 looking back', icon: 'ear' },
     { round: 'Round 2', audio: 'no audio, implant off', score: 2, note: '', icon: 'earOff' },

@@ -31,7 +31,7 @@ const META = [
 ]
 
 const SCOPE = [
-  ['Research', 'Survey of 12 co-op players, a PEAK session, 2 interviews with accessibility practitioners'],
+  ['Research', 'Survey of 12 co-op players and a PEAK session'],
   ['Design', 'Game design, UX and UI, art, four playtest rounds'],
   ['Result', 'I made a playable web game and seven guidelines, and all groups said they found the game fun and would play again.'],
 ]
@@ -147,7 +147,7 @@ export default function HideAndSqueak() {
       title="Hide & Squeak: Building Access to Player Talk into a Co-op Game for Mixed-Hearing Groups"
       breadcrumbLabel="Hide & Squeak"
       meta={META}
-      heroMedia={{ src: `${BASE}/g1-glow.jpg`, alt: 'In a round of Hide and Squeak seen from above, two players stand in a lit circle of the mansion, a soft glow shows how far one player’s voice reaches, a caption with her name, Isabella, sits above her, and a marker in the corner points toward the monster.', maxWidth: 1680 }}
+      heroMedia={{ src: `${BASE}/glow-monster.mp4`, poster: `${BASE}/glow-monster-poster.jpg`, alt: 'In a mansion corridor a speech bubble reading over here appears above the player Tiff, rings of light spread out from her, and the monster turns and walks toward her as she runs away' }}
       sections={SECTIONS}
       tags={['Game Design', 'Accessibility', 'Research', 'Multiplayer']}
       skipTo="guidelines"
@@ -282,15 +282,6 @@ export default function HideAndSqueak() {
             ))}
           </tbody>
         </table>
-        <figure className={cs.figure}>
-          <video
-            className={cs.media}
-            src={`${BASE}/glow-monster.mp4`}
-            poster={`${BASE}/glow-monster-poster.jpg`}
-            aria-label="In a mansion corridor a speech bubble reading over here appears above the player Tiff, rings of light spread out from her, and the monster turns and walks toward her as she runs away"
-            controls muted loop playsInline preload="metadata"
-          />
-        </figure>
         <figure className={`${cs.figure} ${cs.wide}`}>
           <img src={`${BASE}/mansion-map.jpg`} alt="The full map of the mansion in Hide and Squeak is painted from above and shows bedrooms, a dining room, a conservatory with a fountain, a ballroom and a foyer." className={cs.media} loading="lazy" />
         </figure>

@@ -561,3 +561,27 @@
 .page[data-layout="single"] .heroFooter,
 .page[data-layout="single"] .metaFields { max-width: 840px; }
 .page[data-layout="single"] .metaField { min-width: 150px; }
+
+/* Single column: a section's decorative art sits at the right end of
+   its heading, and stacked image sets go side by side. */
+.page[data-layout="single"] .sectionLeft {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 24px;
+  align-items: end;
+}
+.page[data-layout="single"] .sectionLeft > * { grid-column: 1; }
+.page[data-layout="single"] .sectionLeft > [class*="deco"] {
+  grid-column: 2;
+  grid-row: 1 / span 3;
+  margin: 0;
+}
+@media (min-width: 721px) {
+  .page[data-layout="single"] [class*="guideline"] > [class*="stack"] {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    align-items: start;
+  }
+  .page[data-layout="single"] [class*="guideline"] > [class*="stack"] > * { margin: 0; }
+}

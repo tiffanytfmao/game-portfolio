@@ -143,6 +143,7 @@ export default function HideAndSqueak() {
   return (
     <CaseStudyLayout
       id="hideandsqueak"
+      layout="single"
       title="Hide & Squeak: Building Access to Player Talk into a Co-op Game for Mixed-Hearing Groups"
       breadcrumbLabel="Hide & Squeak"
       meta={META}

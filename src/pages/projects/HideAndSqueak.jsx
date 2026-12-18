@@ -336,7 +336,7 @@ export default function HideAndSqueak() {
       <Section
         id="next"
         label="Next Steps"
-        claim="I plan to test with more DHH players and try the guidelines on a different kind of co-op game."
+        claim="I learned that accessibility is less about adding more features and visuals and more about how to design information directly into the system."
       >
         <p className={cs.prose}>
           Next I want to test with more DHH players in a remote setting, try the guidelines on a

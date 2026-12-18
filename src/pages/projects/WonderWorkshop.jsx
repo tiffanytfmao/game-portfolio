@@ -495,10 +495,12 @@ export default function WonderWorkshop() {
 
             <p className={styles.embedNote}>
               <span className={styles.embedNoteIcon} aria-hidden="true">◆</span>
-              The game below runs in an embedded frame and takes over the arrow
-              keys while it has focus. Press <kbd>Esc</kbd> then <kbd>Tab</kbd> to
-              step back out to the page, or open it in its own tab using the link
-              underneath.
+              <span>
+                The game below runs in an embedded frame and takes over the arrow
+                keys while it has focus. Press <kbd>Esc</kbd> then <kbd>Tab</kbd> to
+                step back out to the page, or open it in its own tab using the link
+                underneath.
+              </span>
             </p>
 
             <div className={styles.gameCard}>

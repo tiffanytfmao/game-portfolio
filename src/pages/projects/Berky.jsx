@@ -28,10 +28,6 @@ const ROLE = [
     title: 'My Role',
     body: 'I worked on ideation and concept direction, user research and synthesis, and the high-fidelity app UI, and I was UI lead for the digital companion.',
   },
-  {
-    title: 'Team',
-    body: 'I worked with Elisa, Precious, and Skye.',
-  },
 ]
 
 const PAIN_POINTS = [
@@ -42,7 +38,7 @@ const PAIN_POINTS = [
   },
   {
     title: 'The effort gap',
-    body: 'Manual waste sorting is viewed as tedious, requiring more effort than standard recycling with no visible payoff. Residents put in the work of sorting and see nothing in return.',
+    body: 'Manual waste sorting is viewed as tedious, requiring more effort than standard recycling with no visible payoff.',
     note: 'They stop sorting.',
   },
   {
@@ -103,10 +99,6 @@ const APP_FEATURES = [
     title: "Berky's status",
     body: 'The app shows live readings of Capacity, C:N Ratio, Moisture, and pH, so people can follow how the compost is doing.',
   },
-  {
-    title: 'Mascot design',
-    body: "We drew Berky as a cute illustrated worm so that residents feel they are looking after something alive.",
-  },
 ]
 
 export default function Berky() {
@@ -133,8 +125,7 @@ export default function Berky() {
         </p>
         <p className={cs.prose}>
           Berky doubles as a public play structure, workout space, and organic waste drop-off, all
-          while educating the community about the composting process. My role as UI lead was to
-          contribute heavily to initial idea generation and design the high-fidelity app.
+          while educating the community about the composting process.
         </p>
 
         <div className={cs.cols2} data-berky="role">
@@ -288,8 +279,7 @@ export default function Berky() {
         claim="Berky is a worm installation in the community garden where people drop off organic waste and watch it compost."
       >
         <p className={cs.prose}>
-          Our goal is to help Berkeley move toward food self-reliance. Berky pairs a physical
-          worm installation with a companion app.
+          Our goal is to help Berkeley move toward food self-reliance.
         </p>
 
         <div className={cs.cols2}>
@@ -333,9 +323,7 @@ export default function Berky() {
         <p className={cs.prose}>
           Berky is paired with a companion app that people can use when they are away from the
           garden.
-          Users can track Berky's health status, see what organic material is needed, monitor
-          composting progress, and earn rewards redeemable at local grocery stores. Push
-          notifications prompt users when Berky is hungry. We chose a playful, modern look and drew
+          We chose a playful, modern look and drew
           Berky in the app as a cute worm so people stay attached to her after they leave the
           playground.
         </p>

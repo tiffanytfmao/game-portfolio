@@ -48,7 +48,7 @@ const GAPS = [
   },
   {
     title: 'Leave approval had no audit trail',
-    body: 'Approval happened over email chains. Neither employer nor employee had a timestamped record of decisions, which was a compliance risk.',
+    body: 'Neither employer nor employee had a timestamped record of decisions, which was a compliance risk.',
   },
   {
     title: 'Employees could not see the status of their leave',
@@ -59,7 +59,7 @@ const GAPS = [
 const DISCOVERY = [
   {
     title: 'Policy deep dive',
-    body: 'I mapped the ADA, California PDL, and SHC eligibility rules into a compliance matrix before I designed any user flows.',
+    body: 'I mapped the ADA, California PDL, and SHC eligibility rules into a compliance matrix.',
   },
   {
     title: 'Stakeholder interviews',
@@ -78,11 +78,11 @@ const PRINCIPLES = [
   },
   {
     title: 'Separate views for HR and employees',
-    body: 'HR and employees share a leave case but need different controls, so each group gets its own view.',
+    body: 'HR and employees share a leave case but need different controls.',
   },
   {
     title: 'Fit the existing architecture',
-    body: "PDL had to work within the existing leave engine. We didn't have room for a rebuild.",
+    body: "We didn't have room for a rebuild.",
   },
 ]
 
@@ -131,8 +131,7 @@ export default function Cocoon() {
           client deal was blocked on it. That deal set the six-week timeline.
         </p>
         <p className={cs.prose}>
-          This was Cocoon's first end-to-end PDL product. I was its first dedicated designer, and
-          simultaneously a front-end engineer shipping its components.{' '}
+          This was Cocoon's first end-to-end PDL product. I was its first dedicated designer.{' '}
           <a
             href="https://www.linkedin.com/posts/at-cocoon-were-all-about-pushing-the-boundaries-share-7232836636621815810-ImsP/"
             target="_blank"
@@ -213,7 +212,7 @@ export default function Cocoon() {
         claim="We built one planner where employees file their SHC certification, follow their approval, and see their estimated pay."
       >
         <p className={cs.prose}>
-          SHC certification, approval, and pay visibility became one flow. The planner reveals fields
+          The planner reveals fields
           progressively rather than all at intake, routes approval through the employer's existing
           view, and shows a live timeline with an estimated pay range from the first screen.
         </p>
@@ -302,8 +301,7 @@ export default function Cocoon() {
         <div data-cc="pair">
         <p className={cs.prose}>
           If we showed every SHC field at intake, employees would have to read fields they did not
-          need yet. We split the form into three contextual steps, surfacing each
-          field only when it became relevant. That meant more engineering states to manage, so I cut
+          need yet. We split the form into three contextual steps. That meant more engineering states to manage, so I cut
           the cost by using a theme-wrapped JSON form already in the codebase.
         </p>
         <figure className={cs.figure}>

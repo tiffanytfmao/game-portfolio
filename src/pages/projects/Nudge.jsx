@@ -112,7 +112,7 @@ export default function Nudge() {
           Nudge is a wall-mounted hook box and a companion table that move and glow when you need
           something. When rain is in the forecast, the umbrella hook tilts toward you. When climbing
           is on the calendar at 6pm, the gear hook lights up. The reminder comes from furniture you
-          already walk past, so you get it in the last few seconds before you leave.
+          already walk past.
         </p>
         <figure className={cs.figure}>
           <img
@@ -198,8 +198,7 @@ export default function Nudge() {
           <p className={cs.label}>The system signals only in the entryway</p>
           <p className={cs.blockBody}>
             People dismiss a reminder that comes too early and then forget it, and a reminder that
-            comes too late is no use. The entryway is the only place where a reminder is both timely
-            and still actionable, so the system stays silent everywhere else.
+            comes too late is no use.
           </p>
         </div>
       </Section>
@@ -271,8 +270,7 @@ export default function Nudge() {
           noise. The second was what counts as a match. People write calendar titles in their own
           words, so "bouldering sesh" and "climbing @ IB" both have to land on the same hook. The
           third was what happens when three reminders fire at once. I added a coordination layer for
-          that case, so the hooks do not each react on their own. Four hooks tilting at the same
-          time would tell you nothing.
+          that case, so the hooks do not each react on their own.
         </p>
         <figure className={cs.figure}>
           <img src={`${BASE}/electronics.png`} alt="ESP32 and servo motors wired on a breadboard" className={cs.media} />
@@ -282,8 +280,6 @@ export default function Nudge() {
           </figcaption>
         </figure>
       </Section>
-
-      <Milestone>The System · Shipped at Jacobs Design Showcase</Milestone>
 
       {/* ── The System ── */}
       <Section id="final" label="The System" claim="We built a hook box and a table, and both worked end to end in the demo.">
@@ -317,8 +313,7 @@ export default function Nudge() {
           ))}
         </div>
         <p className={cs.note}>
-          The CAD and CNC work was Joy and Charlie's. They designed the hook rotation mechanism
-          together, and Joy CAD'd the tulip table for single-sheet milling; the fabrication, finishing,
+          The CAD and CNC work was Joy and Charlie's. Joy CAD'd the tulip table for single-sheet milling; the fabrication, finishing,
           and enclosure design were theirs. I supported the builds, and my software had to fit the
           mechanisms they made. Servo torque limits and hook travel restricted which signals I could
           use. Joy He took the build photographs.

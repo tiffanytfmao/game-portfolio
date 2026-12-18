@@ -52,14 +52,12 @@ const PROTOTYPES = [
   {
     title: 'Cosmetic evolution',
     img: `${BASE}/initial%20concept%201.png`,
-    caption: 'The controller grows cosmetic parts as the player levels up.',
     what: 'I designed the controller to grow horns as players leveled up, cosmetic parts that deployed automatically from the body once a threshold was hit.',
     feedback: 'Users in testing thought it looked cool, but felt the evolving interaction too strictly limited what the game could be.',
   },
   {
     title: 'Difficulty escalation',
     img: `${BASE}/initial%20concept%202.png`,
-    caption: 'Parts detach as the player progresses, and the player keeps them as trophies.',
     what: 'Parts physically detached as players progressed. The removed pieces became a trophy to keep.',
     feedback: 'The interaction read as the controller breaking, and it created frustration. We kept the idea of progress the player can hold and changed the form so that pieces are added to the controller.',
   },
@@ -75,7 +73,7 @@ const PRINCIPLES = [
 const DECISIONS = [
   {
     title: 'Physical bits you can hold',
-    body: 'A digital badge only exists on a screen the player is looking at. A physical bit that slots into the controller can be shown to a friend, compared, even traded. Children aged 8 to 12 play with friends and want to show what they have earned, and a bit they can hold lets them do that.',
+    body: 'A digital badge only exists on a screen the player is looking at. A physical bit that slots into the controller can be shown to a friend, compared, even traded.',
     img: `${BASE}/prototype.png`,
     maxWidth: 544,
   },
@@ -87,7 +85,7 @@ const DECISIONS = [
   },
   {
     title: 'Children decide how their bits look',
-    body: "Every Palbit can be personalized. The design intent was to give children ownership over what their progression looked like, so the look of their progress was theirs to decide. Research into child development showed autonomy and self-expression are central at this age, part of how kids form identity and confidence.",
+    body: "Every Palbit can be personalized. The design intent was to give children ownership over what their progression looked like. Research into child development showed autonomy and self-expression are central at this age, part of how kids form identity and confidence.",
   },
   {
     title: 'Social visibility as a core feature',
@@ -128,7 +126,7 @@ export default function Palbits() {
           Palbits is a physical-digital controller system. It started from a brief to design a
           unique controller. I had a concept immediately. Kids spend hundreds of hours holding a
           controller, and yet no controller on the market had been designed to show signs of those
-          hours. I wanted a controller that shows those hours. It took two failed prototypes, child
+          hours. It took two failed prototypes, child
           development psychology, 3D printing iterations, and a pivot away from our original
           audience to design one.
         </p>
@@ -151,8 +149,7 @@ export default function Palbits() {
       >
         <p className={cs.prose}>
           Most parts of a game grow with the player. The character levels up, the inventory fills
-          and the world expands, but the controller stays as it was on day one. We
-          set out to make the controller change as the player progresses.
+          and the world expands, but the controller stays as it was on day one.
         </p>
         <p className={cs.prose} style={{ fontStyle: 'italic', color: 'var(--cs-ink)' }}>
           We also asked how we might define "fun" and translate it into controller design.
@@ -269,7 +266,6 @@ export default function Palbits() {
           ))}
         </div>
 
-        <p className={cs.label} style={{ marginTop: 8 }}>Concept images of children using the controller</p>
         <div className={cs.cols2}>
           <figure className={cs.figure}>
             <img

@@ -78,7 +78,7 @@ const QUOTES = [
   },
   {
     text: '"I wish I could move around and go to different places within the workshop."',
-    insight: 'Kids consistently wanted to explore beyond one room. They asked for a bigger world, more characters and more areas.',
+    insight: 'Kids consistently wanted to explore beyond one room.',
   },
   {
     text: '"I imagine playing this at home and with friends... doing the crafts together."',
@@ -253,7 +253,7 @@ export default function WonderWorkshop() {
             <p className={styles.tagline}>Characters give children craft tasks, and the children build each one by hand with real materials.</p>
 
             <p className={styles.prose}>
-              Wonder Workshop is a browser-based crafting game for children aged 9 to 12, set inside a hand-built workshop world where kids complete real physical craft tasks alongside material-based creature characters. We set out to design a game that <strong>supports creativity</strong> instead of rewarding consumption.
+              Wonder Workshop is a browser-based crafting game for children aged 9 to 12, set inside a hand-built workshop world. We set out to design a game that <strong>supports creativity</strong> instead of rewarding consumption.
             </p>
 
             <div className={styles.roleBlock}>
@@ -390,7 +390,7 @@ export default function WonderWorkshop() {
             <h2 className={styles.sectionLabel}>The Game</h2>
 
             <p className={styles.prose}>
-              Wonder Workshop is a single-player crafting game for kids 9 to 12, set in a cozy workshop world. Characters made of craft materials give you small making tasks. You build the real thing with your own hands and materials, then keep it in a scrapbook. There is no rush and no way to lose.
+              Wonder Workshop is a single-player crafting game for kids 9 to 12, set in a cozy workshop world. There is no rush and no way to lose.
             </p>
 
             <div className={styles.contextGrid}>
@@ -484,7 +484,7 @@ export default function WonderWorkshop() {
               </div>
               <div className={styles.decisionSplit}>
                 <div className={styles.decisionText}>
-                  <p className={styles.prose}>Children make progress by finishing crafts. There is no grading, no leaderboard and no punishment when a craft goes wrong. Finished work goes in a scrapbook.</p>
+                  <p className={styles.prose}>Children make progress by finishing crafts. There is no grading, no leaderboard and no punishment when a craft goes wrong.</p>
                   <p className={styles.prose}>Scoring shifts a child from "what if I try this" to "will this be good enough." That suppresses experimentation, and experimentation is what the game is for.</p>
                   <p className={styles.prose}>Streaks can keep more players in the first week. They also drive players away, because a child who breaks a streak has to face how far behind they are when they return. We designed for children who are still playing after six months.</p>
                 </div>

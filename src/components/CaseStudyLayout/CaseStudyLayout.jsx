@@ -5,9 +5,6 @@ import NextCaseStudy from '../NextCaseStudy/NextCaseStudy'
 import { scrollToId } from '../../utils/scroll'
 import { useDocumentTitle } from '../../hooks/useDocumentTitle'
 import styles from '../../pages/projects/caseStudy.module.css'
-import '../../pages/projects/layouts/bands.css'
-import '../../pages/projects/layouts/lead.css'
-import '../../pages/projects/layouts/gallery.css'
 
 /* Lets <Section> register itself with the layout's scroll observer without
    every case study having to thread refs through by hand. */
@@ -82,7 +79,7 @@ export default function CaseStudyLayout({
   }, [])
 
   return (
-    <div className={`${styles.page} ${variant === 'warm' ? styles.warm : ''}`} data-layout={new URLSearchParams(window.location.search).get('layout') || layout} data-cs="page" data-page={id}>
+    <div className={`${styles.page} ${variant === 'warm' ? styles.warm : ''}`} data-layout={(import.meta.env.DEV && new URLSearchParams(window.location.search).get('layout')) || layout} data-cs="page" data-page={id}>
       <Link to="/" className={styles.backBtn}>
         <span className={styles.backArrow} aria-hidden="true">←</span> Back
       </Link>

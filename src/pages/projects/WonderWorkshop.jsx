@@ -170,7 +170,7 @@ export default function WonderWorkshop() {
       data-cs="page" data-page="wonder"
       // This page has its own shell, so it reads the layout the same way
       // CaseStudyLayout does: ?layout=split shows the earlier layout.
-      data-layout={new URLSearchParams(window.location.search).get('layout') || 'single'}
+      data-layout={(import.meta.env.DEV && new URLSearchParams(window.location.search).get('layout')) || 'single'}
     >
       {/* Back */}
       <Link to="/" className={styles.backBtn}>

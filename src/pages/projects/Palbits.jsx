@@ -1,6 +1,7 @@
 import CaseStudyLayout, { Section, Milestone } from '../../components/CaseStudyLayout/CaseStudyLayout'
 import { asset } from '../../utils/asset'
 import cs from './caseStudy.module.css'
+import './layouts/single-palbits.css'
 
 const BASE = asset('palbit assets')
 
@@ -115,6 +116,7 @@ export default function Palbits() {
       meta={META}
       heroMedia={{ src: `${BASE}/hero.png`, alt: 'Palbits evolving controller system' }}
       sections={SECTIONS}
+      layout="single"
     >
       {/* ── Overview ── */}
       <Section
@@ -156,7 +158,7 @@ export default function Palbits() {
           We also asked how we might define "fun" and translate it into controller design.
         </p>
 
-        <div className={cs.cols3}>
+        <div className={cs.cols3} data-cs="context">
           {CONTEXT.map((c) => (
             <div key={c.title} className={cs.block}>
               <p className={cs.blockTitle}>{c.title}</p>
@@ -192,22 +194,26 @@ export default function Palbits() {
           ))}
         </div>
 
-        <p className={cs.prose}>
-          Between the two prototypes, I saw that we had designed how the reward looks before we
-          knew how earning it should feel for these players.
-        </p>
+        {/* Single layout sets this paragraph beside the sketch. In the
+            split layout the wrapper has no styles of its own. */}
+        <div data-cs="sketch-row">
+          <p className={cs.prose}>
+            Between the two prototypes, I saw that we had designed how the reward looks before we
+            knew how earning it should feel for these players.
+          </p>
 
-        <figure className={cs.figure}>
-          <img
-            src={`${BASE}/concept%20sketch.png`}
-            alt="Early concept sketches"
-            className={cs.media}
-            style={{ maxWidth: 426 }}
-          />
-          <figcaption className={cs.caption}>
-            These sketches show early ideas for the physical form of the controller.
-          </figcaption>
-        </figure>
+          <figure className={cs.figure}>
+            <img
+              src={`${BASE}/concept%20sketch.png`}
+              alt="Early concept sketches"
+              className={cs.media}
+              style={{ maxWidth: 426 }}
+            />
+            <figcaption className={cs.caption}>
+              These sketches show early ideas for the physical form of the controller.
+            </figcaption>
+          </figure>
+        </div>
       </Section>
 
       {/* ── The Pivot ── */}
@@ -292,9 +298,9 @@ export default function Palbits() {
         label="Design Decisions"
         claim="We chose physical bits, discrete milestones, customization, and bits that friends can see."
       >
-        <div className={cs.stack} style={{ marginTop: 0 }}>
+        <div className={cs.stack} style={{ marginTop: 0 }} data-cs="decisions">
           {DECISIONS.map((d) => (
-            <div key={d.title} className={cs.block}>
+            <div key={d.title} className={cs.block} data-cs={d.img ? 'decision-img' : 'decision'}>
               <p className={cs.blockTitle}>{d.title}</p>
               <p className={cs.blockBody}>{d.body}</p>
               {d.img && (

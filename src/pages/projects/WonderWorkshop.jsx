@@ -6,6 +6,7 @@ import { asset } from '../../utils/asset'
 import { scrollToId } from '../../utils/scroll'
 import { useDocumentTitle } from '../../hooks/useDocumentTitle'
 import styles from './WonderWorkshop.module.css'
+import './layouts/single-wonder.css'
 
 const BASE = asset('wonder workshop assets')
 
@@ -164,7 +165,13 @@ export default function WonderWorkshop() {
   }, [])
 
   return (
-    <div className={styles.page}>
+    <div
+      className={styles.page}
+      data-cs="page" data-page="wonder"
+      // This page has its own shell, so it reads the layout the same way
+      // CaseStudyLayout does: ?layout=split shows the earlier layout.
+      data-layout={new URLSearchParams(window.location.search).get('layout') || 'single'}
+    >
       {/* Back */}
       <Link to="/" className={styles.backBtn}>
         <span className={styles.backDiamond} aria-hidden="true">◆</span> Back

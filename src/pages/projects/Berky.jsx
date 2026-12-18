@@ -1,6 +1,7 @@
 import CaseStudyLayout, { Section, Milestone } from '../../components/CaseStudyLayout/CaseStudyLayout'
 import { asset } from '../../utils/asset'
 import cs from './caseStudy.module.css'
+import './layouts/single-berky.css'
 
 const BASE = asset('berky assets')
 
@@ -117,6 +118,7 @@ export default function Berky() {
       meta={META}
       heroMedia={{ src: `${BASE}/mockup%20berky.png`, alt: 'Berky the Worm app and installation mockup', maxWidth: 775 }}
       sections={SECTIONS}
+      layout="single"
     >
       {/* ── Overview ── */}
       <Section
@@ -135,7 +137,7 @@ export default function Berky() {
           contribute heavily to initial idea generation and design the high-fidelity app.
         </p>
 
-        <div className={cs.cols2}>
+        <div className={cs.cols2} data-berky="role">
           {ROLE.map((r) => (
             <div key={r.title} className={cs.block}>
               <p className={cs.blockTitle}>{r.title}</p>
@@ -144,7 +146,7 @@ export default function Berky() {
           ))}
         </div>
 
-        <figure className={cs.figure}>
+        <figure className={cs.figure} data-berky="video">
           <video
             src={`${BASE}/berky%20mockup%20demo.mp4`}
             className={cs.media}
@@ -172,7 +174,7 @@ export default function Berky() {
           result.
         </p>
 
-        <div className={cs.stack}>
+        <div className={cs.stack} data-berky="text">
           {PAIN_POINTS.map((p) => (
             <div key={p.title} className={cs.block}>
               <p className={cs.blockTitle}>{p.title}</p>
@@ -205,7 +207,7 @@ export default function Berky() {
           </div>
         </div>
 
-        <div className={cs.cols3}>
+        <div className={cs.cols3} data-berky="photos">
           {RESEARCH_PHOTOS.map((p) => (
             <figure key={p.src} className={cs.figure}>
               <img src={p.src} alt={p.alt} className={cs.media} />
@@ -213,7 +215,7 @@ export default function Berky() {
           ))}
         </div>
 
-        <div className={cs.block}>
+        <div className={cs.block} data-berky="text">
           <p className={cs.label}>Key insight</p>
           <p className={cs.blockBody}>
             Residents were held back by disgust, by effort, and by not knowing where their waste
@@ -229,7 +231,7 @@ export default function Berky() {
         label="The Hypothesis"
         question="If composting is easier to understand, easier to get to, and gives people a reward, more residents will start composting and keep doing it, and less organic waste will go to landfills."
       >
-        <div className={cs.cols2} style={{ marginTop: 0 }}>
+        <div className={cs.cols2} style={{ marginTop: 0 }} data-berky="sketches">
           <figure className={cs.figure}>
             <img src={`${BASE}/image%2014.png`} alt="Berky scenario storyboard" className={cs.media} />
             <figcaption className={cs.caption}>
@@ -254,7 +256,7 @@ export default function Berky() {
           single object.
         </p>
 
-        <div className={cs.cols3}>
+        <div className={cs.cols3} data-berky="concepts">
           {CONCEPTS.map((c) => (
             <div key={c.title} className={cs.block}>
               <figure className={cs.figure}>
@@ -267,7 +269,7 @@ export default function Berky() {
           ))}
         </div>
 
-        <div className={cs.block}>
+        <div className={cs.block} data-berky="text">
           <p className={cs.label}>Reasons for choosing the worm</p>
           <p className={cs.blockBody}>
             After early prototyping, the team chose the community compost worm. The locker felt
@@ -307,7 +309,7 @@ export default function Berky() {
           </div>
         </div>
 
-        <figure className={cs.figure}>
+        <figure className={cs.figure} data-berky="model">
           <img
             src={`${BASE}/Group%204710.png`}
             alt="Annotated Berky physical installation model"
@@ -338,7 +340,7 @@ export default function Berky() {
           playground.
         </p>
 
-        <div className={cs.cols2}>
+        <div className={cs.cols2} data-berky="screens">
           <figure className={cs.figure}>
             <img
               src={`${BASE}/Group%204711.png`}
@@ -351,7 +353,7 @@ export default function Berky() {
           </figure>
         </div>
 
-        <div className={cs.stack}>
+        <div className={cs.stack} data-berky="text">
           {APP_FEATURES.map((f) => (
             <div key={f.title} className={cs.block}>
               <p className={cs.blockTitle}>{f.title}</p>

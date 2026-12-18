@@ -1,0 +1,378 @@
+/* Wonder Workshop, layout="single".
+   Every rule is scoped under [data-cs="page"][data-page="wonder"][data-layout="single"].
+   The page has its own shell and module CSS, so module classes are
+   matched with [class*="_name_"]. One 840px column, 16px body text,
+   76px between sections, plain lists in place of bordered cards. */
+
+/* ── Column ── */
+/* One reading width for every run of text, about 70 characters a line. */
+[data-cs="page"][data-page="wonder"][data-layout="single"] { --ww-measure: 520px; }
+@media (min-width: 901px) {
+  [data-cs="page"][data-page="wonder"][data-layout="single"] [class*="_body_"] {
+    grid-template-columns: minmax(312px, 1fr) minmax(0, 840px) minmax(0, 1fr);
+  }
+}
+
+/* ── Title facts: a plain row ── */
+[data-cs="page"][data-page="wonder"][data-layout="single"] [class*="_metaRow_"] {
+  justify-content: flex-start;
+  gap: 16px 56px;
+  padding: 0;
+  border: none;
+  background: none;
+  margin-bottom: var(--space-8);
+}
+
+/* ── Hero sits in the column ── */
+[data-cs="page"][data-page="wonder"][data-layout="single"] [class*="_hero_"] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 0 var(--space-6);
+  background: none;
+}
+[data-cs="page"][data-page="wonder"][data-layout="single"] [class*="_heroGif_"] {
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-md);
+}
+[data-cs="page"][data-page="wonder"][data-layout="single"] [class*="_heroFooter_"] {
+  padding: var(--space-4) 0 0;
+  background: none;
+}
+[data-cs="page"][data-page="wonder"][data-layout="single"] [class*="_tag_"] {
+  color: var(--color-text-light);
+  border-color: var(--color-border-strong);
+  background: none;
+}
+[data-cs="page"][data-page="wonder"][data-layout="single"] [class*="_skipBtn_"] { box-shadow: none; }
+@media (max-width: 600px) {
+  [data-cs="page"][data-page="wonder"][data-layout="single"] [class*="_hero_"] { padding: 0 var(--space-4); }
+}
+@media (min-width: 901px) {
+  [data-cs="page"][data-page="wonder"][data-layout="single"] [class*="_hero_"] {
+    grid-template-columns: minmax(312px, 1fr) minmax(0, 840px) minmax(0, 1fr);
+  }
+  [data-cs="page"][data-page="wonder"][data-layout="single"] [class*="_hero_"] > * { grid-column: 2; }
+}
+
+/* ── Sections ── */
+[data-cs="page"][data-page="wonder"][data-layout="single"] [class*="_section_"] {
+  padding-bottom: 0;
+  border-bottom: none;
+  margin-bottom: 76px;
+}
+[data-cs="page"][data-page="wonder"][data-layout="single"] [class*="_sectionLast_"] { margin-bottom: 0; }
+
+/* The section name is the heading. */
+[data-cs="page"][data-page="wonder"][data-layout="single"] [class*="_sectionLabel_"] {
+  font-family: var(--font-heading);
+  font-size: 25px;
+  font-weight: var(--weight-regular);
+  line-height: 1.22;
+  letter-spacing: -0.005em;
+  text-transform: none;
+  color: var(--color-text-dark);
+  margin-bottom: 16px;
+}
+
+/* ── Text ── */
+[data-cs="page"][data-page="wonder"][data-layout="single"] [class*="_prose_"] {
+  font-size: 16px;
+  max-width: var(--ww-measure);
+}
+[data-cs="page"][data-page="wonder"][data-layout="single"] [class*="_tagline_"] { max-width: var(--ww-measure); }
+[data-cs="page"][data-page="wonder"][data-layout="single"] [class*="_hmw_"] { max-width: var(--ww-measure); }
+
+/* ── Role and team: plain two-column list ── */
+[data-cs="page"][data-page="wonder"][data-layout="single"] [class*="_roleBlock_"] {
+  padding: 0;
+  border: none;
+  background: none;
+}
+[data-cs="page"][data-page="wonder"][data-layout="single"] [class*="_roleCols_"] { gap: 28px 40px; }
+[data-cs="page"][data-page="wonder"][data-layout="single"] [class*="_roleBlock_"] [class*="_sectionLabel_"] {
+  font-size: 16px;
+  font-weight: var(--weight-medium);
+  line-height: 1.4;
+  letter-spacing: 0;
+  margin-bottom: 0;
+}
+[data-cs="page"][data-page="wonder"][data-layout="single"] [class*="_roleList_"] li {
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+/* ── Context items: a list, no boxes ── */
+[data-cs="page"][data-page="wonder"][data-layout="single"] [class*="_contextGrid_"] {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  max-width: var(--ww-measure);
+  margin-top: var(--space-6);
+}
+[data-cs="page"][data-page="wonder"][data-layout="single"] [class*="_contextItem_"] {
+  padding: 0;
+  border: none;
+  background: none;
+  gap: 4px;
+}
+[data-cs="page"][data-page="wonder"][data-layout="single"] [class*="_contextLabel_"],
+[data-cs="page"][data-page="wonder"][data-layout="single"] [class*="_pivotSubhead_"],
+[data-cs="page"][data-page="wonder"][data-layout="single"] [class*="_nextTitle_"] {
+  font-family: var(--font-heading);
+  font-size: 16px;
+  font-weight: var(--weight-medium);
+  line-height: 1.4;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--color-text-dark);
+}
+[data-cs="page"][data-page="wonder"][data-layout="single"] [class*="_contextText_"],
+[data-cs="page"][data-page="wonder"][data-layout="single"] [class*="_findingText_"],
+[data-cs="page"][data-page="wonder"][data-layout="single"] [class*="_nextDesc_"] {
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+/* ── Decorative characters ── */
+[data-cs="page"][data-page="wonder"][data-layout="single"] [class*="_charFloatRightLow_"] { margin-top: var(--space-2); }
+
+/* ── Inspiration: one row each, text on the left, picture on the right ── */
+[data-cs="page"][data-page="wonder"][data-layout="single"] [class*="_inspoGrid_"] {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
+[data-cs="page"][data-page="wonder"][data-layout="single"] [class*="_inspoCard_"] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  padding: 20px 0;
+  border-top: 1px solid var(--color-border);
+}
+[data-cs="page"][data-page="wonder"][data-layout="single"] [class*="_inspoMedia_"],
+[data-cs="page"][data-page="wonder"][data-layout="single"] [class*="_inspoOverlay_"] { display: contents; }
+[data-cs="page"][data-page="wonder"][data-layout="single"] [class*="_inspoImg_"] {
+  width: 100%;
+  max-width: 200px;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--radius-md);
+  transform: none;
+  margin-bottom: 6px;
+}
+[data-cs="page"][data-page="wonder"][data-layout="single"] [class*="_inspoName_"] { order: 1; }
+[data-cs="page"][data-page="wonder"][data-layout="single"] [class*="_inspoCategory_"] {
+  order: 2;
+  font-size: 16px;
+  font-weight: var(--weight-regular);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--color-text-light);
+}
+[data-cs="page"][data-page="wonder"][data-layout="single"] [class*="_inspoDesc_"] {
+  order: 3;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--color-text-muted);
+}
+@media (min-width: 601px) {
+  [data-cs="page"][data-page="wonder"][data-layout="single"] [class*="_inspoCard_"] {
+    grid-template-columns: auto minmax(0, 1fr) 200px;
+    column-gap: 12px;
+    grid-template-rows: auto 1fr;
+    row-gap: 6px;
+    align-items: baseline;
+  }
+  [data-cs="page"][data-page="wonder"][data-layout="single"] [class*="_inspoName_"] { grid-column: 1; grid-row: 1; }
+  [data-cs="page"][data-page="wonder"][data-layout="single"] [class*="_inspoCategory_"] { grid-column: 2; grid-row: 1; }
+  [data-cs="page"][data-page="wonder"][data-layout="single"] [class*="_inspoDesc_"] { grid-column: 1 / span 2; grid-row: 2; align-self: start; max-width: var(--ww-measure); }
+  [data-cs="page"][data-page="wonder"][data-layout="single"] [class*="_inspoImg_"] {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+    align-self: start;
+    width: 200px;
+    margin-bottom: 0;
+  }
+}
+
+/* ── Pivot: the two versions side by side ── */
+[data-cs="page"][data-page="wonder"][data-layout="single"] [class*="_pivotImg_"] {
+  aspect-ratio: auto;
+  height: auto;
+}
+[data-cs="page"][data-page="wonder"][data-layout="single"] [class*="_pivotCaption_"] {
+  font-size: 14px;
+  letter-spacing: 0;
+  text-align: left;
+  color: var(--color-text-light);
+}
+[data-cs="page"][data-page="wonder"][data-layout="single"] [class*="_pivotSubhead_"] { margin: var(--space-6) 0 var(--space-2); }
+@media (min-width: 721px) {
+  [data-cs="page"][data-page="wonder"][data-layout="single"] [class*="_pivotVisual_"] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    margin: var(--space-2) 0 var(--space-8);
+  }
+}
+
+/* Prototype recording: the note on the left, the phone recording at its
+   own shape on the right. */
+[data-cs="page"][data-page="wonder"][data-layout="single"] [class*="_videoCard_"] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  border: none;
+  border-radius: 0;
+  background: none;
+  overflow: visible;
+}
+[data-cs="page"][data-page="wonder"][data-layout="single"] [class*="_prototypeVideo_"] {
+  width: auto;
+  max-width: 100%;
+  height: 400px;
+  max-height: none;
+  aspect-ratio: 610 / 1236;
+  border-radius: var(--radius-md);
+}
+[data-cs="page"][data-page="wonder"][data-layout="single"] [class*="_videoCaption_"] {
+  padding: 0;
+  background: none;
+  font-size: 16px;
+  line-height: 1.65;
+  letter-spacing: 0;
+  color: var(--color-text-dark);
+  max-width: var(--ww-measure);
+}
+[data-cs="page"][data-page="wonder"][data-layout="single"] [class*="_videoDesc_"] { color: var(--color-text-muted); }
+@media (min-width: 601px) {
+  [data-cs="page"][data-page="wonder"][data-layout="single"] [class*="_videoCard_"] {
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 40px;
+    align-items: start;
+  }
+  [data-cs="page"][data-page="wonder"][data-layout="single"] [class*="_videoCaption_"] { grid-column: 1; grid-row: 1; }
+  [data-cs="page"][data-page="wonder"][data-layout="single"] [class*="_prototypeVideo_"] { grid-column: 2; grid-row: 1; }
+}
+
+/* ── The Game: the list on the left, the screenshot on the right ── */
+@media (min-width: 901px) {
+  [data-cs="page"][data-page="wonder"][data-layout="single"] #game {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    column-gap: 40px;
+    align-items: center;
+  }
+  [data-cs="page"][data-page="wonder"][data-layout="single"] #game > * { grid-column: 1 / -1; }
+  [data-cs="page"][data-page="wonder"][data-layout="single"] #game > [class*="_contextGrid_"] { grid-column: 1; }
+  [data-cs="page"][data-page="wonder"][data-layout="single"] #game > figure {
+    grid-column: 2;
+    max-width: none !important;
+    margin: var(--space-6) 0 0 !important;
+  }
+}
+
+/* ── Accessibility ── */
+[data-cs="page"][data-page="wonder"][data-layout="single"] [class*="_accessGrid_"] {
+  gap: 28px 40px;
+  margin: var(--space-6) 0 0;
+}
+
+/* ── Design decisions: text on the left every time ── */
+[data-cs="page"][data-page="wonder"][data-layout="single"] [class*="_decision_"] {
+  margin-bottom: 56px;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+[data-cs="page"][data-page="wonder"][data-layout="single"] [class*="_decision_"]:last-child { margin-bottom: 0; }
+[data-cs="page"][data-page="wonder"][data-layout="single"] [class*="_decisionText_"] { order: 0; }
+[data-cs="page"][data-page="wonder"][data-layout="single"] [class*="_decisionImg_"] {
+  order: 1;
+  aspect-ratio: auto;
+  height: auto;
+}
+@media (min-width: 901px) {
+  [data-cs="page"][data-page="wonder"][data-layout="single"] [class*="_decisionSplit_"] {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 40px;
+  }
+}
+
+/* ── Try It ── */
+[data-cs="page"][data-page="wonder"][data-layout="single"] [class*="_embedNote_"] {
+  padding: 0;
+  background: none;
+  border-radius: 0;
+  font-size: 16px;
+  line-height: 1.65;
+  max-width: var(--ww-measure);
+}
+[data-cs="page"][data-page="wonder"][data-layout="single"] [class*="_gameNote_"] { font-size: 14px; letter-spacing: 0; }
+[data-cs="page"][data-page="wonder"][data-layout="single"] [class*="_gameLink_"] { font-size: 14px; letter-spacing: 0; }
+
+/* ── User testing: quotes and findings as plain lists ── */
+[data-cs="page"][data-page="wonder"][data-layout="single"] [class*="_photoRow_"] { gap: 20px; }
+[data-cs="page"][data-page="wonder"][data-layout="single"] [class*="_quotesGrid_"] {
+  gap: 28px;
+  max-width: var(--ww-measure);
+  margin-bottom: var(--space-10);
+}
+[data-cs="page"][data-page="wonder"][data-layout="single"] [class*="_quoteCard_"] {
+  padding: 0;
+  border: none;
+  background: none;
+  gap: 6px;
+}
+[data-cs="page"][data-page="wonder"][data-layout="single"] [class*="_quoteInsight_"] {
+  font-size: 16px;
+  font-weight: var(--weight-regular);
+  line-height: 1.65;
+  letter-spacing: 0;
+  color: var(--color-text-muted);
+}
+[data-cs="page"][data-page="wonder"][data-layout="single"] [class*="_findingsGrid_"],
+[data-cs="page"][data-page="wonder"][data-layout="single"] [class*="_nextGrid_"] {
+  grid-auto-rows: auto;
+  gap: 24px 40px;
+}
+[data-cs="page"][data-page="wonder"][data-layout="single"] [class*="_finding_"],
+[data-cs="page"][data-page="wonder"][data-layout="single"] [class*="_nextItem_"] {
+  padding: 0;
+  border: none;
+  background: none;
+}
+[data-cs="page"][data-page="wonder"][data-layout="single"] [class*="_finding_"] { gap: var(--space-3); }
+[data-cs="page"][data-page="wonder"][data-layout="single"] [class*="_findingDiamond_"] {
+  width: auto;
+  height: auto;
+  margin-top: 0;
+  background: none;
+  font-size: 9px;
+  line-height: 26.4px;
+  color: var(--color-pink-text);
+}
+[data-cs="page"][data-page="wonder"][data-layout="single"] [class*="_nextGrid_"] { margin-top: 0; }
+[data-cs="page"][data-page="wonder"][data-layout="single"] [class*="_nextItem_"] { gap: var(--space-3); }
+
+/* ── Reflection: the closing sentence carries no bar ── */
+[data-cs="page"][data-page="wonder"][data-layout="single"] [class*="_closingQuestion_"] {
+  padding-left: 0;
+  border-left: none;
+  max-width: var(--ww-measure);
+}
+
+/* Decision titles sit one step under the section heading. */
+[data-cs="page"][data-page="wonder"][data-layout="single"] [class*="_decisionTitle_"] {
+  font-size: 20px;
+  font-weight: var(--weight-medium);
+}
+[data-cs="page"][data-page="wonder"][data-layout="single"] [class*="_decisionNum_"] { font-size: 28px; }
+
+/* Phones: a smaller character leaves the text beside it a readable width. */
+@media (max-width: 600px) {
+  [data-cs="page"][data-page="wonder"][data-layout="single"] [class*="_charFloatRight_"] {
+    width: 92px;
+    margin-left: var(--space-4);
+  }
+}

@@ -82,7 +82,7 @@ export default function CaseStudyLayout({
   }, [])
 
   return (
-    <div className={`${styles.page} ${variant === 'warm' ? styles.warm : ''}`} data-layout={new URLSearchParams(window.location.search).get('layout') || layout} data-cs="page">
+    <div className={`${styles.page} ${variant === 'warm' ? styles.warm : ''}`} data-layout={new URLSearchParams(window.location.search).get('layout') || layout} data-cs="page" data-page={id}>
       <Link to="/" className={styles.backBtn}>
         <span className={styles.backArrow} aria-hidden="true">←</span> Back
       </Link>

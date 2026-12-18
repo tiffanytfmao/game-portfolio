@@ -1,0 +1,69 @@
+/* Cocoon in layout="single": every rule is scoped under
+   [data-cs="page"][data-page="cocoon"][data-layout="single"], so the split layout is untouched. */
+
+/* The hero clip is soft past 640px, so it keeps the cap the page sets. */
+[data-cs="page"][data-page="cocoon"][data-layout="single"] video[data-cs="hero"][src*="cocoon"] {
+  max-width: 640px !important;
+}
+
+/* The "how might we" heading matches the size of the other section headings. */
+[data-cs="page"][data-page="cocoon"][data-layout="single"] [data-cs="left"]:has(+ [data-cs="right"] [data-cc="hmw"]) > h2 {
+  font-size: calc(var(--cs-h2) * 1.45);
+  line-height: 1.25;
+}
+
+/* Text on the left, its image on the right. Used for the blurred process
+   images and the context illustration, which should not fill the column. */
+@media (min-width: 1101px) {
+  [data-cs="page"][data-page="cocoon"][data-layout="single"] [data-cc="pair"] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    column-gap: 40px;
+    align-items: start;
+    margin: 0 0 26px;
+  }
+  [data-cs="page"][data-page="cocoon"][data-layout="single"] [data-cc="pair"]:last-child { margin-bottom: 0; }
+  [data-cs="page"][data-page="cocoon"][data-layout="single"] [data-cc="pair"] > p { grid-column: 1; }
+  [data-cs="page"][data-page="cocoon"][data-layout="single"] [data-cc="pair"] > p:nth-last-child(2) { margin-bottom: 0; }
+  /* 6px lines the top of the image up with the top of the first text line. */
+  [data-cs="page"][data-page="cocoon"][data-layout="single"] [data-cc="pair"] > figure {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    margin: 6px 0 0;
+  }
+}
+
+/* Named points as rows: the name on the left, its sentence on the right.
+   Replaces the three equal columns and the full-width stacked blocks. */
+@media (min-width: 721px) {
+  [data-cs="page"][data-page="cocoon"][data-layout="single"] [data-cc="rows"] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+  [data-cs="page"][data-page="cocoon"][data-layout="single"] [data-cc="rows"] > * {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr);
+    column-gap: 32px;
+    align-items: baseline;
+  }
+  [data-cs="page"][data-page="cocoon"][data-layout="single"] [data-cc="rows"] > * > p { margin: 0; }
+
+  /* Two reflections sit side by side, like the principles above them. */
+  [data-cs="page"][data-page="cocoon"][data-layout="single"] [data-cc="two"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 24px;
+    align-items: start;
+  }
+}
+
+/* Final screens: the name and sentence come first, then the screen. */
+[data-cs="page"][data-page="cocoon"][data-layout="single"] [data-cc="screen"] {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 48px !important;
+}
+[data-cs="page"][data-page="cocoon"][data-layout="single"] [data-cc="screen"]:last-child { margin-bottom: 0 !important; }
+[data-cs="page"][data-page="cocoon"][data-layout="single"] [data-cc="screen"] > figure { order: 1; margin: 18px 0 0; }
+[data-cs="page"][data-page="cocoon"][data-layout="single"] [data-cc="screen"] > p:last-child { max-width: 70ch; }

@@ -1,6 +1,7 @@
 import CaseStudyLayout, { Section, Milestone } from '../../components/CaseStudyLayout/CaseStudyLayout'
 import { asset } from '../../utils/asset'
 import cs from './caseStudy.module.css'
+import './layouts/single-nudge.css'
 
 const BASE = asset('nudge assets')
 
@@ -93,6 +94,7 @@ export default function Nudge() {
   return (
     <CaseStudyLayout
       id="nudge"
+      layout="single"
       title="Entryway furniture that reminds you what to bring by moving and glowing, not by buzzing in your pocket"
       breadcrumbLabel="Nudge"
       meta={META}
@@ -105,6 +107,7 @@ export default function Nudge() {
         label="Overview"
         claim="The hook box and table remind you what to bring in the seconds before you leave."
       >
+        <div data-nudge="lead">
         <p className={cs.prose}>
           Nudge is a wall-mounted hook box and a companion table that move and glow when you need
           something. When rain is in the forecast, the umbrella hook tilts toward you. When climbing
@@ -123,6 +126,7 @@ export default function Nudge() {
           The project started as <em>Perch</em>, a much bigger idea about smart furniture in general.
           We narrowed it to the entryway and the moment you walk out.
         </p>
+        </div>
 
         <div className={cs.cols2}>
           {ROLE.map((r) => (
@@ -157,7 +161,7 @@ export default function Nudge() {
           The furniture also has to tell you something specific without using words.
         </p>
 
-        <div className={cs.cols3}>
+        <div className={cs.cols3} data-nudge="rows">
           {CONTEXT.map((c) => (
             <div key={c.title} className={cs.block}>
               <p className={cs.blockTitle}>{c.title}</p>
@@ -220,7 +224,7 @@ export default function Nudge() {
             controls muted loop playsInline preload="metadata"
           />
         </figure>
-        <div className={cs.cols3}>
+        <div className={cs.cols3} data-nudge="rows">
           {SIGNALS.map((s) => (
             <div key={s.name} className={cs.block}>
               <p className={cs.blockTitle}>{s.name}</p>
@@ -283,7 +287,7 @@ export default function Nudge() {
 
       {/* ── The System ── */}
       <Section id="final" label="The System" claim="We built a hook box and a table, and both worked end to end in the demo.">
-        <div className={cs.cols2} style={{ marginTop: 0 }}>
+        <div className={cs.cols2} style={{ marginTop: 0 }} data-nudge="system">
           {SYSTEM.map((s) => (
             <div key={s.name} className={cs.block}>
               <figure className={cs.figure}>
@@ -305,7 +309,7 @@ export default function Nudge() {
         </div>
 
         <p className={cs.label} style={{ marginTop: 8 }}>Built by my teammates</p>
-        <div className={cs.cols2}>
+        <div className={cs.cols2} data-nudge="credits">
           {CREDITS.map((c) => (
             <figure key={c.src} className={cs.figure}>
               <img src={c.src} alt={c.alt} className={cs.media} />

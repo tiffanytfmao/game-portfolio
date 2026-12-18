@@ -1,0 +1,98 @@
+/* Nudge in layout="single". Every rule is scoped under
+   [data-cs="page"][data-page="nudge"][data-layout="single"], so the split layout is untouched. */
+
+/* Overview: the wall photo sits beside the two opening paragraphs
+   instead of filling the column at 840 x 670. Text on the left. */
+@media (min-width: 901px) {
+  [data-cs="page"][data-page="nudge"][data-layout="single"] [data-nudge="lead"] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) min(400px, 45%);
+    grid-template-rows: auto auto;
+    column-gap: 40px;
+    margin-bottom: 40px;
+  }
+  [data-cs="page"][data-page="nudge"][data-layout="single"] [data-nudge="lead"] > p { grid-column: 1; max-width: none; }
+  [data-cs="page"][data-page="nudge"][data-layout="single"] [data-nudge="lead"] > p:first-child { grid-row: 1; align-self: end; margin-bottom: 18px; }
+  [data-cs="page"][data-page="nudge"][data-layout="single"] [data-nudge="lead"] > p:last-child { grid-row: 2; align-self: start; }
+  [data-cs="page"][data-page="nudge"][data-layout="single"] [data-nudge="lead"] > figure {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: center;
+    margin: 0;
+  }
+}
+
+/* Three short blocks become a list of rows, name on the left and its
+   sentence on the right, in place of three equal columns. */
+[data-cs="page"][data-page="nudge"][data-layout="single"] [data-nudge="rows"] {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 22px;
+  max-width: 70ch;
+  font-size: var(--cs-text);
+}
+@media (min-width: 721px) {
+  [data-cs="page"][data-page="nudge"][data-layout="single"] [data-nudge="rows"] > div {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    column-gap: 24px;
+    align-items: start;
+    align-content: start;
+  }
+  [data-cs="page"][data-page="nudge"][data-layout="single"] [data-nudge="rows"] > div > p { grid-column: 1; }
+  [data-cs="page"][data-page="nudge"][data-layout="single"] [data-nudge="rows"] > div > p:last-child {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    margin-top: 0 !important;
+  }
+}
+
+/* Single paragraphs under a small label keep the same line length as
+   the body text instead of running the full 840px. */
+[data-cs="page"][data-page="nudge"][data-layout="single"] [data-cs="right"] > [class*="block"] > [class*="blockBody"],
+[data-cs="page"][data-page="nudge"][data-layout="single"] [data-cs="right"] > [class*="note"] {
+  max-width: 70ch;
+}
+
+/* The System: the landscape hook box photo and the portrait table photo
+   left a 330px hole under the shorter one. Both descriptions now run
+   down the left column and the table photo stands on the right. */
+@media (min-width: 901px) {
+  [data-cs="page"][data-page="nudge"][data-layout="single"] [data-nudge="system"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto auto auto auto auto 1fr;
+    gap: 0 24px;
+  }
+  [data-cs="page"][data-page="nudge"][data-layout="single"] [data-nudge="system"] > div { display: contents; }
+  [data-cs="page"][data-page="nudge"][data-layout="single"] [data-nudge="system"] > div > * { grid-column: 1; }
+  [data-cs="page"][data-page="nudge"][data-layout="single"] [data-nudge="system"] > div:first-child > figure { grid-row: 1; margin: 0 0 20px; }
+  [data-cs="page"][data-page="nudge"][data-layout="single"] [data-nudge="system"] > div:first-child > p:nth-of-type(1) { grid-row: 2; }
+  [data-cs="page"][data-page="nudge"][data-layout="single"] [data-nudge="system"] > div:first-child > p:nth-of-type(2) { grid-row: 3; }
+  [data-cs="page"][data-page="nudge"][data-layout="single"] [data-nudge="system"] > div:last-child > p:nth-of-type(1) { grid-row: 4; margin-top: 28px; }
+  [data-cs="page"][data-page="nudge"][data-layout="single"] [data-nudge="system"] > div:last-child > p:nth-of-type(2) { grid-row: 5; }
+  [data-cs="page"][data-page="nudge"][data-layout="single"] [data-nudge="system"] > div:last-child > figure {
+    grid-column: 2;
+    grid-row: 1 / -1;
+    align-self: start;
+    margin: 0;
+  }
+}
+
+/* Teammates' build photos: one row of four above 900px, two by two
+   below, instead of four tall photos filling 1100px of the page. */
+[data-cs="page"][data-page="nudge"][data-layout="single"] [data-nudge="credits"] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: center;
+  margin: 14px 0 18px;
+}
+[data-cs="page"][data-page="nudge"][data-layout="single"] [data-nudge="credits"] > figure { margin: 0; }
+@media (min-width: 901px) {
+  [data-cs="page"][data-page="nudge"][data-layout="single"] [data-nudge="credits"] {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* A little more room above the small label that opens the teammates'
+   photos, so they read as their own group. */
+[data-cs="page"][data-page="nudge"][data-layout="single"] [data-cs="right"] > p[class*="label"] { margin-top: 40px !important; }

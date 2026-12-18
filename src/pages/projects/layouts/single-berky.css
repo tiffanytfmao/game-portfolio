@@ -1,0 +1,127 @@
+/* Berky, layout="single". Every rule is scoped under
+   [data-cs="page"][data-page="berky"][data-layout="single"] and keyed on data-berky
+   attributes that only Berky.jsx sets, so no other page is touched.
+   The process images are small exports: each one is capped at its
+   natural pixel width so it is never enlarged. */
+
+/* Hero export is 775px wide. */
+[data-cs="page"][data-page="berky"][data-layout="single"] [data-cs="hero"][src*="mockup%20berky"] {
+  max-width: 775px !important;
+}
+
+/* Text blocks keep the same line length as the paragraphs above them. */
+[data-cs="page"][data-page="berky"][data-layout="single"] [data-berky="text"] [class*="blockBody"],
+[data-cs="page"][data-page="berky"][data-layout="single"] [data-cs="right"]:has([data-berky]) > [class*="prose"] {
+  max-width: 70ch;
+}
+
+/* ── Overview: the phone walkthrough sits beside the text ─────────── */
+[data-cs="page"][data-page="berky"][data-layout="single"] [data-berky="video"] {
+  max-width: 264px;
+}
+@media (min-width: 901px) {
+  [data-cs="page"][data-page="berky"][data-layout="single"] [data-cs="right"]:has(> [data-berky="video"]) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 264px;
+    grid-template-rows: auto auto auto 1fr;
+    column-gap: 40px;
+  }
+  [data-cs="page"][data-page="berky"][data-layout="single"] [data-cs="right"]:has(> [data-berky="video"]) > * {
+    grid-column: 1;
+  }
+  [data-cs="page"][data-page="berky"][data-layout="single"] [data-cs="right"] > [data-berky="video"] {
+    grid-column: 2;
+    grid-row: 1 / -1;
+    margin: 0;
+  }
+  [data-cs="page"][data-page="berky"][data-layout="single"] [data-berky="role"] {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    margin-bottom: 0;
+  }
+}
+
+/* ── Research: three photos at one height, none above natural size ── */
+[data-cs="page"][data-page="berky"][data-layout="single"] [data-berky="photos"] {
+  grid-template-columns: 191fr 267fr;
+  gap: 12px;
+  align-items: start;
+}
+[data-cs="page"][data-page="berky"][data-layout="single"] [data-berky="photos"] > figure { margin: 0; }
+[data-cs="page"][data-page="berky"][data-layout="single"] [data-berky="photos"] > figure:nth-child(3) {
+  grid-column: 1 / -1;
+}
+@media (min-width: 901px) {
+  [data-cs="page"][data-page="berky"][data-layout="single"] [data-berky="photos"] {
+    grid-template-columns: 191fr 267fr 187fr;
+    gap: 24px;
+    max-width: 693px;
+  }
+  [data-cs="page"][data-page="berky"][data-layout="single"] [data-berky="photos"] > figure:nth-child(3) {
+    grid-column: auto;
+  }
+}
+@media (min-width: 1181px) {
+  [data-cs="page"][data-page="berky"][data-layout="single"] [data-berky="photos"] {
+    grid-template-columns: 191px 267px 187px;
+    justify-content: space-between;
+    max-width: none;
+  }
+}
+
+/* ── Hypothesis: two sketches at one height ──────────────────────── */
+[data-cs="page"][data-page="berky"][data-layout="single"] [data-berky="sketches"] > figure { margin: 0; }
+[data-cs="page"][data-page="berky"][data-layout="single"] [data-berky="sketches"] img[src*="image%2014"] { max-width: 266px; }
+[data-cs="page"][data-page="berky"][data-layout="single"] [data-berky="sketches"] img[src*="image%203"] { max-width: 328px; }
+@media (min-width: 901px) {
+  [data-cs="page"][data-page="berky"][data-layout="single"] [data-berky="sketches"] {
+    grid-template-columns: 244fr 328fr;
+    gap: 24px;
+    max-width: 596px;
+    align-items: start;
+  }
+}
+
+/* ── Ideation: the three concepts become a list, text left, sketch right ── */
+[data-cs="page"][data-page="berky"][data-layout="single"] [data-berky="concepts"] {
+  grid-template-columns: 1fr;
+  gap: 32px;
+}
+[data-cs="page"][data-page="berky"][data-layout="single"] [data-berky="concepts"] figure { margin: 0 0 14px; }
+[data-cs="page"][data-page="berky"][data-layout="single"] [data-berky="concepts"] img { max-width: 244px; }
+@media (min-width: 901px) {
+  [data-cs="page"][data-page="berky"][data-layout="single"] [data-berky="concepts"] > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 244px;
+    grid-template-rows: 1fr auto auto auto 1fr;
+    column-gap: 40px;
+  }
+  [data-cs="page"][data-page="berky"][data-layout="single"] [data-berky="concepts"] > div > figure {
+    grid-column: 2;
+    grid-row: 1 / -1;
+    align-self: center;
+    margin: 0;
+  }
+  [data-cs="page"][data-page="berky"][data-layout="single"] [data-berky="concepts"] > div > [class*="label"] { grid-column: 1; grid-row: 2; }
+  [data-cs="page"][data-page="berky"][data-layout="single"] [data-berky="concepts"] > div > [class*="blockTitle"] { grid-column: 1; grid-row: 3; }
+  [data-cs="page"][data-page="berky"][data-layout="single"] [data-berky="concepts"] > div > [class*="blockBody"] { grid-column: 1; grid-row: 4; }
+}
+
+/* ── Solution: the annotated model export is 647px wide ──────────── */
+[data-cs="page"][data-page="berky"][data-layout="single"] [data-berky="model"] { max-width: 647px; }
+
+/* ── The App: two phone screens at one height ────────────────────── */
+[data-cs="page"][data-page="berky"][data-layout="single"] [data-berky="screens"] > figure { margin: 0; }
+@media (min-width: 901px) {
+  [data-cs="page"][data-page="berky"][data-layout="single"] [data-berky="screens"] {
+    grid-template-columns: 502fr 430fr;
+    align-items: start;
+  }
+}
+
+/* The hypothesis is this section's heading, so it is set at the same
+   size as the sentence headings of the other sections. */
+[data-cs="page"][data-page="berky"][data-layout="single"] [data-cs="section"]:has([data-berky="sketches"]) [data-cs="left"] > h2 {
+  font-size: calc(var(--cs-h2) * 1.45);
+  line-height: 1.26;
+}

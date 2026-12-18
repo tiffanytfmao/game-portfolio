@@ -605,3 +605,9 @@
     margin: 0;
   }
 }
+
+/* Single column: a section whose heading is a question matches the other headings. */
+.page[data-layout="single"] .question {
+  font-size: calc(var(--cs-h2) * 1.45);
+  line-height: 1.22;
+}

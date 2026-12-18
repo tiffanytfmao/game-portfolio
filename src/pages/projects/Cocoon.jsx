@@ -1,6 +1,7 @@
 import CaseStudyLayout, { Section, Milestone } from '../../components/CaseStudyLayout/CaseStudyLayout'
 import { asset } from '../../utils/asset'
 import cs from './caseStudy.module.css'
+import './layouts/single-cocoon.css'
 
 const BASE = asset('cocoon assets')
 const PUB = `${BASE}/cocoon%20public`
@@ -105,6 +106,7 @@ export default function Cocoon() {
   return (
     <CaseStudyLayout
       id="cocoon"
+      layout="single"
       title="Designing a pregnancy disability leave tracker as both the designer and the engineer shipping it"
       breadcrumbLabel="Cocoon"
       meta={META}
@@ -122,6 +124,7 @@ export default function Cocoon() {
         label="Context"
         claim="Cocoon didn't support pregnancy disability leave at all, and it was holding back a client deal."
       >
+        <div data-cc="pair">
         <p className={cs.prose}>
           Cocoon automates federal and state leave compliance and payroll for People teams at over
           50 companies. Pregnancy disability leave was absent from that coverage, and a specific
@@ -151,6 +154,7 @@ export default function Cocoon() {
             This is the existing Cocoon leave experience I was designing into. The image is courtesy of cocoon.com.
           </figcaption>
         </figure>
+        </div>
       </Section>
 
       {/* ── My Role ── */}
@@ -159,7 +163,7 @@ export default function Cocoon() {
         label="My Role"
         claim="I designed and built the feature in six weeks, with two legal experts on the team."
       >
-        <div className={cs.cols3} style={{ marginTop: 0 }}>
+        <div className={cs.cols3} style={{ marginTop: 0 }} data-cc="rows">
           {ROLE.map((r) => (
             <div key={r.title} className={cs.block}>
               <p className={cs.blockTitle}>{r.title}</p>
@@ -175,6 +179,7 @@ export default function Cocoon() {
         label="The Problem"
         claim="Employees re-submitted SHC forms, email approvals left no record, and employees could not see their leave status."
       >
+        <div data-cc="pair">
         <p className={cs.prose}>
           With no PDL support, HR handled every case by hand and approved leave over email.
         </p>
@@ -189,8 +194,9 @@ export default function Cocoon() {
             I mapped the gaps in FigJam. The image is blurred for privacy.
           </figcaption>
         </figure>
+        </div>
 
-        <div className={cs.stack}>
+        <div className={cs.stack} data-cc="rows">
           {GAPS.map((g) => (
             <div key={g.title} className={cs.block}>
               <p className={cs.blockTitle}>{g.title}</p>
@@ -235,6 +241,7 @@ export default function Cocoon() {
           ))}
         </div>
 
+        <div data-cc="pair">
         <p className={cs.prose}>
           SHC forms, leave approval, and what employees could see about their leave were handled
           separately, with no connection between them.
@@ -248,6 +255,7 @@ export default function Cocoon() {
           />
           <figcaption className={cs.caption}>These are the design studio sketches, blurred for privacy.</figcaption>
         </figure>
+        </div>
       </Section>
 
       {/* ── Design Challenge ── */}
@@ -256,7 +264,7 @@ export default function Cocoon() {
         label="Design Challenge"
         question="How might we support pregnancy disability leave from start to end, so employees always know what to submit, their approval status, and their estimated pay?"
       >
-        <div className={cs.stack} style={{ marginTop: 0 }}>
+        <div className={cs.stack} style={{ marginTop: 0 }} data-cc="hmw">
           <p className={cs.blockBody}>
             HMW tell employees what they need to submit to get their full leave entitlement?
           </p>
@@ -291,6 +299,7 @@ export default function Cocoon() {
         label="Design Decision"
         claim="We revealed the SHC form one step at a time instead of all at once."
       >
+        <div data-cc="pair">
         <p className={cs.prose}>
           If we showed every SHC field at intake, employees would have to read fields they did not
           need yet. We split the form into three contextual steps, surfacing each
@@ -305,6 +314,7 @@ export default function Cocoon() {
           />
           <figcaption className={cs.caption}>This is the three-step SHC form flow, blurred for privacy.</figcaption>
         </figure>
+        </div>
       </Section>
 
       <Section
@@ -312,6 +322,7 @@ export default function Cocoon() {
         label="Design Decision"
         claim="We kept approval with employers so the system scales as companies onboard."
       >
+        <div data-cc="pair">
         <p className={cs.prose}>
           HR already had its own view, so we had to decide where approval should happen.
           We pushed it out to the employer's existing view rather than building it inside our
@@ -326,6 +337,7 @@ export default function Cocoon() {
           />
           <figcaption className={cs.caption}>This is the employer-side approval flow, blurred for privacy.</figcaption>
         </figure>
+        </div>
       </Section>
 
       <Section
@@ -333,6 +345,7 @@ export default function Cocoon() {
         label="Design Decision"
         claim="We showed a pay range early and labeled it clearly as an estimate."
       >
+        <div data-cc="pair">
         <p className={cs.prose}>
           Employees could not see what they would be paid during leave, and that made them anxious.
           We showed a pay range early, labeled "Estimated, subject to approval authority," with an
@@ -346,6 +359,7 @@ export default function Cocoon() {
           />
           <figcaption className={cs.caption}>This is the estimated pay flow in the leave planner, blurred for privacy.</figcaption>
         </figure>
+        </div>
       </Section>
 
       <Milestone>Milestone 1 · Employee leave planner</Milestone>
@@ -353,7 +367,7 @@ export default function Cocoon() {
       {/* ── Final Design ── */}
       <Section id="final" label="Final Design" claim="The final design is an employee leave planner with a color-coded timeline and a personalized landing screen.">
         {HERO_SCREENS.map((s) => (
-          <div key={s.title} className={cs.block} style={{ marginBottom: 34 }}>
+          <div key={s.title} className={cs.block} style={{ marginBottom: 34 }} data-cc="screen">
             <figure className={cs.figure}>
               <img src={s.img} alt={s.alt} className={cs.media} />
             </figure>
@@ -365,7 +379,7 @@ export default function Cocoon() {
 
       {/* ── Reflection ── */}
       <Section id="reflection" label="Reflection" claim="Agreeing on priorities first kept debates short, and building my own designs showed me edge cases.">
-        <div className={cs.stack} style={{ marginTop: 0 }}>
+        <div className={cs.stack} style={{ marginTop: 0 }} data-cc="two">
           <div className={cs.block}>
             <p className={cs.blockTitle}>
               We agreed on trade-off priorities before we designed anything.

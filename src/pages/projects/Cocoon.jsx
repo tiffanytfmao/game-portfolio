@@ -28,59 +28,56 @@ const META = [
 const ROLE = [
   {
     title: 'Dual role',
-    body: 'Product Designer across the end-to-end UX, and Front-End Engineer building 6 production React components for the PDL flow.',
+    body: 'I was the product designer for the whole PDL flow and the front-end engineer who built 6 production React components for it.',
   },
   {
     title: 'Cross-functional team',
-    body: 'PM scoping requirements and legal review, 2 legal experts on PDL/SHC, 2 ops managers as implementation partners.',
+    body: 'I worked with a PM who scoped requirements and legal review, 2 legal experts on PDL and SHC, and 2 ops managers who were implementation partners.',
   },
   {
     title: 'Constraints',
-    body: '6 weeks kickoff to launch. Greenfield, no prior PDL product. Had to fit the existing leave-claim architecture.',
+    body: 'We had 6 weeks from kickoff to launch. Cocoon had no earlier PDL product, and the new one had to fit the existing leave-claim architecture.',
   },
 ]
 
 const GAPS = [
   {
     title: 'SHC forms required multiple re-submissions',
-    body: 'Employees did not know SHC certification was mandatory, or how to file it correctly. Ambiguity created repeated loops back to HR.',
-    note: 'Ambiguity → re-submissions',
+    body: 'Employees did not know SHC certification was mandatory, or how to file it correctly, so they went back to HR and re-submitted the form several times.',
   },
   {
     title: 'Leave approval had no audit trail',
-    body: 'Approval happened over email chains. Neither employer nor employee had a timestamped record of decisions.',
-    note: 'No audit trail → compliance risk',
+    body: 'Approval happened over email chains. Neither employer nor employee had a timestamped record of decisions, which was a compliance risk.',
   },
   {
-    title: 'Employee leave visibility was zero',
-    body: 'Employees filed into a black box and waited, with no insight into approval status, estimated pay, or timeline.',
-    note: 'Opacity → anxiety + attrition',
+    title: 'Employees could not see the status of their leave',
+    body: 'After filing, employees could not see their approval status, estimated pay, or timeline.',
   },
 ]
 
 const DISCOVERY = [
   {
     title: 'Policy deep dive',
-    body: 'Mapped ADA, California PDL, and SHC eligibility rules into a compliance matrix before touching any user flows.',
+    body: 'I mapped the ADA, California PDL, and SHC eligibility rules into a compliance matrix before I designed any user flows.',
   },
   {
     title: 'Stakeholder interviews',
-    body: '3 sessions with the PM, ops lead, and 2 legal experts on current-state pain: what was breaking, and why.',
+    body: 'I ran 3 sessions with the PM, the ops lead, and 2 legal experts to learn what was breaking in the current process and why.',
   },
 ]
 
 const PRINCIPLES = [
   {
-    title: 'Compliance-first, invisible to users',
-    body: 'Handle SHC, ADA, and California PDL correctly. The user should never feel the legal complexity.',
+    title: 'Handle the legal rules for employees',
+    body: 'Handle SHC, ADA, and California PDL correctly. The employee should not have to understand the legal rules to file.',
   },
   {
-    title: 'Transparency over efficiency',
-    body: 'Status, timeline, and pay estimates matter more than fewer clicks. Anxiety costs more than extra steps.',
+    title: 'Show status, timeline, and pay',
+    body: 'Status, timeline, and pay estimates matter more than fewer clicks, because employees who cannot see them get anxious.',
   },
   {
-    title: 'Shared context, separate views',
-    body: 'HR and employees share a leave case but need different controls. No single view serves both safely.',
+    title: 'Separate views for HR and employees',
+    body: 'HR and employees share a leave case but need different controls, so each group gets its own view.',
   },
   {
     title: 'Fit the existing architecture',
@@ -92,13 +89,13 @@ const PRINCIPLES = [
 const HERO_SCREENS = [
   {
     title: 'Leave timeline planner',
-    body: 'Color-coded pre/post-birth/bonding segments, with pay marked "subject to approval authority."',
+    body: 'The timeline color-codes the pre-birth, post-birth, and bonding segments and marks pay as "subject to approval authority."',
     img: `${BASE}/Leave%20timeline%20-_%20Time%20(2).png`,
     alt: 'Leave timeline planner with color-coded leave segments',
   },
   {
     title: 'Personalized landing',
-    body: 'Plan in private, with no HR notification until submitted.',
+    body: 'The employee can plan a leave in private. HR is not notified until the employee submits it.',
     img: `${BASE}/EE%20Home%20-_%20Leave%20Approved%201.png`,
     alt: 'Employee home screen showing an approved leave',
   },
@@ -128,7 +125,7 @@ export default function Cocoon() {
         <p className={cs.prose}>
           Cocoon automates federal and state leave compliance and payroll for People teams at over
           50 companies. Pregnancy disability leave was absent from that coverage, and a specific
-          client deal was blocked on it — which set the six-week timeline.
+          client deal was blocked on it. That deal set the six-week timeline.
         </p>
         <p className={cs.prose}>
           This was Cocoon's first end-to-end PDL product. I was its first dedicated designer, and
@@ -139,7 +136,7 @@ export default function Cocoon() {
             rel="noopener noreferrer"
             className={cs.proseLink}
           >
-            Cocoon's launch post
+            Cocoon announced the launch in this post
           </a>
           .
         </p>
@@ -151,7 +148,7 @@ export default function Cocoon() {
             className={cs.media}
           />
           <figcaption className={cs.caption}>
-            The existing Cocoon leave experience I was designing into · Image courtesy of cocoon.com
+            This is the existing Cocoon leave experience I was designing into. The image is courtesy of cocoon.com.
           </figcaption>
         </figure>
       </Section>
@@ -160,7 +157,7 @@ export default function Cocoon() {
       <Section
         id="role"
         label="My Role"
-        claim="Designing and building the same feature, in six weeks, with legal in the room."
+        claim="I designed and built the feature in six weeks, with two legal experts on the team."
       >
         <div className={cs.cols3} style={{ marginTop: 0 }}>
           {ROLE.map((r) => (
@@ -176,11 +173,10 @@ export default function Cocoon() {
       <Section
         id="problem"
         label="The Problem"
-        claim="Three structural gaps were quietly creating overhead for the company, employers, and the employees stuck in the middle."
+        claim="Employees re-submitted SHC forms, email approvals left no record, and employees could not see their leave status."
       >
         <p className={cs.prose}>
-          With no PDL support, every case fell back on manual handling. The failures were structural,
-          not cosmetic.
+          With no PDL support, HR handled every case by hand and approved leave over email.
         </p>
 
         <figure className={cs.figure}>
@@ -190,7 +186,7 @@ export default function Cocoon() {
             className={cs.media}
           />
           <figcaption className={cs.caption}>
-            Mapping the gaps in FigJam · Blurred for privacy
+            I mapped the gaps in FigJam. The image is blurred for privacy.
           </figcaption>
         </figure>
 
@@ -199,7 +195,6 @@ export default function Cocoon() {
             <div key={g.title} className={cs.block}>
               <p className={cs.blockTitle}>{g.title}</p>
               <p className={cs.blockBody}>{g.body}</p>
-              <p className={cs.note}>{g.note}</p>
             </div>
           ))}
         </div>
@@ -209,12 +204,12 @@ export default function Cocoon() {
       <Section
         id="solution"
         label="Solution"
-        claim="One planner that carries the compliance weight so the employee never has to."
+        claim="We built one planner where employees file their SHC certification, follow their approval, and see their estimated pay."
       >
         <p className={cs.prose}>
-          SHC certification, approval, and pay visibility became one flow: fields revealed
-          progressively rather than all at intake, approval routed through the employer's existing
-          view, and a live timeline with an estimated pay range from the first screen.
+          SHC certification, approval, and pay visibility became one flow. The planner reveals fields
+          progressively rather than all at intake, routes approval through the employer's existing
+          view, and shows a live timeline with an estimated pay range from the first screen.
         </p>
         <figure className={cs.figure}>
           <img
@@ -229,7 +224,7 @@ export default function Cocoon() {
       <Section
         id="discovery"
         label="Discovery"
-        claim="Before sketching anything, I needed to understand PDL well enough to know what I was even designing for."
+        claim="Before sketching, I learned the PDL rules and asked the team what was breaking."
       >
         <div className={cs.cols2} style={{ marginTop: 0 }}>
           {DISCOVERY.map((d) => (
@@ -241,8 +236,8 @@ export default function Cocoon() {
         </div>
 
         <p className={cs.prose}>
-          SHC forms, leave approval, and the employee's mental model were three completely separate
-          systems, with no handshake between them.
+          SHC forms, leave approval, and what employees could see about their leave were handled
+          separately, with no connection between them.
         </p>
 
         <figure className={cs.figure}>
@@ -251,7 +246,7 @@ export default function Cocoon() {
             alt="Design studio sketches exploring the leave planner"
             className={cs.media}
           />
-          <figcaption className={cs.caption}>Design studio sketches · Blurred for privacy</figcaption>
+          <figcaption className={cs.caption}>These are the design studio sketches, blurred for privacy.</figcaption>
         </figure>
       </Section>
 
@@ -259,17 +254,17 @@ export default function Cocoon() {
       <Section
         id="challenge"
         label="Design Challenge"
-        question="How might we support pregnancy disability leave from start to end, so employees never feel like they're navigating it alone?"
+        question="How might we support pregnancy disability leave from start to end, so employees always know what to submit, their approval status, and their estimated pay?"
       >
         <div className={cs.stack} style={{ marginTop: 0 }}>
           <p className={cs.blockBody}>
-            HMW inform employees of what they need to submit to unlock their full leave entitlement?
+            HMW tell employees what they need to submit to get their full leave entitlement?
           </p>
           <p className={cs.blockBody}>
             HMW make leave approval visible and auditable for HR admins, without adding ops burden?
           </p>
           <p className={cs.blockBody}>
-            HMW give employees a live timeline that keeps them in the loop the whole way through?
+            HMW give employees a live timeline that shows where their leave stands at each stage?
           </p>
         </div>
       </Section>
@@ -278,7 +273,7 @@ export default function Cocoon() {
       <Section
         id="principles"
         label="Principles"
-        claim="Before sketching, we aligned on filters."
+        claim="Before sketching, we agreed on four principles to use when a trade-off came up."
       >
         <div className={cs.cols2} style={{ marginTop: 0 }}>
           {PRINCIPLES.map((p) => (
@@ -294,11 +289,11 @@ export default function Cocoon() {
       <Section
         id="decisions"
         label="Design Decision"
-        claim="Reveal the SHC form one step at a time, not all at once."
+        claim="We revealed the SHC form one step at a time instead of all at once."
       >
         <p className={cs.prose}>
-          Presenting every SHC field at intake puts the heaviest cognitive load on employees at
-          exactly the wrong moment. We split the form into three contextual steps, surfacing each
+          If we showed every SHC field at intake, employees would have to read fields they did not
+          need yet. We split the form into three contextual steps, surfacing each
           field only when it became relevant. That meant more engineering states to manage, so I cut
           the cost by using a theme-wrapped JSON form already in the codebase.
         </p>
@@ -308,17 +303,17 @@ export default function Cocoon() {
             alt="Blurred flow of the three-step progressive SHC disclosure form"
             className={cs.media}
           />
-          <figcaption className={cs.caption}>Blurred for privacy</figcaption>
+          <figcaption className={cs.caption}>This is the three-step SHC form flow, blurred for privacy.</figcaption>
         </figure>
       </Section>
 
       <Section
         id="decision-approval"
         label="Design Decision"
-        claim="Keep approval with employers, so the system scales as companies onboard."
+        claim="We kept approval with employers so the system scales as companies onboard."
       >
         <p className={cs.prose}>
-          HR already had its own view, so the real question was where approval itself should happen.
+          HR already had its own view, so we had to decide where approval should happen.
           We pushed it out to the employer's existing view rather than building it inside our
           product. That meant adding UI to an interface we didn't fully own, but it kept the system
           scalable as we onboarded more companies instead of routing every approval back through us.
@@ -329,18 +324,18 @@ export default function Cocoon() {
             alt="Blurred flow of the employer-side leave approval experience"
             className={cs.media}
           />
-          <figcaption className={cs.caption}>Blurred for privacy</figcaption>
+          <figcaption className={cs.caption}>This is the employer-side approval flow, blurred for privacy.</figcaption>
         </figure>
       </Section>
 
       <Section
         id="decision-pay"
         label="Design Decision"
-        claim="Surface a pay range early, clearly labeled as an estimate."
+        claim="We showed a pay range early and labeled it clearly as an estimate."
       >
         <p className={cs.prose}>
-          Uncertainty about pay is the core emotional driver of leave-related anxiety. We surfaced a
-          pay range early, clearly labeled "Estimated, subject to approval authority," with an
+          Employees could not see what they would be paid during leave, and that made them anxious.
+          We showed a pay range early, labeled "Estimated, subject to approval authority," with an
           expandable disclaimer.
         </p>
         <figure className={cs.figure}>
@@ -349,14 +344,14 @@ export default function Cocoon() {
             alt="Blurred flow showing estimated pay visibility in the leave planner"
             className={cs.media}
           />
-          <figcaption className={cs.caption}>Blurred for privacy</figcaption>
+          <figcaption className={cs.caption}>This is the estimated pay flow in the leave planner, blurred for privacy.</figcaption>
         </figure>
       </Section>
 
       <Milestone>Milestone 1 · Employee leave planner</Milestone>
 
       {/* ── Final Design ── */}
-      <Section id="final" label="Final Design" claim="The employee leave planner.">
+      <Section id="final" label="Final Design" claim="The final design is an employee leave planner with a color-coded timeline and a personalized landing screen.">
         {HERO_SCREENS.map((s) => (
           <div key={s.title} className={cs.block} style={{ marginBottom: 34 }}>
             <figure className={cs.figure}>
@@ -369,11 +364,11 @@ export default function Cocoon() {
       </Section>
 
       {/* ── Reflection ── */}
-      <Section id="reflection" label="Reflection" claim="What I took away from shipping it.">
+      <Section id="reflection" label="Reflection" claim="Agreeing on priorities first kept debates short, and building my own designs showed me edge cases.">
         <div className={cs.stack} style={{ marginTop: 0 }}>
           <div className={cs.block}>
             <p className={cs.blockTitle}>
-              Deciding trade-off priorities first made the biggest difference.
+              We agreed on trade-off priorities before we designed anything.
             </p>
             <p className={cs.blockBody}>
               Every time a trade-off came up we went back to them, and that kept debates short instead
@@ -382,11 +377,11 @@ export default function Cocoon() {
           </div>
           <div className={cs.block}>
             <p className={cs.blockTitle}>
-              Being both the designer and the engineer added complexity, but it was worth it.
+              Being both the designer and the engineer showed me edge cases while I built.
             </p>
             <p className={cs.blockBody}>
-              Building the components I'd designed surfaced edge cases no Figma prototype would have
-              caught, and it kept reminding me to design for the emotion underneath each task.
+              My Figma prototype had not covered those edge cases. Building the components also
+              kept reminding me to design for how the employee feels at each step.
             </p>
           </div>
         </div>

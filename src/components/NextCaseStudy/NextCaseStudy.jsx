@@ -11,7 +11,7 @@ const PROJECTS = [
   {
     id: 'hideandsqueak',
     title: 'Hide & Squeak',
-    description: 'How can a cooperative game support communication between deaf, hard of hearing, and hearing players through its core mechanics?',
+    description: 'Hide & Squeak is a cooperative game designed to support communication between deaf, hard of hearing, and hearing players through its core mechanics.',
     tags: ['Game Design', 'Accessibility', 'Research'],
     accent: '#6B5B95',
     accentLight: '#E6E0F0',
@@ -20,7 +20,7 @@ const PROJECTS = [
   {
     id: 'wonder',
     title: 'Wonder Workshop',
-    description: 'Designing a cozy game for children about the slow joy of crafting things by hand.',
+    description: 'I designed a cozy game for children about making things by hand.',
     tags: ['Game Design', 'UX/UI', 'Research'],
     accent: '#7AAFC2',
     accentLight: '#C4DFE3',
@@ -29,7 +29,7 @@ const PROJECTS = [
   {
     id: 'graft',
     title: 'Graft!',
-    description: 'Game UI/UX for a cozy jam game about grafting plants to green the places that need it.',
+    description: 'I designed the UI and UX for a cozy game about grafting plants that we made at a game jam.',
     tags: ['Game Design', 'UX/UI', 'Unity'],
     accent: '#5E8C4E',
     accentLight: '#DCEAD2',
@@ -38,7 +38,7 @@ const PROJECTS = [
   {
     id: 'berky',
     title: 'Berky the Worm',
-    description: "Turning Berkeley's composting problem into a community playground.",
+    description: 'Berky the Worm is a public play structure and organic waste drop-off for Berkeley. I designed its app.',
     tags: ['UX/UI', 'Physical-Digital', 'Sustainability'],
     accent: '#8B9B5A',
     accentLight: '#D4DEAD',
@@ -48,7 +48,7 @@ const PROJECTS = [
   {
     id: 'nudge',
     title: 'Nudge',
-    description: 'Smart entryway furniture that reminds you before you forget — no screens involved.',
+    description: 'Nudge is smart entryway furniture that reminds you before you forget something, without using a screen.',
     tags: ['Physical-Digital', 'Research', 'Interaction Design'],
     accent: '#B9761F',
     accentLight: '#FAFAFA',
@@ -57,7 +57,7 @@ const PROJECTS = [
   {
     id: 'palbits',
     title: 'Palbits',
-    description: 'What if your game controller evolved alongside you?',
+    description: 'Palbits is a game controller with collectible bits that change as players progress through games.',
     tags: ['Game Design', 'Physical-Digital', 'Research'],
     accent: '#9B8AB5',
     accentLight: '#E8E2F0',
@@ -66,7 +66,7 @@ const PROJECTS = [
   {
     id: 'cocoon',
     title: 'Cocoon',
-    description: 'Helping startup HR teams stop drowning in spreadsheets when someone goes on leave.',
+    description: 'I designed and built a leave tracker so startup HR teams can stop managing leave in spreadsheets.',
     tags: ['UX/UI', 'B2B', 'Startup'],
     accent: '#E58BA4',
     accentLight: '#F6D4DD',

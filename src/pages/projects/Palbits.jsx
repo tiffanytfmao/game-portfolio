@@ -24,26 +24,26 @@ const META = [
 const ROLE = [
   {
     title: 'My Role',
-    body: 'Design lead. Concept ideation and interaction-design direction, led all user research sessions, and synthesized findings into design pivots.',
+    body: 'I was the design lead. I directed concept ideation and interaction design, led all user research sessions, and turned the findings into design pivots.',
   },
   {
     title: 'Team',
-    body: '2 MDes collaborators.',
+    body: 'I worked with two MDes collaborators.',
   },
 ]
 
 const CONTEXT = [
   {
     title: 'Audience',
-    body: 'Children 8–12. An age group that craves customization, social validation, and visible markers of growth.',
+    body: 'Children aged 8 to 12 want customization, social validation, and visible markers of growth.',
   },
   {
     title: 'Form factor',
-    body: 'Physical game controller. The one object in gaming that has never changed to reflect the player holding it.',
+    body: 'We designed a physical game controller.',
   },
   {
     title: 'Challenge',
-    body: 'Translating the abstract emotion of "fun" into a tangible, evolving physical interaction.',
+    body: 'We had to turn "fun" into a physical interaction that changes as the player progresses.',
   },
 ]
 
@@ -51,66 +51,66 @@ const PROTOTYPES = [
   {
     title: 'Cosmetic evolution',
     img: `${BASE}/initial%20concept%201.png`,
-    caption: 'Concept 1 — controller grows cosmetic parts as you level up',
+    caption: 'The controller grows cosmetic parts as the player levels up.',
     what: 'I designed the controller to grow horns as players leveled up, cosmetic parts that deployed automatically from the body once a threshold was hit.',
     feedback: 'Users in testing thought it looked cool, but felt the evolving interaction too strictly limited what the game could be.',
   },
   {
     title: 'Difficulty escalation',
     img: `${BASE}/initial%20concept%202.png`,
-    caption: 'Concept 2 — parts detach as trophies as you progress',
+    caption: 'Parts detach as the player progresses, and the player keeps them as trophies.',
     what: 'Parts physically detached as players progressed. The removed pieces became a trophy to keep.',
-    feedback: 'The interaction read as the controller breaking, and it created frustration. Progress you can hold was the right idea. The form and interaction just needed to work with the player.',
+    feedback: 'The interaction read as the controller breaking, and it created frustration. We kept the idea of progress the player can hold and changed the form so that pieces are added to the controller.',
   },
 ]
 
 const PRINCIPLES = [
-  { title: 'Discrete evolution', body: 'Defined progression points prevent overwhelm. Achievements feel concrete and countable.' },
-  { title: 'Physical + digital', body: 'Tangible bits combined with digital progression strengthen the emotional weight of each milestone.' },
-  { title: 'Identity & ownership', body: 'Customization enables player autonomy. Kids build a controller that looks like them.' },
-  { title: 'Social by design', body: 'Visible upgrades turn private progress into something worth showing off.' },
+  { title: 'Discrete evolution', body: 'The controller changes at set points, so a child can count what they have earned.' },
+  { title: 'Physical + digital', body: 'Each milestone in the game is matched by a physical bit that the child can hold.' },
+  { title: 'Identity & ownership', body: 'Children choose how their bits look, and the controller shows those choices.' },
+  { title: 'Upgrades that friends can see', body: 'The bits sit on the outside of the controller, so a child can show friends what they have earned.' },
 ]
 
 const DECISIONS = [
   {
     title: 'Physical bits you can hold',
-    body: 'A digital badge only exists on a screen the player is looking at. A physical bit that slots into the controller can be shown to a friend, compared, even traded. For children 8–12, whose play is intensely social and whose pride is externally performed, that difference in materiality changes the emotional weight of earning something.',
+    body: 'A digital badge only exists on a screen the player is looking at. A physical bit that slots into the controller can be shown to a friend, compared, even traded. Children aged 8 to 12 play with friends and want to show what they have earned, and a bit they can hold lets them do that.',
     img: `${BASE}/prototype.png`,
     maxWidth: 544,
   },
   {
     title: 'Discrete milestones that snap into place',
-    body: 'A continuously filling bar teaches optimization. Defined milestones create discrete moments, a new bit snaps in and something visibly changes. The controller looks different. Testing showed kids responded to the arrival of a milestone as an event. Milestones feel like achievements; a filling meter feels like a job.',
+    body: 'At each milestone a new bit snaps in and the controller looks different. Testing showed kids responded to the arrival of a milestone as an event.',
     img: `${BASE}/gemini%20mockup.png`,
     maxWidth: 586,
   },
   {
-    title: 'Customization as autonomy',
-    body: "Every Palbit can be personalized. The design intent was to give children ownership over what their progression looked like, so the look of their progress was theirs to decide. Research into child development showed autonomy and self-expression are central at this age, part of how kids form identity and confidence. When kids own what their controller looks like, they own what they've achieved.",
+    title: 'Children decide how their bits look',
+    body: "Every Palbit can be personalized. The design intent was to give children ownership over what their progression looked like, so the look of their progress was theirs to decide. Research into child development showed autonomy and self-expression are central at this age, part of how kids form identity and confidence.",
   },
   {
     title: 'Social visibility as a core feature',
-    body: "The bits are visible on the outside of the controller. That's a deliberate choice. For children 8–12, gaming is fundamentally social. Showing a friend your bits, comparing configurations, demonstrating a new unlock, these are part of the reward loop. The social layer wasn't added later. It was load-bearing from the start.",
+    body: "We put the bits on the outside of the controller so that friends can see them. For children 8–12, gaming is fundamentally social. Showing a friend your bits, comparing configurations and demonstrating a new unlock are part of the reward loop. We planned for this from the start.",
   },
 ]
 
 const CARRY_FORWARD = [
-  'Both prototypes failed productively. Physical prototyping surfaced things no sketch or digital mockup could, you have to put something in someone\'s hands to know if the interaction actually lands.',
-  'Research reveals the unexpected audience. The pivot to children wasn\'t in the brief. It came from sitting with child development psychology long enough to see where the concept had always belonged.',
-  'Translating "fun" into form starts as a research problem. We needed a working definition of fun for our specific audience before any design decision could be justified.',
+  'Both prototypes had problems that we saw only when testers held them. Sketches and digital mockups had not shown those problems.',
+  'I read child development research, and we changed the audience to children aged 8 to 12. The brief had not asked for that.',
+  'We needed a working definition of fun for our audience before we could justify any design decision.',
 ]
 
 const DO_DIFFERENTLY = [
-  'Test with the target audience earlier. The first two prototypes were evaluated with adults because that\'s who was available. The pivot might have come sooner if kids had been in the room from the start.',
-  'Prototype the digital integration in parallel with the physical. The physical form got most of the iteration time; the digital-physical handshake was more assumed than designed.',
-  'Document more of the research synthesis. The insights that drove the pivot lived in my notes, I\'d externalize that process earlier for a better paper trail and better team alignment.',
+  'I would test with the target audience earlier. The first two prototypes were evaluated with adults because that\'s who was available. The pivot might have come sooner if kids had been in the room from the start.',
+  'I would prototype the digital integration in parallel with the physical form. The physical form got most of the iteration time, and we never designed how the bits connect to the game.',
+  'I would document more of the research synthesis. The insights that drove the pivot were only in my notes. I\'d externalize that process earlier for a better paper trail and better team alignment.',
 ]
 
 export default function Palbits() {
   return (
     <CaseStudyLayout
       id="palbits"
-      title="What if the controller in your hands grew alongside the game?"
+      title="Palbits is a game controller that changes as the player progresses."
       breadcrumbLabel="Palbits"
       meta={META}
       heroMedia={{ src: `${BASE}/hero.png`, alt: 'Palbits evolving controller system' }}
@@ -120,16 +120,15 @@ export default function Palbits() {
       <Section
         id="overview"
         label="Overview"
-        claim="A physical-digital controller where insertable collectible bits evolve as players progress."
+        claim="Players insert collectible bits into the controller, and the bits evolve as players progress."
       >
         <p className={cs.prose}>
-          Palbits is a physical-digital controller system where insertable collectible "bits" evolve
-          as players progress through games. It started from a simple brief: design a unique
-          controller. Immediately, a concept came to me. Kids spend hundreds of hours holding a
+          Palbits is a physical-digital controller system. It started from a brief to design a
+          unique controller. I had a concept immediately. Kids spend hundreds of hours holding a
           controller, and yet no controller on the market had been designed to show signs of those
-          hours. Well, what if it did? We didn't know yet what the answer looked like. It took two
-          failed prototypes, child development psychology, 3D printing iterations, and a pivot away
-          from our original audience to find it.
+          hours. I wanted a controller that shows those hours. It took two failed prototypes, child
+          development psychology, 3D printing iterations, and a pivot away from our original
+          audience to design one.
         </p>
 
         <div className={cs.cols2}>
@@ -149,13 +148,12 @@ export default function Palbits() {
         question="How might we design a controller that evolves alongside its player?"
       >
         <p className={cs.prose}>
-          Every part of a game grows with you. Your character levels up, your inventory fills, your
-          world expands. The controller in your hands stays exactly as it was on day one. That
-          asymmetry was the whole project, before we even knew what to build around it.
+          Most parts of a game grow with the player. The character levels up, the inventory fills
+          and the world expands, but the controller stays as it was on day one. We
+          set out to make the controller change as the player progresses.
         </p>
         <p className={cs.prose} style={{ fontStyle: 'italic', color: 'var(--cs-ink)' }}>
-          And a harder, quieter question underneath it — how might we define "fun," and translate it
-          into controller design?
+          We also asked how we might define "fun" and translate it into controller design.
         </p>
 
         <div className={cs.cols3}>
@@ -172,12 +170,11 @@ export default function Palbits() {
       <Section
         id="prototypes"
         label="Prototyping"
-        claim="Two prototypes. Both tested well. Both wrong in ways only your hands could tell you."
+        claim="Both prototypes drew positive reactions, and both had problems that appeared only when people held them."
       >
         <p className={cs.prose}>
-          We built two physical prototypes before arriving at the final system. Both were 3D
-          printed. Both received positive reactions in testing. Both had meaningful shortcomings that
-          only became visible once something was in users' hands.
+          We built two physical prototypes before arriving at the final system, and we 3D printed
+          both.
         </p>
 
         <div className={cs.cols2}>
@@ -189,16 +186,15 @@ export default function Palbits() {
               </figure>
               <p className={cs.blockTitle}>{p.title}</p>
               <p className={cs.blockBody}>{p.what}</p>
-              <p className={cs.label} style={{ marginTop: 12 }}>What I learned</p>
+              <p className={cs.label} style={{ marginTop: 12 }}>Feedback from testing</p>
               <p className={cs.blockBody}>{p.feedback}</p>
             </div>
           ))}
         </div>
 
         <p className={cs.prose}>
-          Between the two prototypes, I started to see what we'd actually been getting wrong:
-          we kept designing the visual payoff before we'd figured out what earning something was
-          supposed to feel like for these particular players.
+          Between the two prototypes, I saw that we had designed how the reward looks before we
+          knew how earning it should feel for these players.
         </p>
 
         <figure className={cs.figure}>
@@ -209,7 +205,7 @@ export default function Palbits() {
             style={{ maxWidth: 426 }}
           />
           <figcaption className={cs.caption}>
-            Early concept sketches, exploring the physical form language
+            These sketches show early ideas for the physical form of the controller.
           </figcaption>
         </figure>
       </Section>
@@ -218,21 +214,21 @@ export default function Palbits() {
       <Section
         id="pivot"
         label="The Pivot"
-        claim="Adults had made peace with static hardware. Kids hadn't."
+        claim="We changed the audience from adults aged 18 to 28 to children aged 8 to 12."
       >
         <p className={cs.prose}>
           We had been designing for adults 18 to 28. That was the comfortable choice, the demographic
           closest to us as student designers. The evolving controller concept kept feeling forced for
-          that group. Adults had already made their peace with static hardware.
+          that group.
         </p>
         <p className={cs.prose}>
           Our professor Ahmed, drawing on his experience at Logitech, pushed us to think about a
           wider audience. I went and read more child development research than I expected to for a
-          hardware project, and the answer that kept surfacing was kids around 8 to 12: an age where
-          wanting to show off what you've earned is developmentally normal.{' '}
+          hardware project. After that reading we chose children around 8 to 12, an age when wanting
+          to show off what you have earned is developmentally normal.{' '}
           <strong>
-            Adults had mostly made peace with their hardware staying the same forever. Kids hadn't,
-            because for them customization and visible status are still how identity gets built.
+            Children this age use customization and visible status to build identity, so a
+            controller that changes suited them better than it suited adults.
           </strong>
         </p>
       </Section>
@@ -243,12 +239,11 @@ export default function Palbits() {
       <Section
         id="final"
         label="The Solution"
-        claim="Personalizable, insertable ability bits that power up as players progress."
+        claim="Palbits are ability bits that players personalize and insert into the controller."
       >
         <p className={cs.prose}>
-          Palbits: personalizable, insertable ability bits that power up as players progress through
-          games. The controller becomes a display object as much as an input device, something that
-          reflects its owner.
+          The bits power up as players progress through games. The controller shows what its owner
+          has earned and chosen.
         </p>
 
         <figure className={cs.figure}>
@@ -256,7 +251,7 @@ export default function Palbits() {
         </figure>
         <figure className={cs.figure}>
           <img src={`${BASE}/group%20demo.png`} alt="Group demo of Palbits" className={cs.media} />
-          <figcaption className={cs.caption}>Group demo and final presentation</figcaption>
+          <figcaption className={cs.caption}>This photo is from our group demo and final presentation.</figcaption>
         </figure>
 
         <div className={cs.cols2}>
@@ -268,7 +263,7 @@ export default function Palbits() {
           ))}
         </div>
 
-        <p className={cs.label} style={{ marginTop: 8 }}>Envisioning how kids would use it</p>
+        <p className={cs.label} style={{ marginTop: 8 }}>Concept images of children using the controller</p>
         <div className={cs.cols2}>
           <figure className={cs.figure}>
             <img
@@ -286,8 +281,8 @@ export default function Palbits() {
           </figure>
         </div>
         <p className={cs.note}>
-          AI-generated concept imagery, used to picture the controller in real, social play. Concept
-          renders only.
+          These images are AI-generated concept renders of children playing with the controller
+          together.
         </p>
       </Section>
 
@@ -295,7 +290,7 @@ export default function Palbits() {
       <Section
         id="decisions"
         label="Design Decisions"
-        claim="The choices behind that solution, and the reasoning that got us to each one."
+        claim="We chose physical bits, discrete milestones, customization, and bits that friends can see."
       >
         <div className={cs.stack} style={{ marginTop: 0 }}>
           {DECISIONS.map((d) => (
@@ -318,16 +313,16 @@ export default function Palbits() {
       </Section>
 
       {/* ── Reflection ── */}
-      <Section id="reflection" label="Reflection" claim="What I'd carry forward, and what I'd change.">
+      <Section id="reflection" label="Reflection" claim="I would keep physical prototyping and audience research, and I would test with children earlier.">
         <div className={cs.cols2} style={{ marginTop: 0 }}>
           <div className={cs.block}>
-            <p className={cs.blockTitle}>What I'd carry forward</p>
+            <p className={cs.blockTitle}>Lessons I will keep</p>
             {CARRY_FORWARD.map((t, i) => (
               <p key={i} className={cs.blockBody} style={{ marginTop: i ? 10 : 6 }}>{t}</p>
             ))}
           </div>
           <div className={cs.block}>
-            <p className={cs.blockTitle}>What I'd do differently</p>
+            <p className={cs.blockTitle}>Changes I would make next time</p>
             {DO_DIFFERENTLY.map((t, i) => (
               <p key={i} className={cs.blockBody} style={{ marginTop: i ? 10 : 6 }}>{t}</p>
             ))}

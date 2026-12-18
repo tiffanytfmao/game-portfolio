@@ -1,0 +1,84 @@
+.cursor {
+  display: inline-block;
+  width: 2px;
+  height: 0.8em;
+  background: var(--color-text-dark);
+  margin-left: 2px;
+  vertical-align: middle;
+  animation: blinkCursor 0.7s step-end infinite;
+}
+
+@keyframes blinkCursor {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0; }
+}
+
+/* ── Bio ── */
+.catPromptArea {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-end;
+}
+
+.petPrompt {
+  position: absolute;
+  bottom: 6px;
+  right: -104px;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  pointer-events: none;
+  transition: opacity 0.8s ease;
+}
+.petPromptHidden {
+  opacity: 0;
+}
+
+/* The asset points down-left at rest; -45deg brings the head round to
+   horizontal so it aims back at the cat sitting to its left. */
+.petArrow {
+  width: 26px;
+  height: auto;
+  transform: rotate(-45deg);
+}
+
+.petLabel {
+  font-family: var(--font-pixel);
+  font-size: 7px;
+  color: var(--color-pink-deep);
+  white-space: nowrap;
+  line-height: 1.4;
+}
+
+.stageMsg {
+  position: absolute;
+  /* Clears the cat's affection gauge, which sits 6px above the sprite and is
+     8px tall — at the old 10px the message ran straight through the pips. */
+  bottom: calc(100% + 26px);
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-pixel);
+  font-size: 7px;
+  color: var(--color-pink-deep);
+  text-align: center;
+  line-height: 1.6;
+  /* An explicit width, not max-width: the message is absolutely positioned
+     inside .catWrap, so shrink-to-fit would size it to the cat sprite and
+     wrap every message into a one-word-per-line column. */
+  width: min(240px, 80vw);
+}
+/* The transition lives on the fading class alone so the message snaps back
+   to full opacity the instant the cat is petted again, instead of ghosting
+   in over 0.8s underneath the newly typing text. */
+.stageMsgFading {
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+
+.catWrap { position:relative; display:flex; justify-content:center; margin:52px auto 20px; }
+@media (max-width:450px) {
+  .catPromptArea { flex-direction:column; align-items:center; }
+  .petPrompt { position:static; }
+  .petArrow { transform:rotate(45deg) scaleY(-1); }
+}

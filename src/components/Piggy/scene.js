@@ -60,7 +60,7 @@ export async function mount(host, resting) {
   function frame(now) {
     const dt=Math.min(.18,(now-last)/1000)
     last=now
-    const scrolling = !resting && window.scrollY > 10
+
     age+=dt
     idle+=dt
     const since=age-touched
@@ -72,8 +72,8 @@ export async function mount(host, resting) {
     const sleepy=f*smooth((idle-(resting ? 4 : 12))/1.2)
     const open=1-.93*Math.max(sleepy,blink,1-smooth(age/.52),smooth(joy*1.55))
     const ease=1-Math.exp(-dt*5)
-    x+=((scrolling?0:tx)-x)*ease
-    y+=((scrolling?-1:ty)-y)*ease
+    x+=(tx-x)*ease
+    y+=(ty-y)*ease
     const breath=.024*Math.sin(age*2.35)
     head.position.set(-.205+.025*f,2.35-1.106*f+breath+.09*joy,.12+.44*f)
     head.rotation.set(-.20*y+.13*sleepy,.31*x,-.224+.259*f+.10*joy+.04*Math.sin(age*1.1))

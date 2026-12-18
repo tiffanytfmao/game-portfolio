@@ -339,9 +339,8 @@ export default function HideAndSqueak() {
         claim="I learned that accessibility is less about adding more features and visuals and more about how to design information directly into the system."
       >
         <p className={cs.prose}>
-          These guidelines come from one game and four playtest rounds with friends. Next I want to
-          test with more DHH players in a remote setting, and try the guidelines on a different kind
-          of co-op game to see which ones hold. I then want to work with game developers to iterate
+          Next I want to test with more DHH players in a remote setting, and try the guidelines on a
+          different kind of co-op game to see which ones still apply. I then want to work with game developers to iterate
           on them, so that studios can design for mixed-hearing groups from the start of development
           and not at the end.
         </p>

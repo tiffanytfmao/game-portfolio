@@ -1,0 +1,139 @@
+/* layout="gallery" : every rule is scoped under [data-cs="page"][data-layout="gallery"] */
+
+/* One short paragraph, then a run of large media.
+   Each section is a single column: label and sentence heading, the body
+   text held to a narrow measure, then every image and video at the full
+   article width with a small, even gap between them. */
+
+[data-cs="page"][data-layout="gallery"] {
+  --gal-text: 560px;   /* narrow text column */
+  --gal-gap: 24px;     /* between one screen and the next */
+  --gal-lead: 44px;    /* between text and the media around it */
+}
+
+/* ── Section: one column, generous space between sections ── */
+[data-cs="page"][data-layout="gallery"] [data-cs="section"] {
+  display: block;
+  margin-bottom: 168px;
+}
+[data-cs="page"][data-layout="gallery"] [data-cs="milestone"] {
+  margin-bottom: 112px;
+}
+
+[data-cs="page"][data-layout="gallery"] [data-cs="left"] {
+  max-width: var(--gal-text);
+  margin-bottom: 18px;
+}
+[data-cs="page"][data-layout="gallery"] [data-cs="claim"] {
+  font-size: 22px;
+  line-height: 1.24;
+}
+
+/* ── Right side: a plain vertical run ── */
+[data-cs="page"][data-layout="gallery"] [data-cs="right"] {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+[data-cs="page"][data-layout="gallery"] [data-cs="right"] > * {
+  margin-top: 0;
+  margin-bottom: 0;
+  min-width: 0;
+}
+
+/* Text and supporting blocks stay in the narrow column */
+[data-cs="page"][data-layout="gallery"] [data-cs="right"] > p,
+[data-cs="page"][data-layout="gallery"] [data-cs="right"] > [class*="cols"],
+[data-cs="page"][data-layout="gallery"] [data-cs="right"] > [class*="stack"],
+[data-cs="page"][data-layout="gallery"] [data-cs="right"] > [class*="loop"],
+[data-cs="page"][data-layout="gallery"] [data-cs="right"] > [class*="creditsList"] {
+  width: 100%;
+  max-width: var(--gal-text);
+}
+[data-cs="page"][data-layout="gallery"] [data-cs="right"] > p + p {
+  margin-top: 16px;
+}
+
+/* In a section that has media, the paragraphs come first, straight under
+   the heading, and the media follows as one run. */
+[data-cs="page"][data-layout="gallery"] [data-cs="right"]:has(> figure, > div > [class*="pair"]) > p[class*="prose"],
+[data-cs="page"][data-layout="gallery"] [data-cs="right"]:has(> figure, > div > [class*="pair"]) > p[class*="note"] {
+  order: -1;
+}
+
+/* ── Media: full article width ── */
+[data-cs="page"][data-layout="gallery"] [data-cs="right"] > figure,
+[data-cs="page"][data-layout="gallery"] [data-cs="right"] > div:has(> [class*="pair"]) {
+  width: 100%;
+  max-width: none;
+  margin-left: 0;
+  margin-top: var(--gal-gap);
+}
+/* the first piece of media after the text gets the larger lead */
+[data-cs="page"][data-layout="gallery"] [data-cs="right"] > p + figure,
+[data-cs="page"][data-layout="gallery"] [data-cs="right"] > p + div:has(> [class*="pair"]),
+[data-cs="page"][data-layout="gallery"] [data-cs="right"]:has(> p[class*="prose"]) > figure:first-child {
+  margin-top: var(--gal-lead);
+}
+/* Grafting: the paragraph is moved above the guide, so the pair that
+   follows it in the markup is the second piece of media, not the first. */
+[data-cs="page"][data-layout="gallery"] [data-cs="right"]:has(> figure:first-child) > p + div:has(> [class*="pair"]) {
+  margin-top: var(--gal-gap);
+}
+/* a section that opens on an image sits right under its heading */
+[data-cs="page"][data-layout="gallery"] [data-cs="right"]:not(:has(> p[class*="prose"])) > figure:first-child {
+  margin-top: 10px;
+}
+
+/* Pairs: each screen shown large, one under the other */
+[data-cs="page"][data-layout="gallery"] [class*="pair"] {
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--gal-gap);
+  margin: 0;
+}
+
+/* Screens that were capped narrower than the column fill it */
+[data-cs="page"][data-layout="gallery"] [data-cs="right"] figure > img {
+  width: 100%;
+  max-width: 100% !important;
+  height: auto;
+}
+/* The two paper documents (the grafting guide and the thank-you letter)
+   are pages, not screens. At full width each would be taller than a whole
+   screen, so they keep the width of a sheet. */
+[data-cs="page"][data-layout="gallery"] [data-cs="right"] figure > img[src*="grafting-letter"],
+[data-cs="page"][data-layout="gallery"] [data-cs="right"] figure > img[src*="thankyou-letter"] {
+  max-width: 620px !important;
+}
+
+/* Video: no extra top margin of its own */
+[data-cs="page"][data-layout="gallery"] [data-cs="right"] figure > button,
+[data-cs="page"][data-layout="gallery"] [data-cs="right"] figure > iframe {
+  margin-top: 0;
+}
+
+/* ── Supporting text after the media ── */
+[data-cs="page"][data-layout="gallery"] [data-cs="right"] > figure + [class*="cols"],
+[data-cs="page"][data-layout="gallery"] [data-cs="right"] > div:has(> [class*="pair"]) + [class*="cols"],
+[data-cs="page"][data-layout="gallery"] [data-cs="right"] > figure + [class*="stack"] {
+  margin-top: var(--gal-lead) !important;
+}
+[data-cs="page"][data-layout="gallery"] [data-cs="right"] > [class*="cols"] + [data-cs="label"] {
+  margin-top: 40px !important;
+}
+[data-cs="page"][data-layout="gallery"] [data-cs="right"] > [class*="creditsList"] {
+  margin-top: 12px;
+}
+[data-cs="page"][data-layout="gallery"] [data-cs="right"] > [class*="loop"] + p {
+  margin-top: 22px;
+}
+
+@media (max-width: 900px) {
+  [data-cs="page"][data-layout="gallery"] {
+    --gal-gap: 20px;
+    --gal-lead: 32px;
+  }
+  [data-cs="page"][data-layout="gallery"] [data-cs="section"] { margin-bottom: 104px; }
+  [data-cs="page"][data-layout="gallery"] [data-cs="milestone"] { margin-bottom: 72px; }
+  [data-cs="page"][data-layout="gallery"] [data-cs="claim"] { font-size: 20px; }
+}

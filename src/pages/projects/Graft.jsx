@@ -100,6 +100,7 @@ export default function Graft() {
   return (
     <CaseStudyLayout
       id="graft"
+      layout="single"
       title="Graft! — designing the UI for a cozy game about grafting plants"
       breadcrumbLabel="Graft!"
       meta={META}
@@ -221,13 +222,15 @@ export default function Graft() {
         label="Grafting & Traits"
         claim="The grafting screen teaches a real technique while you play."
       >
-        <figure className={cs.figure}>
-          <img src={`${BASE}/grafting-letter.png`} alt="In-game grafting guide explaining scion, rootstock, and the grafting steps" className={cs.media} style={{ maxWidth: 620 }} />
-          <figcaption className={cs.caption}>
+        <div className={cs.textAndImage}>
+          <p className={cs.prose}>
             The in-game grafting guide. It names scion and rootstock and walks the real steps, the same
             technique the minigames act out.
-          </figcaption>
-        </figure>
+          </p>
+          <figure className={cs.figure}>
+            <img src={`${BASE}/grafting-letter-trim.png`} alt="In-game grafting guide explaining scion, rootstock, and the grafting steps" className={cs.media} />
+          </figure>
+        </div>
         <p className={cs.prose}>
           After grafting, you choose which trait the hybrid keeps. I laid the traits across two facing
           notebook pages, scion on the left and rootstock on the right, so the choice reads like
@@ -288,17 +291,19 @@ export default function Graft() {
             The letters live on a cork board in the greenhouse, so reading your mail stays part of the world.
           </figcaption>
         </figure>
-        <figure className={cs.figure}>
-          <img src={`${BASE}/tooltip-notification.png`} alt="Notification system: a mail banner, an alert bubble, and an in-hand tooltip reading Scion: Pollinates Self" className={cs.media} style={{ maxWidth: 720 }} />
-          <figcaption className={cs.caption}>
-            The notification set: a mail banner, an alert bubble for something new, and an in-hand
-            tooltip that names the trait you are carrying.
-          </figcaption>
-        </figure>
-        <figure className={cs.figure}>
-          <img src={`${BASE}/thankyou-letter.png`} alt="A customer's handwritten thank-you letter, signed Granny" className={cs.media} style={{ maxWidth: 620 }} />
-          <figcaption className={cs.caption}>A note back from the customer once their plant arrives.</figcaption>
-        </figure>
+        <div className={g.pair}>
+          <figure className={cs.figure} style={{ margin: 0 }}>
+            <img src={`${BASE}/tooltip-notification.png`} alt="Notification system: a mail banner, an alert bubble, and an in-hand tooltip reading Scion: Pollinates Self" className={cs.media} />
+            <figcaption className={cs.caption}>
+              The notification set: a mail banner, an alert bubble for something new, and an in-hand
+              tooltip that names the trait you are carrying.
+            </figcaption>
+          </figure>
+          <figure className={cs.figure} style={{ margin: 0 }}>
+            <img src={`${BASE}/thankyou-letter.png`} alt="A customer's handwritten thank-you letter, signed Granny" className={cs.media} />
+            <figcaption className={cs.caption}>A note back from the customer once their plant arrives.</figcaption>
+          </figure>
+        </div>
       </Section>
 
       {/* ── Constraints ── */}

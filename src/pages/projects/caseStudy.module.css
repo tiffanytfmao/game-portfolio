@@ -521,3 +521,43 @@
 @media (min-width: 901px) and (max-width: 1180px) {
   .wide { margin-left: -204px; width: calc(100% + 204px); }
 }
+
+/* ── Single reading column (layout="single") ────────────────────────
+   The label and the sentence heading sit above their text. Everything
+   in a section shares one 840px column, body text is larger, and the
+   space between sections matches the split layout.
+   ------------------------------------------------------------------ */
+.page[data-layout="single"] { --cs-text: 16px; --cs-h3: 16px; }
+.page[data-layout="single"] .section {
+  display: block;
+  max-width: 840px;
+  margin-bottom: 76px;
+}
+.page[data-layout="single"] .sectionLeft { margin-bottom: 16px; }
+.page[data-layout="single"] .claim {
+  font-size: calc(var(--cs-h2) * 1.45);
+  line-height: 1.22;
+}
+.page[data-layout="single"] .prose { max-width: 70ch; }
+.page[data-layout="single"] .wide { margin-left: 0; width: 100%; }
+.page[data-layout="single"] .figure { margin: 26px 0; }
+.page[data-layout="single"] .milestone { max-width: 840px; }
+
+/* Text beside a narrow image, for images that would leave a blank
+   block if they sat alone in the column. Text is always on the left. */
+.textAndImage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 400px);
+  gap: 40px;
+  align-items: center;
+  margin: 26px 0;
+}
+.textAndImage .figure { margin: 0; }
+.textAndImage .prose { margin: 0; }
+@media (max-width: 900px) {
+  .textAndImage { grid-template-columns: 1fr; gap: 20px; }
+}
+.page[data-layout="single"] .heroMedia { max-width: 840px !important; }
+.page[data-layout="single"] .heroFooter,
+.page[data-layout="single"] .metaFields { max-width: 840px; }
+.page[data-layout="single"] .metaField { min-width: 150px; }

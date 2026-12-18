@@ -5,6 +5,9 @@ import NextCaseStudy from '../NextCaseStudy/NextCaseStudy'
 import { scrollToId } from '../../utils/scroll'
 import { useDocumentTitle } from '../../hooks/useDocumentTitle'
 import styles from '../../pages/projects/caseStudy.module.css'
+import '../../pages/projects/layouts/bands.css'
+import '../../pages/projects/layouts/lead.css'
+import '../../pages/projects/layouts/gallery.css'
 
 /* Lets <Section> register itself with the layout's scroll observer without
    every case study having to thread refs through by hand. */
@@ -26,6 +29,7 @@ export default function CaseStudyLayout({
   skipLabel = 'Skip to solution',
   variant,
   children,
+  layout = 'split',
 }) {
   useDocumentTitle(breadcrumbLabel ?? title)
   const [activeSection, setActiveSection] = useState(sections[0]?.id)
@@ -78,13 +82,13 @@ export default function CaseStudyLayout({
   }, [])
 
   return (
-    <div className={`${styles.page} ${variant === 'warm' ? styles.warm : ''}`}>
+    <div className={`${styles.page} ${variant === 'warm' ? styles.warm : ''}`} data-layout={new URLSearchParams(window.location.search).get('layout') || layout} data-cs="page">
       <Link to="/" className={styles.backBtn}>
         <span className={styles.backArrow} aria-hidden="true">←</span> Back
       </Link>
 
-      <div className={styles.body}>
-        <aside className={styles.sidebar}>
+      <div className={styles.body} data-cs="body">
+        <aside className={styles.sidebar} data-cs="sidebar">
           <nav ref={navRef} className={styles.sideNav} aria-label="Case study navigation">
             <div
               className={styles.catIndicator}
@@ -107,7 +111,7 @@ export default function CaseStudyLayout({
           </nav>
         </aside>
 
-        <article className={styles.content}>
+        <article className={styles.content} data-cs="content">
           <nav className={styles.breadcrumb} aria-label="Breadcrumb">
             {/* There is no /work route; Work is a section of the home page.
                 Same hand-off as Nav: go home, then scroll once it's mounted. */}
@@ -122,7 +126,7 @@ export default function CaseStudyLayout({
             <span className={styles.breadcrumbCurrent}>{breadcrumbLabel ?? title}</span>
           </nav>
 
-          <h1 className={styles.title}>{title}</h1>
+          <h1 className={styles.title} data-cs="title">{title}</h1>
 
           {meta.length > 0 && (
             <div className={styles.metaFields}>
@@ -141,7 +145,7 @@ export default function CaseStudyLayout({
             const isVideo = heroMedia.video || /\.(mp4|mov|webm)$/i.test(heroMedia.src)
             return isVideo ? (
               <video
-                className={styles.heroMedia}
+                className={styles.heroMedia} data-cs="hero"
                 src={heroMedia.src}
                 poster={heroMedia.poster}
                 style={style}
@@ -156,12 +160,12 @@ export default function CaseStudyLayout({
                 aria-label={heroMedia.alt}
               />
             ) : (
-              <img className={styles.heroMedia} src={heroMedia.src} alt={heroMedia.alt} style={style} />
+              <img className={styles.heroMedia} data-cs="hero" src={heroMedia.src} alt={heroMedia.alt} style={style} />
             )
           })()}
 
           {(tags.length > 0 || skipTo) && (
-            <div className={styles.heroFooter}>
+            <div className={styles.heroFooter} data-cs="herofooter">
               {tags.length > 0 && (
                 <div className={styles.heroTags}>
                   {tags.map((t) => (
@@ -199,13 +203,13 @@ export function Section({ id, label, claim, question, aside, children }) {
     <section
       id={id}
       ref={(el) => register?.(id, el)}
-      className={styles.section}
+      className={styles.section} data-cs="section"
       // Receives focus when the sidebar jumps here. -1 keeps it out of the
       // normal tab order.
       tabIndex={-1}
       aria-labelledby={label ? labelId : undefined}
     >
-      <div className={styles.sectionLeft}>
+      <div className={styles.sectionLeft} data-cs="left">
         {/* The eyebrow is the section's title as far as a reader is
             concerned — every case study is navigated by these labels — so
             it is a heading rather than a styled paragraph. Sections that
@@ -213,19 +217,19 @@ export function Section({ id, label, claim, question, aside, children }) {
             label stays as the accessible name. */}
         {label && (
           claim || question
-            ? <p className={styles.label} id={labelId}>{label}</p>
-            : <h2 className={styles.label} id={labelId}>{label}</h2>
+            ? <p className={styles.label} data-cs="label" id={labelId}>{label}</p>
+            : <h2 className={styles.label} data-cs="label" id={labelId}>{label}</h2>
         )}
-        {claim && <h2 className={styles.claim}>{claim}</h2>}
+        {claim && <h2 className={styles.claim} data-cs="claim">{claim}</h2>}
         {question && <h2 className={styles.question}>{question}</h2>}
         {aside}
       </div>
-      <div className={styles.sectionRight}>{children}</div>
+      <div className={styles.sectionRight} data-cs="right">{children}</div>
     </section>
   )
 }
 
 /** A bare mono line that splits the page into acts. */
 export function Milestone({ children }) {
-  return <p className={styles.milestone}>{children}</p>
+  return <p className={styles.milestone} data-cs="milestone">{children}</p>
 }

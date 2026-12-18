@@ -1,0 +1,192 @@
+/* layout="lead" : every rule is scoped under [data-cs="page"][data-layout="lead"] */
+
+/* ── Section shell ──────────────────────────────────────────────────
+   The label and the sentence heading run across the top of the section.
+   Everything else sits below and may use the whole article width.
+   ------------------------------------------------------------------ */
+[data-cs="page"][data-layout="lead"] [data-cs="section"] {
+  display: block;
+  margin-bottom: 112px;
+}
+[data-cs="page"][data-layout="lead"] [data-cs="left"] {
+  max-width: 780px;
+  margin-bottom: 28px;
+}
+[data-cs="page"][data-layout="lead"] [data-cs="left"] [data-cs="label"] {
+  margin-bottom: 10px;
+}
+[data-cs="page"][data-layout="lead"] [data-cs="claim"] {
+  font-size: calc(var(--cs-h2) * 1.4);
+  line-height: 1.22;
+}
+[data-cs="page"][data-layout="lead"] [data-cs="milestone"] {
+  margin-bottom: 112px;
+}
+
+/* Text keeps a comfortable line length when it runs above full-width media. */
+[data-cs="page"][data-layout="lead"] [data-cs="right"] > p {
+  max-width: 660px;
+}
+
+/* The shared "wide" helper reaches left across a label column that this
+   layout does not have. */
+[data-cs="page"][data-layout="lead"] [data-cs="right"] > [class*="wide"] {
+  margin-left: 0;
+  width: 100%;
+}
+
+/* Media blocks: one consistent gap above and below. */
+[data-cs="page"][data-layout="lead"] [data-cs="right"] > figure {
+  margin: 32px 0;
+}
+[data-cs="page"][data-layout="lead"] [data-cs="right"] [class*="pair"] {
+  margin: 32px 0;
+  gap: 24px;
+}
+[data-cs="page"][data-layout="lead"] [data-cs="right"] > :first-child,
+[data-cs="page"][data-layout="lead"] [data-cs="right"] > :first-child > [class*="pair"] {
+  margin-top: 0;
+}
+[data-cs="page"][data-layout="lead"] [data-cs="right"] > :last-child,
+[data-cs="page"][data-layout="lead"] [data-cs="right"] > :last-child > [class*="pair"] {
+  margin-bottom: 0;
+}
+[data-cs="page"][data-layout="lead"] [data-cs="right"] > figure [class*="video"] {
+  margin-top: 0;
+}
+
+/* Supporting blocks use the whole width in two columns. */
+[data-cs="page"][data-layout="lead"] [data-cs="right"] > [class*="cols2"] {
+  gap: 28px 48px;
+  margin: 44px 0 0;
+}
+[data-cs="page"][data-layout="lead"] [data-cs="right"] > [class*="creditsList"] {
+  column-gap: 48px;
+}
+[data-cs="page"][data-layout="lead"] #overview [data-cs="right"] > p[class*="label"] {
+  margin-top: 48px !important;
+}
+
+/* ── 901px and up: two-up figure rows and the two-column core loop ── */
+@media (min-width: 901px) {
+  /* The core loop reads down the first column, then down the second. */
+  [data-cs="page"][data-layout="lead"] #loop [class*="loop"] {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(3, auto);
+    grid-auto-flow: column;
+    gap: 0 48px;
+    margin: 0 0 28px;
+  }
+  [data-cs="page"][data-layout="lead"] #loop [class*="step"]:nth-child(3) {
+    border-bottom: 1px solid var(--cs-hairline);
+  }
+
+  /* Guiding the Player: paragraph, the board at full width, then the two
+     smaller figures side by side. */
+  [data-cs="page"][data-layout="lead"] #guiding [data-cs="right"] {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 24px;
+    align-items: start;
+  }
+  [data-cs="page"][data-layout="lead"] #guiding [data-cs="right"] > p,
+  [data-cs="page"][data-layout="lead"] #guiding [data-cs="right"] > figure:nth-of-type(1) {
+    grid-column: 1 / -1;
+  }
+  [data-cs="page"][data-layout="lead"] #guiding [data-cs="right"] > p,
+  [data-cs="page"][data-layout="lead"] #guiding [data-cs="right"] > figure {
+    margin: 0;
+  }
+  [data-cs="page"][data-layout="lead"] #guiding [data-cs="right"] > figure img {
+    max-width: 100% !important;
+  }
+}
+
+/* ── 1181px and up: a paragraph beside a single image or video ──────
+   Text sits in a narrow left column every time; the media takes the
+   rest of the width. Supporting blocks go back to the full width below.
+   ------------------------------------------------------------------ */
+@media (min-width: 1181px) {
+  [data-cs="page"][data-layout="lead"] #overview [data-cs="right"],
+  [data-cs="page"][data-layout="lead"] #grafting [data-cs="right"],
+  [data-cs="page"][data-layout="lead"] #constraints [data-cs="right"] {
+    display: grid;
+    grid-template-columns: 340px minmax(0, 1fr);
+    column-gap: 44px;
+    align-items: start;
+  }
+
+  /* Overview: three paragraphs beside the gameplay video. The last row
+     is flexible so the video's extra height does not pull the paragraphs
+     apart. */
+  [data-cs="page"][data-layout="lead"] #overview [data-cs="right"] {
+    grid-template-rows: auto auto auto 1fr;
+  }
+  [data-cs="page"][data-layout="lead"] #overview [data-cs="right"] > p:nth-child(-n + 3) {
+    grid-column: 1;
+  }
+  [data-cs="page"][data-layout="lead"] #overview [data-cs="right"] > figure {
+    grid-column: 2;
+    grid-row: 1 / span 4;
+    margin: 0;
+  }
+  [data-cs="page"][data-layout="lead"] #overview [data-cs="right"] > figure ~ * {
+    grid-column: 1 / -1;
+  }
+
+  /* Grafting: the paragraph beside the in-game guide, then the pair of
+     trait screens across the full width. */
+  [data-cs="page"][data-layout="lead"] #grafting [data-cs="right"] > p {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  [data-cs="page"][data-layout="lead"] #grafting [data-cs="right"] > figure {
+    grid-column: 2;
+    grid-row: 1;
+    margin: 0;
+    max-width: 520px;
+  }
+  [data-cs="page"][data-layout="lead"] #grafting [data-cs="right"] > [class*="wide"] {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    margin-top: 40px;
+  }
+  [data-cs="page"][data-layout="lead"] #grafting [data-cs="right"] > [class*="wide"] > [class*="pair"] {
+    margin: 0;
+  }
+
+  /* Constraints: the two notes beside the title screen. */
+  [data-cs="page"][data-layout="lead"] #constraints [data-cs="right"] > [class*="stack"] {
+    grid-column: 1;
+    grid-row: 1;
+    margin: 0;
+  }
+  [data-cs="page"][data-layout="lead"] #constraints [data-cs="right"] > figure {
+    grid-column: 2;
+    grid-row: 1;
+    margin: 0;
+  }
+}
+
+/* A lone stack of notes keeps a reading width. */
+[data-cs="page"][data-layout="lead"] #next [data-cs="right"] > [class*="stack"] {
+  max-width: 660px;
+}
+
+/* ── Phones ── */
+@media (max-width: 900px) {
+  [data-cs="page"][data-layout="lead"] [data-cs="section"],
+  [data-cs="page"][data-layout="lead"] [data-cs="milestone"] {
+    margin-bottom: 72px;
+  }
+  [data-cs="page"][data-layout="lead"] [data-cs="left"] {
+    margin-bottom: 20px;
+  }
+  [data-cs="page"][data-layout="lead"] [data-cs="claim"] {
+    font-size: calc(var(--cs-h2) * 1.25);
+  }
+  [data-cs="page"][data-layout="lead"] [data-cs="right"] > [class*="cols2"] {
+    margin-top: 32px;
+  }
+}

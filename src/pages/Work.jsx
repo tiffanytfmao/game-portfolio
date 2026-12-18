@@ -35,7 +35,7 @@ const PROJECTS = [
     id: 'astrocade-creation',
     title: 'Astrocade',
     description: 'Redesigning how creators start a game in an app where people make games by describing them to an AI.',
-    tags: ['Product Design', 'Data Analysis', 'AI'],
+    tags: ['Product Design', 'AI', 'Prototyping'],
     image: asset('astrocade assets/thumb.jpg'),
     rotate: 1.0,
     locked: true,

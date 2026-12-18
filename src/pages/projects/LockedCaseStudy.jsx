@@ -2,6 +2,7 @@ import { useState } from 'react'
 import * as react from 'react'
 import * as jsx from 'react/jsx-runtime'
 import { Link } from 'react-router-dom'
+import ReactGA from 'react-ga4'
 import CaseStudyLayout, { Section } from '../../components/CaseStudyLayout/CaseStudyLayout'
 import * as layout from '../../components/CaseStudyLayout/CaseStudyLayout'
 import cs from './caseStudy.module.css'
@@ -17,14 +18,14 @@ const ITERATIONS = 600000
 
 const LOCKED = {
   'astrocade-creation': {
-    title: 'Using Product Data to Redesign How Creators Start a Game on Astrocade',
+    title: 'Redesigning How Creators Start a Game on Astrocade',
     breadcrumbLabel: 'Astrocade',
     meta: [
       { label: 'When', value: 'Oct 2026 – Present' },
       { label: 'Role', value: 'Product Designer · Contract' },
       { label: 'Platform', value: 'Mobile app first, then desktop' },
     ],
-    tags: ['Product Design', 'Data Analysis', 'AI', 'Experiment Design'],
+    tags: ['Product Design', 'AI', 'Prototyping', 'Experiment Design'],
     intro: [
       'Astrocade is an app where people make games by describing them to an AI assistant.',
       'I redesigned the start of game creation, from the first screen to the first playable game.',
@@ -74,6 +75,9 @@ export default function LockedCaseStudy({ id }) {
     try {
       const Unlocked = await unlock(id, password)
       setPage(() => Unlocked)
+      // Records that the case study was opened, never the password. GA ties
+      // the event to the visit, so it shows up under that visit's utm_source.
+      ReactGA.event('case_study_unlock', { case_study: id })
     } catch (err) {
       setStatus(err.message === 'missing' ? 'missing' : 'wrong')
     }
@@ -91,6 +95,11 @@ export default function LockedCaseStudy({ id }) {
       breadcrumbLabel={info.breadcrumbLabel}
       meta={info.meta}
       tags={info.tags}
+      heroMedia={{
+        src: asset('astrocade assets/thumb.jpg'),
+        alt: 'The Create screen in the Astrocade app today, with the question What game would you like to create and an Inspire Me button',
+        maxWidth: 1080,
+      }}
       sections={[{ id: 'overview', label: 'Overview' }]}
     >
       <Section id="overview" label="Overview">

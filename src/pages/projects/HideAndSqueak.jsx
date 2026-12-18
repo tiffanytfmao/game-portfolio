@@ -112,8 +112,8 @@ const GUIDELINES = [
   },
   {
     text: 'All methods of communication should have the same impact in game and take similar effort.',
-    body: 'A typed line makes the same glow as a spoken one, and pings and emotes take one click or drag while you keep moving.',
-    images: [{ src: 'g5-emote-wheel.jpg', alt: 'The emote wheel is open around a player and shows haha, here, a question mark, run and wait, one in each direction.' }],
+    body: 'A typed line makes the same glow as a spoken one. I paired each face with a short label so you can drag to “run!” while you’re running. The catch is that “run!” counts as a shout, so the monster can hear it too.',
+    images: [{ src: 'g5-emote-wheel.jpg', alt: 'Five illustrated reactions surround Tiff in the mansion. “run!” is highlighted in yellow alongside “here!”, “wait”, “huh?” and “haha”.' }],
   },
   {
     text: 'Succeeding does not depend on speaking, and time-sensitive information should not rely on speech alone.',

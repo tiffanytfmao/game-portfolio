@@ -39,11 +39,11 @@ export async function mount(host, resting) {
   const camera = new T.OrthographicCamera(-2.35,2.35,2.35,-2.35,.1,40)
   camera.position.set(0,3.4,16)
   camera.lookAt(0,1.93,0)
-  const key = new T.DirectionalLight(0xfff7f0,2.25)
-  key.position.set(-3,5,4)
+  const key = new T.DirectionalLight(0xfffaf6,resting ? 1.9 : 2.25)
+  key.position.set(-2,5,4)
   scene.add(root, new T.HemisphereLight(0xfffaf6,0xe5cac2,1.64), key)
   const renderer = new T.WebGLRenderer({ alpha:true, antialias:true })
-  renderer.setSize(360,360,false)
+  renderer.setSize(resting ? 560 : 360,resting ? 560 : 360,false)
   host.append(renderer.domElement)
   let raf, running=false, last=0, age=0, touched=-20, idle=0
   let x=0, y=0, tx=0, ty=0, near=0, fold=resting?1:0
@@ -54,10 +54,14 @@ export async function mount(host, resting) {
     tx=clamp(dx/340,-1,1)
     ty=clamp(dy/290,-1,1)
     near=1-smooth(Math.hypot(dx,dy)/190)
-    if (!resting) idle=0
+    if (!resting || near > .55) idle=0
   }
   const pet = () => { touched=age;idle=0 }
   function frame(now) {
+    if (now !== last && now-last < 1000/40) {
+      raf=requestAnimationFrame(frame)
+      return
+    }
     const dt=Math.min(.18,(now-last)/1000)
     last=now
 
@@ -65,18 +69,18 @@ export async function mount(host, resting) {
     idle+=dt
     const since=age-touched
     const joy=Math.sin(Math.PI*clamp(since/.95,0,1))
-    const target=resting ? Number(since>4) : Number(idle>12)
+    const target=resting ? 1 : Number(idle>12)
     fold=clamp(fold+dt*(target?1:-1)*1.5,0,1)
     const f=smooth(fold)
     const blink=Math.max(0,1-Math.abs(age%4.3-3.9)/.13)
-    const sleepy=f*smooth((idle-(resting ? 4 : 12))/1.2)
+    const sleepy=f*smooth((idle-(resting ? 9 : 12))/1.2)
     const open=1-.93*Math.max(sleepy,blink,1-smooth(age/.52),smooth(joy*1.55))
     const ease=1-Math.exp(-dt*5)
     x+=(tx-x)*ease
     y+=(ty-y)*ease
     const breath=.024*Math.sin(age*2.35)
     head.position.set(-.205+.025*f,2.35-1.106*f+breath+.09*joy,.12+.44*f)
-    head.rotation.set(-.20*y+.13*sleepy,.31*x,-.224+.259*f+.10*joy+.04*Math.sin(age*1.1))
+    head.rotation.set(-.20*y+.13*sleepy,.31*x,-.224+.259*f+(resting ? .24 : .10)*joy+.04*Math.sin(age*1.1))
     for(const draw of paint) draw(open,tx,ty)
     ears.forEach(e=>{e.rotation.z=Math.sign(e.position.x)*(-.18+.10*near-.14*joy+.05*Math.sin(age*9)*blink)})
     // Pivot the sweep around the base where the curved tail meets the hip.

@@ -1,31 +1,37 @@
 import { useRef, useState } from 'react'
 import { scrollToId } from '../utils/scroll'
 import { asset } from '../utils/asset'
+import Piggy from '../components/Piggy/Piggy'
 import styles from './Hero.module.css'
 
-function Room({ light }) {
-  const image = (prefix='') => asset('companion/' + prefix + light + '.webp')
-  return <picture className={styles[light]}>
-    <source media="(max-aspect-ratio: 3/5), (max-width: 480px)" srcSet={image('mobile-')} />
-    <source media="(max-aspect-ratio: 3/2), (max-width: 900px)" srcSet={image('square-')} />
-    <img src={image()} alt="" fetchPriority={light === 'sunlit' ? 'high' : 'low'} />
-  </picture>
+function PiggyCorner() {
+  const [pets, setPets] = useState(0)
+  return (
+    <button className={styles.cat} aria-label="Pet Piggy" onClick={() => setPets(n => n + 1)}>
+      <Piggy pet={pets} resting />
+      {pets > 0 && (
+        <span key={pets} className={styles.heart} aria-hidden="true">
+          {pets % 5 ? '♡' : '♡ ♥ ♡'}
+        </span>
+      )}
+    </button>
+  )
 }
 
 export default function Hero() {
-  const [night, setNight] = useState(false)
+  const [lit, setLit] = useState(false)
   const portrait = useRef(null)
   function follow(e) {
     if (e.pointerType !== 'mouse') return
     const x = (e.clientX / e.currentTarget.clientWidth - .5) * -.85
     e.currentTarget.style.setProperty('--shift', x + '%')
   }
-  function visit(id, target) {
-    document.querySelector(target)?.focus({ preventScroll: true })
-    scrollToId(id)
+  function showWork() {
+    document.querySelector('#work button')?.focus({ preventScroll: true })
+    scrollToId('work')
   }
   return (
-    <section id="hero" className={styles.hero} data-evening={night}
+    <section id="hero" className={styles.hero} data-lit={lit}
       onPointerMove={follow} onPointerLeave={e=>e.currentTarget.style.removeProperty('--shift')}>
       <div className={styles.intro}>
         <p className={styles.greeting}>Hi, I’m Tiffany :)</p>
@@ -36,16 +42,21 @@ export default function Hero() {
           <span>Prev. Engineer @ Meta, Cocoon &amp; SUSE</span>
           <span>MDes @ UC Berkeley</span>
         </div>
-        <button className={styles.work} onClick={()=>visit('work', '#work button')}>Selected Work <span aria-hidden="true">↓</span></button>
+        <button className={styles.work} onClick={showWork}>Selected Work <span aria-hidden="true">↓</span></button>
       </div>
       <div className={styles.objects}>
-        <Room light="sunlit" />
-        <Room light="moonlit" />
-        <button className={styles.cat} onClick={()=>visit('about', '#piggy button')}><span>Pet Piggy</span></button>
-        <button className={styles.lamp} aria-label="Evening light" aria-pressed={night} onClick={()=>setNight(v=>!v)}>
-        <span>{night ? 'Daylight' : 'Lights on'}</span>
-      </button>
-        <button className={styles.art} onClick={()=>portrait.current.showModal()}><span>Sketchbook</span></button>
+        <img className={styles.garden} src={asset('companion/garden.webp')} alt="" />
+        <img className={styles.sweets} src={asset('companion/sweets.webp')} alt="" />
+        <PiggyCorner />
+        <div className={styles.desk}>
+          <img src={asset('companion/lamp.webp')} alt="" />
+          <img className={styles.glow} src={asset('companion/glow.webp')} alt="" />
+          <button className={styles.lamp} aria-label="Desk lamp" aria-pressed={lit}
+            onClick={() => setLit(v => !v)} />
+        </div>
+        <button className={styles.art} aria-label="Open sketchbook" onClick={() => portrait.current.showModal()}>
+          <img src={asset('companion/drawing.webp')} alt="" />
+        </button>
       </div>
       <dialog ref={portrait} className={styles.portrait} aria-label="My drawings"
         onClick={e=>{if(e.target===portrait.current) portrait.current.close()}}>

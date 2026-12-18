@@ -1,0 +1,83 @@
+.stage, .stage > span, .stage canvas, .stage img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.stage { position: relative; }
+.stage::before {
+  content: '';
+  position: absolute;
+  inset: 84% 19% 2%;
+  background: radial-gradient(ellipse, #42202030, transparent 70%);
+}
+.stage > span, .stage img { position: absolute; inset: 0; }
+.stage[data-ready=true] img, .stage[data-ready=false] canvas { visibility: hidden; }
+.room {
+  position: relative;
+  margin: 32px auto 0;
+  aspect-ratio: 2.23;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #f7eee9;
+}
+.scene {
+  position: absolute;
+  width: 104%;
+  left: -2%;
+  top: 0;
+  aspect-ratio: 1800/864;
+  transform: translateX(var(--pan,0%));
+  transition: transform .55s ease-out;
+}
+.backdrop,.dark,.light { position:absolute; inset:0; width:100%; height:100%; }
+.dark,.light { opacity:0; transition: opacity .85s ease; }
+.light {
+  background: radial-gradient(ellipse 9% 14% at 64% 42%, #ffeac3ca, transparent),
+    radial-gradient(ellipse 25% 43% at 60% 67%, #ffae6069, transparent);
+  mix-blend-mode: screen;
+}
+.room[data-night=true] :is(.dark,.light) { opacity:1; }
+.scene button { position:absolute; padding:0; border:0; background:transparent; cursor:pointer; min-height:44px; min-width:44px; border-radius:15%; }
+.scene button:focus-visible { outline: 3px solid white; box-shadow:0 0 0 5px #a63c61; }
+.friend { width:27%; aspect-ratio:1; left:14%; bottom:13%; transition:filter .8s; }
+.friend .stage::before { background:radial-gradient(ellipse,#43220f75,transparent 70%); inset:81% 9% 0%; }
+.room[data-night=true] .friend { filter:brightness(.67) sepia(.2); }
+.friend > span + span { position:absolute; top:22%; right:10%; font-size:24px; color:#c52e62; animation:heart 1.2s forwards; }
+@keyframes heart { to { transform:translateY(-30px); opacity:0; } }
+.lamp { inset:25% 19% 29% 60%; }
+.picture { width:13%; height:25%; top:0; left:70%; }
+.scene .picture:hover,.scene .lamp:hover { background:radial-gradient(ellipse at center,#fff3c741,transparent 70%); }
+.portrait { position:fixed; margin:auto; border:0; border-radius:12px; background:#fffaf2; padding:28px; text-align:center; width:min(340px,85vw); }
+.portrait::backdrop { background:#23162588; }
+.portrait img { width:100%; max-height:55vh; object-fit:contain; }
+.portrait p { font: 22px var(--font-label); }
+.portrait button { position:absolute; right:0; top:0; font-size:28px; width:44px; height:44px; cursor:pointer; }
+@media(max-width:720px){
+  .room { aspect-ratio:1.65; margin-inline:-12px; }
+  .scene { width:129%;left:-14%; top:0; }
+}
+@media(prefers-reduced-motion:reduce){
+  .scene { transform:none; }
+  .dark,.light,.friend { transition:none; }
+  .friend > span + span { animation:none; }
+}
+
+.scene button:is(.lamp,.picture)::after {
+  content: '✦';
+  position: absolute;
+  top: 9%;
+  left: 4%;
+  color: #fff6df;
+  font: 18px/1 Georgia, serif;
+  text-shadow: 0 1px 5px #5d323b;
+  opacity: .78;
+  transition: transform .24s, opacity .24s;
+}
+.scene button:is(.lamp,.picture):is(:hover,:focus-visible)::after {
+  opacity: 1;
+  transform: scale(1.35);
+}
+@media (prefers-reduced-motion:reduce) {
+  .scene button:is(.lamp,.picture)::after { transition:none; }
+}

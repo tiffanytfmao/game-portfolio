@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useCallback } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import ReactGA from 'react-ga4'
 import { scrollToTop } from './utils/scroll'
@@ -42,7 +42,6 @@ function RouteChange({ mainRef }) {
     </div>
   )
 }
-import LoadingScreen from './components/LoadingScreen/LoadingScreen'
 import Nav from './components/Nav/Nav'
 import PawTrail from './components/PawTrail/PawTrail'
 import { useSmoothScroll } from './hooks/useSmoothScroll'
@@ -53,18 +52,10 @@ import Playground from './pages/Playground'
 import Resume from './pages/Resume'
 import Contact from './pages/Contact'
 import ProjectCaseStudy from './pages/projects/ProjectCaseStudy'
-import { playLoadComplete, getMuted, toggleMute } from './sounds/AudioManager'
+import { getMuted, toggleMute } from './sounds/AudioManager'
 import styles from './App.module.css'
 
-// Keep the homepage intro, but let direct project and filter links open immediately.
-let hasLoaded = location.pathname !== '/' || Boolean(location.search || location.hash) ||
-  window.matchMedia('(prefers-reduced-motion: reduce)').matches
-
 export default function App() {
-  // Two flags, not one: the pill starts flying to the nav before the loader
-  // is finished, and the page has to be visible underneath it while it does.
-  const [booting, setBooting] = useState(!hasLoaded)
-  const [revealed, setRevealed] = useState(hasLoaded)
   const [muted, setMutedState] = useState(getMuted())
   const cursorRef = useRef(null)
   const mainRef = useRef(null)
@@ -132,25 +123,12 @@ export default function App() {
     return () => window.removeEventListener('mousemove', handleMouseMove)
   }, [])
 
-  const handleReveal = useCallback(() => {
-    hasLoaded = true
-    setRevealed(true)
-    playLoadComplete()
-  }, [])
-
-  const handleDone = useCallback(() => setBooting(false), [])
-
   return (
     <>
       <div id="cursor" ref={cursorRef} aria-hidden="true" />
       <PawTrail />
 
-      {booting && <LoadingScreen onReveal={handleReveal} onDone={handleDone} />}
-
-      <div
-        className={`${styles.site} ${revealed ? styles.visible : styles.hidden}`}
-        {...(revealed ? {} : { inert: '' })}
-      >
+      <div className={styles.site}>
         <a className="skip-link" href="#main-content">Skip to main content</a>
 
         <Nav muted={muted} onToggleMute={() => setMutedState(toggleMute())} />
@@ -168,7 +146,7 @@ export default function App() {
           <Routes>
             <Route path="/" element={
               <>
-                <Hero active={revealed} />
+                <Hero />
                 <Work />
                 <About />
                 <Playground />

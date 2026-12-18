@@ -1,3 +1,4 @@
+import Piggy from '../Piggy/Piggy'
 import { useEffect, useRef, useState, useCallback } from 'react'
 import { playMew } from '../../sounds/AudioManager'
 import { asset } from '../../utils/asset'
@@ -40,6 +41,12 @@ export default function CatSprite({
   const fadeTimer    = useRef(null)
   const burstTimer   = useRef(null)
   const petCountRef  = useRef(0)
+  const petTimer = useRef(null)
+  useEffect(() => () => {
+    clearTimeout(fadeTimer.current)
+    clearTimeout(burstTimer.current)
+    clearTimeout(petTimer.current)
+  }, [])
 
   const isWalking = variant === 'walking'
 
@@ -63,28 +70,23 @@ export default function CatSprite({
     if (petCountRef.current === 1) onFirstPet?.()
 
     setPetted(true)
-    setTimeout(() => setPetted(false), 400)
+    clearTimeout(petTimer.current)
+    petTimer.current = setTimeout(() => setPetted(false), 400)
 
     setPopId(Date.now())
     setShowGauge(true)
     clearTimeout(fadeTimer.current)
 
-    setAffection(prev => {
-      const next = prev + 1
-      if (next >= MAX_AFFECTION) {
-        clearTimeout(burstTimer.current)
-        setBurst(true)
-        onBurst?.()
-        burstTimer.current = setTimeout(() => setBurst(false), 900)
-        fadeTimer.current = setTimeout(() => {
-          setShowGauge(false)
-          setAffection(0)
-        }, GAUGE_FADE_MS)
-        return 0
-      }
-      fadeTimer.current = setTimeout(() => setShowGauge(false), GAUGE_FADE_MS)
-      return next
-    })
+    // Keep callbacks outside state updaters, which React may replay.
+    const next = petCountRef.current % MAX_AFFECTION
+    setAffection(next)
+    if (next === 0) {
+      clearTimeout(burstTimer.current)
+      setBurst(true)
+      onBurst?.()
+      burstTimer.current = setTimeout(() => setBurst(false), 900)
+    }
+    fadeTimer.current = setTimeout(() => setShowGauge(false), GAUGE_FADE_MS)
   }, [isWalking, onFirstPet, onBurst])
 
   const src = isWalking ? WALK_FRAMES[WALK_SEQUENCE[step]] : IDLE_SRC
@@ -117,16 +119,16 @@ export default function CatSprite({
         type="button"
         onClick={handleClick}
         aria-label={isWalking ? 'Cat' : 'Pet the cat'}
-        className={`${styles.petBtn} ${styles[`size_${size}`]}`}
+        className={`${styles.petBtn} ${variant === "companion" ? styles.companion : styles[`size_${size}`]}`}
       >
-        <img
+        {variant === 'companion' ? <Piggy pet={popId} /> : <img
           src={src}
           alt=""
           aria-hidden="true"
           className={`${styles.cat} ${
             isWalking ? styles.walking : styles.floating
           } ${petted ? styles.petted : ''} ${burst ? styles.burst : ''} ${className}`}
-        />
+        />}
       </button>
     </span>
   )

@@ -44,26 +44,7 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
-  opacity: 0;
-  transform: translateY(16px);
-  transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out);
 }
-.inner.visible {
-  opacity: 1;
-  transform: none;
-}
-
-/* Staged reveal for everything below the headline. */
-.bioText,
-.catWrap,
-.credRow {
-  opacity: 0;
-  transform: translateY(10px);
-  transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out);
-}
-.bioText.revealed  { opacity: 1; transform: none; transition-delay: 0s; }
-.catWrap.revealed  { opacity: 1; transform: none; transition-delay: 0.16s; }
-.credRow.revealed  { opacity: 1; transform: none; transition-delay: 0.20s; }
 
 /* ── Greeting eyebrow ── */
 .greeting {
@@ -112,7 +93,6 @@
   letter-spacing: var(--tracking-hero);
   line-height: 1.2;
   color: var(--color-text-dark);
-  /* Reserve both lines up front so the typewriter can't shift layout. */
   min-height: calc(2 * 1.2em);
 }
 .headlineLine {
@@ -123,16 +103,8 @@
 .playWord {
   font-style: italic;
   color: var(--color-pink-deep);
-  opacity: 0;
-  transition: opacity 0.35s var(--ease-out);
 }
-.playStop {
-  opacity: 0;
-  transition: opacity 0.35s var(--ease-out);
-}
-.playVisible {
-  opacity: 1;
-}
+.playStop { color: var(--color-text-dark); }
 
 .cursor {
   display: inline-block;
@@ -358,4 +330,17 @@
   .credRow {
     transition-duration: 0.01ms;
   }
+}
+
+/* Keep Piggy and its hint below the credentials on short screens. */
+.catWrap { bottom: 0; left: 7vw; }
+@media (max-width: 720px), (max-height: 760px), (max-width: 1050px) {
+  .catWrap { position: relative; left: auto; margin: 8px auto 0; }
+  .hero { padding-bottom: 1rem; }
+}
+
+@media (max-width: 720px) {
+  .hero { padding-top: 1.25rem; }
+  .credRow { margin-top: 1.25rem; }
+  .catWrap { margin-top: 0; }
 }

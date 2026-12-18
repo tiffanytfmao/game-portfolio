@@ -1,13 +1,10 @@
 import { useLayoutEffect, useRef, useState, useCallback } from 'react'
-import { useInView } from '../hooks/useInView'
 import { useScrollProgress } from '../hooks/useScrollProgress'
 
 import CatSprite from '../components/CatSprite/CatSprite'
 import { asset } from '../utils/asset'
 import styles from './Hero.module.css'
 
-// Two lines, split near the middle so they set to similar widths. Line 2
-// ends just before "play." so the accent word can be revealed separately.
 const HEADLINE_1 = 'I design digital products, games,'
 const HEADLINE_2 = 'and experiences built for '
 const CHAR_DELAY = 32
@@ -103,31 +100,18 @@ function TypedText({ text, count, showCursor }) {
   return nodes
 }
 
-export default function Hero({ active = true }) {
-  const [ref, inView] = useInView()
+export default function Hero() {
+  const ref = useRef(null)
   // One viewport of scroll takes the hero from sharp to fully receded.
   useScrollProgress(ref, HERO_FADE_DISTANCE)
-
-  // ── Headline typewriter (three lines, sequential) ──
-  // Gated on `active` (not just `inView`) because Hero is mounted and
-  // already in the viewport while the LoadingScreen overlay is up — it's
-  // only hidden via opacity, so the typewriter would otherwise run its
-  // whole course underneath the overlay and finish before it's visible.
-  const [line2Trigger, setLine2Trigger] = useState(0)
-  const [line1Count, showLine1Cursor] = useTypewriter(HEADLINE_1, (inView && active) ? 1 : 0, 450, () => setLine2Trigger(t => t + 1), 220)
-  const [line2Count, showLine2Cursor] = useTypewriter(HEADLINE_2, line2Trigger, 0, undefined, 300)
-
-  const headlineDone = line2Count === HEADLINE_2.length
-  // Supporting copy rides in with the last line rather than waiting for it to
-  // finish, so the page settles about a second sooner without losing the
-  // sense that the headline leads.
-  const tailStarted = line2Trigger > 0
 
   // ── Pet mini-game ──
   const [hasPetted, setHasPetted]   = useState(false)
   const [burstCount, setBurstCount] = useState(0)
   const [msgFading, setMsgFading]   = useState(false)
   const fadeTimerRef = useRef(null)
+
+  useLayoutEffect(() => () => clearTimeout(fadeTimerRef.current), [])
 
   const stageMsg = burstCount > 0 ? STAGE_MESSAGES[(burstCount - 1) % STAGE_MESSAGES.length] : ''
 
@@ -147,7 +131,7 @@ export default function Hero({ active = true }) {
 
   return (
     <section id="hero" className={styles.hero} ref={ref}>
-      <div className={`${styles.inner} ${(inView && active) ? styles.visible : ''}`}>
+      <div className={styles.inner}>
 
         <p className={styles.greeting}>
           Hi, I'm Tiffany <span className={styles.greetingMark}>:)</span>
@@ -155,24 +139,21 @@ export default function Hero({ active = true }) {
 
         <h1 className={styles.headline} aria-label={`${HEADLINE_1} ${HEADLINE_2}play.`}>
           <span className={styles.headlineLine}>
-            <TypedText text={HEADLINE_1} count={line1Count} showCursor={showLine1Cursor} />
+            {HEADLINE_1}
           </span>
           <span className={styles.headlineLine}>
-            {/* HEADLINE_2 + "play." are both always rendered in full (revealed via
-                per-character opacity) so the browser computes line-wrapping once
-                up front instead of re-wrapping as the typed string grows. */}
-            <TypedText text={HEADLINE_2} count={line2Count} showCursor={showLine2Cursor} />
-            <span className={`${styles.playWord} ${headlineDone ? styles.playVisible : ''}`}>play</span>
-            <span className={`${styles.playStop} ${headlineDone ? styles.playVisible : ''}`}>.</span>
+            {HEADLINE_2}
+            <span className={styles.playWord}>play</span>
+            <span className={styles.playStop}>.</span>
           </span>
         </h1>
 
-        <p className={`${styles.bioText} ${tailStarted ? styles.revealed : ''}`}>
+        <p className={styles.bioText}>
           Product designer turning complex systems into experiences that feel simple, human, playful, and accessible.
         </p>
 
         {/* ── Credential row ── */}
-        <div className={`${styles.credRow} ${tailStarted ? styles.revealed : ''}`}>
+        <div className={styles.credRow}>
           {/* Each logo sits in a .credCompany with its name so a wrap can only
               fall between companies, never between a mark and its label. The
               marks are decorative (alt="") because the name is right there. */}
@@ -208,13 +189,10 @@ export default function Hero({ active = true }) {
 
       </div>
 
-      {/* ── Cat mini-game — parked in the hero's bottom-right corner, which
-           puts it in otherwise dead horizontal space and returns the
-           vertical room it used to take out of the centre column. ── */}
-        <div className={`${styles.catWrap} ${tailStarted ? styles.revealed : ''}`}>
+        <div className={styles.catWrap}>
           <div className={styles.catPromptArea}>
             <CatSprite
-              variant="idle"
+              variant="companion"
               size="md"
               onFirstPet={handleFirstPet}
               onBurst={handleBurst}

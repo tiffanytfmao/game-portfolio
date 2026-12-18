@@ -1,3 +1,4 @@
+import Desk from '../components/Piggy/Desk'
 import { useInView } from '../hooks/useInView'
 import SectionBanner from '../components/SectionBanner/SectionBanner'
 import QuestEntry from '../components/QuestEntry/QuestEntry'
@@ -117,6 +118,7 @@ export default function About() {
         <SectionBanner sub="The lore, the skills, the people who put up with me">
           About
         </SectionBanner>
+        <Desk />
 
         <div className={styles.layout}>
           {/* ── Left: timeline ── */}

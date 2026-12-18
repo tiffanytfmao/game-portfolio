@@ -148,3 +148,6 @@
     transform: scaleX(-1) translateY(-3px);
   }
 }
+
+.companion { width: clamp(132px, 12vw, 176px); aspect-ratio: 1; }
+@media (max-width: 720px) { .companion { width: 124px; } }

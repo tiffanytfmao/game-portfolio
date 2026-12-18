@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import CaseStudyLayout, { Section, Milestone } from '../../components/CaseStudyLayout/CaseStudyLayout'
 import { asset } from '../../utils/asset'
 import cs from './caseStudy.module.css'
@@ -40,6 +40,17 @@ function VideoEmbed({ title }) {
       <span className={g.srOnly}>{`Play: ${title}`}</span>
     </button>
   )
+}
+
+// The designed title screen, looping between its resting and hover states.
+// It plays on its own unless the reader has asked for reduced motion.
+function HoverClip({ src, poster, label }) {
+  const ref = useRef(null)
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    ref.current?.play().catch(() => {})
+  }, [])
+  return <video ref={ref} className={cs.media} src={src} poster={poster} aria-label={label} controls muted loop playsInline preload="metadata" />
 }
 
 const SECTIONS = [
@@ -121,8 +132,7 @@ export default function Graft() {
           botanist who grafts plants and ships them to gardens that need specific traits. Grafting is
           a real horticultural technique one of our teammates studied, so we built the game around
           teaching it. The climate angle is permaculture: biodiversity, pollinators, and green space.
-          If a player finishes curious enough to look up how grafting actually works, the game did its
-          job. The game won the <strong>3rd Place Judge's Award</strong> at the IndieCade Game Jam.
+          We wanted players to finish curious enough to look up how grafting works. The game won the <strong>3rd Place Judge's Award</strong> at the IndieCade Game Jam.
         </p>
         <p className={cs.note}>
           I designed all of the UI and UX, set the visual direction, and built the UI prefabs in Unity
@@ -198,7 +208,7 @@ export default function Graft() {
       </Section>
 
       {/* ── The Core Loop ── */}
-      <Section id="loop" label="The Core Loop" claim="Read a request, make the plant, ship it.">
+      <Section id="loop" label="The Core Loop" claim="You read a request, graft the plant and ship it.">
         <div className={g.loop}>
           {LOOP.map((step) => (
             <div key={step} className={g.step}>
@@ -213,7 +223,7 @@ export default function Graft() {
         </p>
       </Section>
 
-      <Milestone>The Screens · One Beat at a Time</Milestone>
+      <Milestone>The Screens for Each Step of the Loop</Milestone>
 
       {/* ── Grafting & Traits ── */}
       <Section
@@ -249,7 +259,7 @@ export default function Graft() {
       </Section>
 
       {/* ── The Minigames ── */}
-      <Section id="minigames" label="The Minigames" claim="Precision you can read at a glance.">
+      <Section id="minigames" label="The Minigames" claim="You cut the stem and wax the join in two minigames.">
         <p className={cs.prose}>
           Cutting and waxing are the two hands-on steps. Each screen shows one line of instruction and
           one action. In cutting, you drag along a dotted line to slice the stem. In waxing, you stop
@@ -273,7 +283,7 @@ export default function Graft() {
       <Section
         id="guiding"
         label="Guiding the Player"
-        claim="Letters do the wayfinding, so the HUD stays quiet."
+        claim="I used letters and small notifications to guide the player instead of a busy HUD."
       >
         <p className={cs.prose}>
           Quests arrive as mail. A banner tells you a letter is waiting, a small bubble flags when
@@ -302,10 +312,7 @@ export default function Graft() {
       </Section>
 
       {/* ── Constraints ── */}
-      <Section id="constraints" label="Constraints" claim="A jam timeline forced honest calls.">
-        <figure className={cs.figure}>
-          <img src={`${BASE}/title-menu.png`} alt="Graft! title screen, set inside a soft 3D greenhouse" className={cs.media} />
-        </figure>
+      <Section id="constraints" label="Constraints" claim="I changed some designs to fit the time the artists and engineers had.">
         <div className={cs.stack} style={{ marginTop: 0 }}>
           <div className={cs.block}>
             <p className={cs.blockTitle}>Art: not everything could be diegetic</p>
@@ -323,6 +330,22 @@ export default function Graft() {
               screen is the clearest case: I simplified my layout to match the placeholder already in
               the scene rather than ask for a rebuild mid-jam.
             </p>
+          </div>
+        </div>
+        <div className={cs.wide}>
+          <div className={g.pair}>
+            <figure className={cs.figure} style={{ margin: 0 }}>
+              <HoverClip
+                src={`${BASE}/title-designed-hover.mp4`}
+                poster={`${BASE}/title-designed-poster.jpg`}
+                label="The title screen as designed, with Start Game, Settings and Exit as paper tabs stacked on the left edge, and Start Game turning green on hover"
+              />
+              <figcaption className={cs.caption}>My design. The tabs sit on the left edge and turn green on hover.</figcaption>
+            </figure>
+            <figure className={cs.figure} style={{ margin: 0 }}>
+              <img src={`${BASE}/title-menu.png`} alt="Graft! title screen as shipped, with three buttons in a row along the bottom of a soft 3D greenhouse" className={cs.media} />
+              <figcaption className={cs.caption}>What shipped. The buttons follow the placeholder row already in the scene.</figcaption>
+            </figure>
           </div>
         </div>
       </Section>

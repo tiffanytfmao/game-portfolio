@@ -79,7 +79,7 @@ const DECISIONS = [
   },
   {
     title: 'Discrete milestones that snap into place',
-    body: 'At each milestone a new bit snaps in and the controller looks different. Testing showed kids responded to the arrival of a milestone as an event.',
+    body: 'At each milestone a new bit snaps in and the controller looks different.',
     img: `${BASE}/gemini%20mockup.png`,
     maxWidth: 586,
   },

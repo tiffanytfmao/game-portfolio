@@ -270,7 +270,7 @@ export default function WonderWorkshop() {
                   </ul>
                 </div>
                 <div>
-                  <h2 className={styles.sectionLabel}>Team</h2>
+                  <h2 className={styles.sectionLabel}>My Teammates</h2>
                   <ul className={styles.roleList}>
                     <li>Ajia Grant</li>
                     <li>Olivia Martinoli Issler</li>

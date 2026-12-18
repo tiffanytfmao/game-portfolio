@@ -37,7 +37,7 @@ export async function mount(host, resting) {
   const tail = sit.children.find(o=>o.name.startsWith('Tail'))
   const scene = new T.Scene()
   const camera = new T.OrthographicCamera(-2.35,2.35,2.35,-2.35,.1,40)
-  camera.position.set(0,3.4,16)
+  camera.position.set(0,resting ? 7.103 : 3.4,16)
   camera.lookAt(0,1.93,0)
   const key = new T.DirectionalLight(0xfffaf6,resting ? 1.9 : 2.25)
   key.position.set(-2,5,4)

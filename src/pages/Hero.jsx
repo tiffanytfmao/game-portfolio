@@ -21,18 +21,12 @@ function PiggyCorner() {
 export default function Hero() {
   const [lit, setLit] = useState(false)
   const portrait = useRef(null)
-  function follow(e) {
-    if (e.pointerType !== 'mouse') return
-    const x = (e.clientX / e.currentTarget.clientWidth - .5) * -.85
-    e.currentTarget.style.setProperty('--shift', x + '%')
-  }
   function showWork() {
     document.querySelector('#work button')?.focus({ preventScroll: true })
     scrollToId('work')
   }
   return (
-    <section id="hero" className={styles.hero} data-lit={lit}
-      onPointerMove={follow} onPointerLeave={e=>e.currentTarget.style.removeProperty('--shift')}>
+    <section id="hero" className={styles.hero} data-lit={lit}>
       <div className={styles.intro}>
         <p className={styles.greeting}>Hi, I’m Tiffany :)</p>
         <h1>I design digital products, games, and experiences built for <em>play.</em></h1>
@@ -45,18 +39,18 @@ export default function Hero() {
         <button className={styles.work} onClick={showWork}>Selected Work <span aria-hidden="true">↓</span></button>
       </div>
       <div className={styles.objects}>
-        <img className={styles.garden} src={asset('companion/garden.webp')} alt="" />
-        <img className={styles.sweets} src={asset('companion/sweets.webp')} alt="" />
+        <picture className={styles.table}>
+          <source media="(max-width: 600px), (max-aspect-ratio: 4/5)" srcSet={asset('companion/mini.webp')} />
+          <img src={asset('companion/table.webp')} alt="" />
+        </picture>
+        <picture className={styles.glow}>
+          <source media="(max-width: 600px), (max-aspect-ratio: 4/5)" srcSet={asset('companion/mini-lit.webp')} />
+          <img src={asset('companion/table-lit.webp')} alt="" />
+        </picture>
         <PiggyCorner />
-        <div className={styles.desk}>
-          <img src={asset('companion/lamp.webp')} alt="" />
-          <img className={styles.glow} src={asset('companion/glow.webp')} alt="" />
-          <button className={styles.lamp} aria-label="Desk lamp" aria-pressed={lit}
-            onClick={() => setLit(v => !v)} />
-        </div>
-        <button className={styles.art} aria-label="Open sketchbook" onClick={() => portrait.current.showModal()}>
-          <img src={asset('companion/drawing.webp')} alt="" />
-        </button>
+        <button className={styles.lamp} aria-label="Desk lamp" aria-pressed={lit}
+          onClick={() => setLit(v => !v)} />
+        <button className={styles.art} aria-label="Open sketchbook" onClick={() => portrait.current.showModal()} />
       </div>
       <dialog ref={portrait} className={styles.portrait} aria-label="My drawings"
         onClick={e=>{if(e.target===portrait.current) portrait.current.close()}}>

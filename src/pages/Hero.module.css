@@ -5,8 +5,10 @@
   overflow: clip;
   display: grid;
   place-items: center;
-  min-height: max(570px, calc(100svh - var(--nav-height)));
-  padding: 3rem 0 clamp(115px, 14vw, 260px);
+  grid-template-columns: 100%;
+  grid-template-rows: 1fr auto;
+  min-height: calc(100svh - var(--nav-height));
+  padding-top: clamp(25px,5svh,70px);
   background: white;
   color: var(--color-text-dark);
 }
@@ -33,34 +35,34 @@
 .work { display:inline-flex; gap:10px; align-items:center; min-height:44px; font:500 16px var(--font-heading); color:inherit; }
 .work span { color:var(--color-pink-deep); font-size:21px; transition:transform .3s; }
 .work:hover span { transform:translateY(4px); }
-.objects { position:absolute; inset:0; pointer-events:none; }
-.objects button { pointer-events:auto; }
-.cat,.garden,.sweets,.desk,.art,.lamp,.glow { position:absolute; }
-.cat { width:min(24vw,425px); left:5%; bottom:6%; aspect-ratio:1; }
-.garden { width:15%; left:3%; top:5%; filter:drop-shadow(1px 8px 6px #61351c18); }
-.sweets { width:11%; left:26%; bottom:7%; }
-.desk { width:min(51vw,890px); right:-9%; bottom:0; }
-.desk img,.art img { width:100%; display:block; }
-.desk img { mask-image:linear-gradient(transparent,#000 13%,#000 90%,transparent),linear-gradient(90deg,transparent,#000 9%,#000 77%,transparent 92%); mask-composite:intersect; }
-.glow { inset:0; opacity:0; transition:opacity .42s; }
-.desk::before {
-  content:''; position:absolute; width:52%; height:94%; top:4%; left:14%;
-  background:radial-gradient(ellipse,#ffe4aebf,transparent 68%);
-  opacity:0; transition:opacity .42s;
+/* Hotspots and the live cat share the Blender camera's 11:4 frame.
+   Only the bottom of the desk legs goes below the fold. */
+.objects {
+  position: relative;
+  isolation: isolate;
+  width: min(104%, 166svh, 1700px);
+  aspect-ratio: 11/4;
+  justify-self: center;
+  align-self: end;
+  margin: max(-10vw, -170px) 0 -1.4%;
+  pointer-events: none;
 }
-
-.hero[data-lit=true] .desk::before { opacity:1; }
-.lamp { inset:11% 34% 32% 36%; }
-.desk:has(.lamp:hover) .glow { opacity:.28; }
-.hero[data-lit=true] .desk .glow { opacity:1; }
-.art {
-  z-index:2; width:clamp(90px,10vw,185px);
-  right:7%; top:7%;
-  transform:rotate(5deg);
-  filter:drop-shadow(2px 6px 5px #51200a20);
-  transition:transform .32s;
+.objects button { position: absolute; pointer-events: auto; }
+.table, .glow, .objects picture img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.glow { opacity: 0; transition: opacity .5s; }
+.hero[data-lit=true] .glow { opacity: 1; }
+.hero[data-lit=false] .objects:has(.lamp:is(:hover,:focus-visible)) .glow { opacity: .34; }
+.lamp { left: 68%; top: 13%; width: 19%; height: 52%; }
+.art { left: 4%; top: 25%; width: 14%; height: 34%; }
+.art::before {
+  content: ''; position:absolute; inset: 8% 10%;
+  background: linear-gradient(115deg,transparent 34%,#fff9 50%,transparent 66%);
+  background-size: 350% 100%; background-position: right;
+  transition: background-position .7s;
 }
-.art:is(:hover,:focus-visible) { transform:rotate(-3deg) translateY(-4px); }
+.art:is(:hover,:focus-visible)::before { background-position:left; }
+.cat { width: 26.42%; left: 11.93%; bottom: 15.1%; aspect-ratio:1; }
+.cat::after { content:''; position:absolute; inset:0; }
 .hero button:focus-visible { outline:2px solid #b5375f; outline-offset:3px; border-radius:9px; }
 .heart { position:absolute; top:21%; left:64%; color:var(--color-pink-deep); font-size:clamp(20px,2vw,34px); animation:float 1.5s both; white-space:nowrap; }
 @keyframes float {
@@ -75,50 +77,36 @@
 .portrait p { font: 22px var(--font-label); margin-top:14px; }
 .portrait button { position:absolute; right:0; top:0; font-size:28px; width:44px; height:44px; }
 
-@media (max-width:1050px), (max-aspect-ratio: 6/5) {
-  .hero { padding-bottom:25vw; }
-  .intro { width:66%; }
-  .cat { width:30%; bottom:4%; }
-  .desk { width:59%; right:-10%; }
-  .garden { top:7%; left:1%; }
-  .sweets { left:31%; }
+@media (max-width:1050px) {
+  .intro { width:85%; }
+  .objects { margin-top:-6%; }
   .credits { display:grid; justify-items:center; }
-  .art { right:2%; width:13%; }
 }
 @media (max-width:720px) {
-  .hero { padding:clamp(28px,6svh,60px) 0 31vw; }
   .intro { width:90%; }
   .intro h1 { font-size:clamp(29px,6.4vw,40px); }
   .greeting { font-size:22px; }
   .bio { font-size:clamp(15px,3.1vw,18px); max-width:36ch; }
   .credits { margin:1rem auto; font-size:13px; }
-  .art { width:14vw; right:1%; top:auto; bottom:41vw; }
-  .cat { width:36%; left:1%; bottom:2%; }
-  .garden { display:none; }
-  .sweets { left:33%; width:14%; bottom:5%; }
-  .desk { width:72%; right:-17%; bottom:0; }
-}
-@media (max-width:480px) {
-  .hero { padding:30px 0 51vw; }
-  .art { width:16%; right:1%; bottom:49vw; }
-  .cat { width:42%; left:0; }
-  .desk { width:82%; right:-19%; }
-  .sweets { display:none; }
-}
-@media (prefers-reduced-motion:no-preference) and (hover:hover) {
-  .objects { transform:translateX(var(--shift,0%)); transition:transform .6s ease-out; }
-  .garden { transform:translateX(calc(-3 * var(--shift,0%))); transition:transform .8s ease; }
+  .objects { width:106%; }
 }
 @media (prefers-reduced-motion:reduce) {
   .hero * { transition:none!important; }
   .heart { animation:none; }
 }
-
-/* Keep Piggy's face clear when the flower cursor is directly over it. */
 :global(body):has(.cat:hover) :global(#cursor) {
   transform: translate(5px, 5px) scale(.55);
 }
-@media(max-width:480px) {
-  .hero { min-height:min(745px,calc(100svh - var(--nav-height))); }
-  .cat { bottom:3%; }
+
+@media (max-width:600px), (max-aspect-ratio:4/5) {
+  .objects { width:100%; aspect-ratio:8/5; margin:-4% 0 -5%; }
+  .cat { width:51.86%; left:-2.12%; bottom:16.2%; }
+  .art { left:42%; top:27%; width:22%; height:28%; }
+  .lamp { left:64%; top:15%; width:32%; height:48%; }
+  .hero { padding-top:24px; }
+}
+@media (min-width:1051px) and (min-aspect-ratio:17/10) {
+  .hero { padding-top:18px; }
+  .intro h1 { font-size: min(3.8vw, 6.3svh); }
+  .credits { margin:14px auto; }
 }

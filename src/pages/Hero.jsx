@@ -18,15 +18,14 @@ function PiggyCorner() {
   )
 }
 
-export default function Hero() {
-  const [lit, setLit] = useState(false)
+export default function Hero({ dark, onToggleTheme }) {
   const portrait = useRef(null)
   function showWork() {
     document.querySelector('#work button')?.focus({ preventScroll: true })
     scrollToId('work')
   }
   return (
-    <section id="hero" className={styles.hero} data-lit={lit}>
+    <section id="hero" className={styles.hero} data-lit={dark}>
       <div className={styles.intro}>
         <p className={styles.greeting}>Hi, I’m Tiffany :)</p>
         <h1>I design digital products, games, and experiences built for <em>play.</em></h1>
@@ -47,9 +46,10 @@ export default function Hero() {
           <source media="(max-width: 600px), (max-aspect-ratio: 4/5)" srcSet={asset('companion/mini-lit.webp')} />
           <img src={asset('companion/table-lit.webp')} alt="" />
         </picture>
+        <img className={styles.headset} src={asset('companion/headset.webp')} alt="" />
         <PiggyCorner />
-        <button className={styles.lamp} aria-label="Desk lamp" aria-pressed={lit}
-          onClick={() => setLit(v => !v)} />
+        <button className={styles.lamp} aria-label="Desk lamp — dark mode" aria-pressed={dark}
+          onClick={onToggleTheme} />
         <button className={styles.art} aria-label="Open sketchbook" onClick={() => portrait.current.showModal()} />
       </div>
       <dialog ref={portrait} className={styles.portrait} aria-label="My drawings"

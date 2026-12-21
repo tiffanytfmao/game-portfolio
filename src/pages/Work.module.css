@@ -1,10 +1,8 @@
 .section {
-  /* Opaque and above the pinned hero, so scrolling this section up covers
-     the hero rather than compositing with it. */
   position: relative;
   z-index: 1;
-  background: #FFFFFF;
-  padding: 0 var(--page-gutter-x) var(--space-12);
+  background: var(--color-bg-cream);
+  padding: clamp(64px, 6vw, 106px) var(--page-gutter-x) var(--space-12);
 }
 
 .inner {
@@ -18,7 +16,7 @@
   gap: var(--space-2);
   flex-wrap: wrap;
   justify-content: center;
-  margin: 0 0 clamp(1rem, 2.5vh, 1.5rem);
+  margin: 0 0 clamp(26px, 3vw, 48px);
 }
 
 .filterTab {
@@ -47,7 +45,7 @@
 .filterActive:hover {
   background: var(--color-text-dark);
   border-color: var(--color-text-dark);
-  color: #FFFFFF;
+  color: var(--color-bg-cream);
   font-weight: var(--weight-medium);
 }
 
@@ -165,7 +163,7 @@
 
 @media (max-width: 768px) {
   .section {
-    padding: var(--space-4) var(--space-4) var(--space-12);
+    padding: 76px var(--space-4) var(--space-12);
   }
   .grid {
     gap: var(--space-6);
@@ -196,4 +194,9 @@
   .grid { grid-template-columns: minmax(0, 1fr); }
   .filters { display: grid; grid-template-columns: repeat(2, 1fr); }
   .filterTab { min-height: 44px; padding: 6px; }
+}
+
+/* Clear the hanging earcups when the filter row spans most of the desk. */
+@media (min-width: 510px) and (max-width: 1050px) {
+  .section { padding-top: clamp(100px, 13vw, 138px); }
 }

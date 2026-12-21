@@ -3,7 +3,7 @@
      the hero rather than compositing with it. */
   position: relative;
   z-index: 1;
-  background: #FFFFFF;
+  background: var(--color-bg-cream);
   padding: var(--space-12) var(--space-8);
 }
 
@@ -146,7 +146,7 @@
 }
 
 .polaroid {
-  background: #FFFFFF;
+  background: var(--color-bg-cream);
   border-radius: 2px;
   padding: 10px 10px 0;
   width: 172px;

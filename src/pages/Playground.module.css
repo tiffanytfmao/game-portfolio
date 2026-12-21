@@ -3,7 +3,7 @@
      the hero rather than compositing with it. */
   position: relative;
   z-index: 1;
-  background: #FFFFFF;
+  background: var(--color-bg-cream);
   padding: var(--space-12) var(--space-8) var(--space-10);
 }
 
@@ -66,7 +66,7 @@
 /* ── Card (polaroid) ── */
 .card {
   position: absolute;
-  background: #FFFFFF;
+  background: var(--color-bg-cream);
   border-radius: 2px;
   padding: 8px 8px 0;
   box-shadow:

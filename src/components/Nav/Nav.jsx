@@ -65,7 +65,7 @@ const TabLabel = ({ children }) => (
   </span>
 )
 
-export default function Nav({ muted, onToggleMute }) {
+export default function Nav({ muted, onToggleMute, dark, onToggleTheme }) {
   const [active, setActive] = useState('home')
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
@@ -213,13 +213,22 @@ export default function Nav({ muted, onToggleMute }) {
 
         {/* Icon links + hamburger */}
         <div className={styles.right}>
-          <button
-            className={`${styles.iconBtn} ${styles.mobileSound}`}
-            onClick={onToggleMute}
-            aria-label={muted ? 'Unmute sounds' : 'Mute sounds'}
-          >
-            {muted ? '🔇' : '🔊'}
-          </button>
+          <div className={styles.settings} role="group" aria-label="Appearance and sound">
+            <button type="button" aria-label="Dark mode" aria-pressed={dark}
+              title={dark ? 'Switch to light mode' : 'Switch to dark mode'} onClick={onToggleTheme}>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                {dark ? <><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></> :
+                  <path d="M20.8 13.4A9 9 0 0 1 10.6 3.2a9 9 0 1 0 10.2 10.2Z"/>}
+              </svg>
+            </button>
+            <button type="button" aria-label={muted ? 'Unmute sounds' : 'Mute sounds'}
+              title={muted ? 'Unmute sounds' : 'Mute sounds'} onClick={onToggleMute}>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 9h4l5-4v14l-5-4H3Z"/>
+                <path d={muted ? 'm16 10 5 5m0-5-5 5' : 'M16 9q3 3 0 6m3-9q6 6 0 12'}/>
+              </svg>
+            </button>
+          </div>
           <a
             className={styles.iconBtn}
             href="mailto:tiffanytfmao@berkeley.edu"

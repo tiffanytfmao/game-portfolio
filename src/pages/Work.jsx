@@ -12,6 +12,7 @@ import { scrollToId } from '../utils/scroll'
 const PROJECTS = [
   {
     id: 'hideandsqueak',
+    video: asset('hide and squeak assets/glow-monster.mp4'),
     title: 'Hide & Squeak',
     description: 'How can a cooperative game support communication between deaf, hard of hearing, and hearing players through its core mechanics?',
     tags: ['Game Design', 'Accessibility', 'Research', 'Multiplayer'],
@@ -58,6 +59,7 @@ const PROJECTS = [
   },
   {
     id: 'graft',
+    video: asset('graft assets/title-designed-hover.mp4'),
     title: 'Graft!',
     description: 'Game UI/UX for a cozy jam game about grafting plants to green the places that need it.',
     tags: ['Game Design', 'UX/UI', 'Unity'],
@@ -72,14 +74,14 @@ const PROJECTS = [
     description: "Turning Berkeley's composting problem into a community playground.",
     tags: ['UX/UI', 'Physical-Digital', 'Sustainability'],
     image: asset('berky assets/mockup berky.png'),
-    video: asset('berky assets/berky thumbnail.mov'),
-    loopDuration: 4,
+    video: asset('berky assets/berky-preview.mp4'),
     rotate: 1.2,
     featured: false,
     categories: ['physical'],
   },
   {
     id: 'nudge',
+    video: asset('nudge assets/hook-glow.mp4'),
     title: 'Nudge',
     description: 'Smart entryway furniture that reminds you before you forget — no screens involved.',
     tags: ['Physical-Digital', 'Research', 'Interaction Design', 'Ambient Computing'],

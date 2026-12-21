@@ -1,54 +1,22 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { playCardHover } from '../../sounds/AudioManager'
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion'
-import { useMediaQuery } from '../../hooks/useMediaQuery'
 import styles from './ProjectCard.module.css'
-
-/* A looping thumbnail is decoration that costs a phone real megabytes and
-   real battery — Berky's clip alone is 4.3 MB — and it buys nothing on a
-   screen where there is no hover to reward. Below this the cards show
-   their still frame instead, which is what the video was standing in for. */
-const WIDE_SCREEN = '(min-width: 769px)'
 
 export default function ProjectCard({ project, index = 0, style = {} }) {
   const cardRef = useRef(null)
-  const videoRef = useRef(null)
   const reducedMotion = usePrefersReducedMotion()
-  // A thumbnail video that the browser cannot decode leaves an empty box
-  // where the project should be. Berky's clip is a QuickTime .mov, which
-  // only Safari plays, so on every other browser this is the common path,
-  // not the edge case — falling back to the still keeps the card intact.
+  const [visible, setVisible] = useState(false)
   const [videoFailed, setVideoFailed] = useState(false)
-  const wideScreen = useMediaQuery(WIDE_SCREEN)
-  const showVideo = Boolean(project.video) && wideScreen && !reducedMotion && !videoFailed
+  const animate = visible && !reducedMotion
+  const showVideo = project.video && animate && !videoFailed
 
-  function setVideoRef(el) {
-    if (el) {
-      el.muted = true
-      // The autoPlay attribute alone is not enough — this ref handler calls
-      // play() by hand, which would restart the loop no matter what the OS
-      // setting says. It holds on the poster frame instead.
-      if (reducedMotion) {
-        el.pause()
-        videoRef.current = el
-        return
-      }
-      // Loop just the opening slice when a project asks for it (e.g. Berky's
-      // 4-second intro), instead of playing the whole clip.
-      if (project.loopDuration) {
-        el.loop = false
-        el.ontimeupdate = () => {
-          if (el.currentTime >= project.loopDuration) {
-            el.currentTime = 0
-            el.play().catch(() => {})
-          }
-        }
-      }
-      el.play().catch(() => {})
-    }
-    videoRef.current = el
-  }
+  useEffect(() => {
+    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting))
+    observer.observe(cardRef.current)
+    return () => observer.disconnect()
+  }, [])
 
   function handleMouseEnter() {
     playCardHover()
@@ -74,10 +42,9 @@ export default function ProjectCard({ project, index = 0, style = {} }) {
       onMouseLeave={handleMouseLeave}
     >
       {/* Thumbnail */}
-      <div className={styles.thumb}>
+      <div className={styles.thumb} data-project={project.id} data-animate={animate}>
         {showVideo ? (
           <video
-            ref={setVideoRef}
             className={styles.thumbVideo}
             src={project.video}
             // Stands in until the first frame decodes — which on a phone is
@@ -95,8 +62,9 @@ export default function ProjectCard({ project, index = 0, style = {} }) {
             playsInline
             aria-hidden="true"
           />
-        ) : project.image && project.imageBounce ? (
-          <div className={styles.thumbBounce}>
+        ) : project.id === 'astrocade-creation' ? (
+          <div className={styles.astro}>
+            <img src={project.image} alt="" />
             <img src={project.image} alt="" />
           </div>
         ) : project.image || project.poster ? (
@@ -105,6 +73,12 @@ export default function ProjectCard({ project, index = 0, style = {} }) {
           <div className={styles.thumbPlaceholder}>
             <span className={styles.thumbIcon}>{'✦'}</span>
           </div>
+        )}
+        {project.id === 'palbits' && animate && (
+          <svg className={styles.rays} viewBox="0 0 160 100" aria-hidden="true">
+            <path d="M45 62l-5 -4 M50 60l-2 -7 M55 59l2 -5"/>
+            <path d="M109 61l-2 -5 M114 61l2 -7 M119 63l5 -4"/>
+          </svg>
         )}
         <div className={styles.thumbOverlay}>
           <span className={styles.viewLabel}>View project</span>

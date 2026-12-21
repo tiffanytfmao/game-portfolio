@@ -5,26 +5,6 @@
 .hidden  { opacity: 0; pointer-events: none; }
 .visible { opacity: 1; }
 
-/* ── Mute button (fixed, bottom-right) ── */
-.muteBtn {
-  position: fixed;
-  bottom: var(--space-6);
-  right: var(--space-6);
-  z-index: var(--z-nav);
-  width: 44px;
-  height: 44px;
-  border-radius: var(--radius-full);
-  background: var(--color-bg-offwhite);
-  border: 2px solid var(--color-border);
-  box-shadow: var(--shadow-soft);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.1rem;
-  transition: transform var(--duration-fast) var(--ease-bounce);
-}
-.muteBtn:hover { transform: scale(1.12); }
-
 /* ── Cursor sparkles (global, applied to dynamically created divs) ── */
 :global(.cursor-sparkle) {
   position: fixed;
@@ -44,8 +24,4 @@
     opacity: 0;
     transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% + var(--dy, 0px))) rotate(45deg) scale(0.1);
   }
-}
-
-@media (max-width: 768px) {
-  .muteBtn { display: none; }
 }

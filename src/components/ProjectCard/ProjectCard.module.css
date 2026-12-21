@@ -1,5 +1,5 @@
 .card {
-  background: #FFFFFF;
+  background: var(--color-bg-cream);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   overflow: hidden;
@@ -41,26 +41,40 @@
   display: block;
 }
 
-.thumbBounce {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: linear-gradient(160deg, #c8e6f7, #5b9fd4);
+.astro {
+  position: absolute;
+  inset: 0;
+  background: #090313;
+}
+.astro img { position: absolute; width: 100%; height: 100%; object-fit: cover; }
+.astro img:first-child { clip-path: inset(52% 0 0); }
+.astro img:last-child {
+  clip-path: inset(3% 34% 48%);
+  transform-origin: 50% 31%;
+}
+.thumb[data-animate=true] .astro img:last-child { animation: bob 4s ease-in-out infinite; }
+@keyframes bob {
+  35% { transform: translateY(-3%) rotate(-7deg); }
+  65% { transform: translateY(-1%) rotate(4deg); }
 }
 
-.thumbBounce img {
-  width: 60%;
-  max-height: 80%;
-  object-fit: contain;
-  animation: thumbBounceAnim 3s ease-in-out infinite;
-  filter: drop-shadow(0 8px 16px rgba(30, 80, 140, 0.25));
+.rays {
+  position: absolute;
+  inset: 0;
+  stroke: #fff6bc;
+  stroke-linecap: round;
+  stroke-width: 1.7;
+  filter: drop-shadow(0 1px 1px #57242550);
 }
-
-@keyframes thumbBounceAnim {
-  0%, 100% { transform: translateY(0); }
-  50%       { transform: translateY(-12px); }
+.rays path {
+  stroke-dasharray: 9;
+  animation: tap 3s ease-out infinite;
+}
+.rays path + path { animation-delay: -1.5s; }
+@keyframes tap {
+  0% { stroke-dashoffset: 9; }
+  10% { stroke-dashoffset: 0; }
+  24%, 100% { stroke-dashoffset: -9; }
 }
 
 .thumbPlaceholder {

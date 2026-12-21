@@ -29,7 +29,7 @@ body {
   font-family: var(--font-body);
   font-weight: var(--weight-regular);
   color: var(--color-text-dark);
-  background-color: #FFFFFF;
+  background-color: var(--color-bg-cream);
   line-height: 1.6;
   letter-spacing: var(--tracking-snug);
   -webkit-font-smoothing: antialiased;
@@ -208,3 +208,5 @@ button {
     display: none !important;
   }
 }
+
+:root[data-theme="dark"] #cursor { mix-blend-mode: normal; }

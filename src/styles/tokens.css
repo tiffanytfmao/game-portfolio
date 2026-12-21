@@ -142,3 +142,29 @@
   --z-modal:   500;
   --z-loading: 999;
 }
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-bg-cream:#19191f;
+  --color-bg-offwhite:#202028;
+  --color-bg-parchment:#212129;
+  --color-bg-raised:#292932;
+  --color-bg-sunken:#303039;
+  --color-bg-dark:#101015;
+  --color-text-dark:#faf7f6;
+  --color-text-muted:#dedbe1;
+  --color-text-light:#bebac4;
+  --color-text-faint:#b4afbd;
+  --color-text-onpink:#ffbfd1;
+  --color-pink-text:#ffafc5;
+  --color-pink-deep:#ff90b3;
+  --color-pink-light:#422b39;
+  --color-pink-blush:#60394b;
+  --color-gold-deep:#bdbac8;
+  --color-lavender-light:#34323e;
+  --color-lavender-deep:#c5bfce;
+  --color-border:rgba(255,255,255,.15);
+  --color-border-strong:rgba(255,255,255,.3);
+  --color-border-gold:var(--color-border);
+  --color-border-pink:rgba(255,155,185,.42);
+}

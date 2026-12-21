@@ -56,6 +56,13 @@ import { getMuted, toggleMute } from './sounds/AudioManager'
 import styles from './App.module.css'
 
 export default function App() {
+  const [dark, setDark] = useState(() => document.documentElement.dataset.theme === 'dark')
+  const toggleTheme = () => {
+    const theme = dark ? 'light' : 'dark'
+    document.documentElement.dataset.theme = theme
+    setDark(!dark)
+    try { localStorage.setItem('portfolio-theme', theme) } catch { /* private storage */ }
+  }
   const [muted, setMutedState] = useState(getMuted())
   const cursorRef = useRef(null)
   const mainRef = useRef(null)
@@ -131,22 +138,15 @@ export default function App() {
       <div className={styles.site}>
         <a className="skip-link" href="#main-content">Skip to main content</a>
 
-        <Nav muted={muted} onToggleMute={() => setMutedState(toggleMute())} />
-
-        <button
-          className={styles.muteBtn}
-          onClick={() => setMutedState(toggleMute())}
-          aria-label={muted ? 'Unmute sounds' : 'Mute sounds'}
-        >
-          {muted ? '🔇' : '🔊'}
-        </button>
+        <Nav muted={muted} onToggleMute={() => setMutedState(toggleMute())}
+          dark={dark} onToggleTheme={toggleTheme} />
 
         <RouteChange mainRef={mainRef} />
         <main id="main-content" ref={mainRef} tabIndex={-1}>
           <Routes>
             <Route path="/" element={
               <>
-                <Hero />
+                <Hero dark={dark} onToggleTheme={toggleTheme} />
                 <Work />
                 <About />
                 <Playground />

@@ -3,7 +3,7 @@
      the hero rather than compositing with it. */
   position: relative;
   z-index: 1;
-  background: #FFFFFF;
+  background: var(--color-bg-cream);
   padding: var(--space-12) var(--space-8);
 }
 

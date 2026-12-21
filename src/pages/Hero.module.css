@@ -22,11 +22,16 @@
   pointer-events: none;
 }
 .intro > :is(.greeting,h1,.bio,.work), .credits span { pointer-events: auto; }
-.greeting { font: 500 clamp(22px,2vw,34px)/1.2 var(--font-heading); letter-spacing:-.04em; }
+.greeting { font: 500 clamp(22px,2vw,34px)/1.2 var(--font-heading); letter-spacing:-.025em; }
+.greetingMark { display: inline-block; line-height: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .greetingMark { transition: transform .7s cubic-bezier(.33, 0, .2, 1); }
+  .greetingMark:hover { transform: rotate(360deg); }
+}
 .intro h1 {
-  font: 500 clamp(36px,3.9vw,68px)/1.08 var(--font-heading);
-  letter-spacing: -.055em;
-  margin: .36em auto;
+  font: 500 clamp(36px,3.9vw,68px)/1.19 var(--font-heading);
+  letter-spacing: -.03em;
+  margin: .5em auto .55em;
 }
 .intro em { color: var(--color-pink-deep); }
 .bio { font-size:clamp(16px,1.4vw,22px); color:var(--color-text-muted); line-height:1.45; max-width:47ch; margin:auto; }
@@ -107,10 +112,12 @@
   .lamp { left:64%; top:15%; width:32%; height:48%; }
   .hero { padding-top:24px; }
 }
+@media (min-width:1051px) and (min-aspect-ratio:4/5) {
+  .hero { padding-top: clamp(60px, 10svh, 112px); }
+}
 @media (min-width:1051px) and (min-aspect-ratio:17/10) {
-  .hero { padding-top:18px; }
   .intro h1 { font-size: min(3.8vw, 6.3svh); }
-  .credits { margin:14px auto; }
+  .credits { margin:20px auto 14px; }
 }
 
 .headset {

@@ -27,7 +27,7 @@ export default function Hero({ dark, onToggleTheme }) {
   return (
     <section id="hero" className={styles.hero} data-lit={dark}>
       <div className={styles.intro}>
-        <p className={styles.greeting}>Hi, I’m Tiffany :)</p>
+        <p className={styles.greeting}>Hi, I’m Tiffany <span className={styles.greetingMark}>:)</span></p>
         <h1>I design digital products, games, and experiences built for <em>play.</em></h1>
         <p className={styles.bio}>Product designer turning complex systems into experiences that feel simple, human, playful, and accessible.</p>
         <div className={styles.credits}>

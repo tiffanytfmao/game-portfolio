@@ -7,8 +7,10 @@ import r from './Ruffnauts.module.css'
 const src = name => asset(`ruffnauts/${name}.png`)
 const sections = [
   { id: 'encounter', label: 'Meet Shellbrr' },
+  { id: 'mapping', label: 'Mapping the encounter' },
   { id: 'crowd', label: 'A crowded planet' },
   { id: 'try', label: 'Try it' },
+  { id: 'reflection', label: 'What I learned' },
 ]
 const meta = [
   { label: 'Role', value: 'Game UI & UX designer' },
@@ -97,7 +99,19 @@ export default function Ruffnauts() {
         </div>
         <p className={cs.prose}>I kept wild creatures unlabeled from far away. Bosses got the opposite treatment. A little pink marker gives everyone a place to meet up, even when the boss is behind a wall.</p>
       </Section>
-      <Section {...sections[1]} claim="And then everyone shows up.">
+      <Section {...sections[1]} claim="Who’s targeting whom?">
+        <figure className={r.diagram}>
+          <figcaption>
+            <p className={cs.prose}>I got stuck on what “in combat” actually meant. My pet could be attacking Shellbrr. Shellbrr could be coming after me. Or both could be happening at once.</p>
+            <p className={cs.prose}>I mapped those paths separately. That’s how I landed on two cues you can see at the same time. The ring belongs to my aim. The crosshair belongs to his.</p>
+            <a href={src('diagram')} target="_blank" rel="noreferrer">Open the full FigJam diagram ↗</a>
+          </figcaption>
+          <div className={r.branch}>
+            <img loading="lazy" src={src('diagram')} alt="My FigJam flow branches by distance, then exploration or combat. Combat splits into your creature targeting them and being targeted by the creature." />
+          </div>
+        </figure>
+      </Section>
+      <Section {...sections[2]} claim="And then everyone shows up.">
         <p className={cs.prose}>Ten players can bring ten pets. Add a few wild ones and suddenly I’m reading a wall of names. I drew out who gets to keep their label when two overlap.</p>
         <figure className={r.example}>
           <div className={r.scene}>
@@ -114,10 +128,14 @@ export default function Ruffnauts() {
           <a href={src('system')} target="_blank" rel="noreferrer"><img loading="lazy" src={src('system')} alt="Original Figma matrix of distant, exploring, engaged and targeted states. Open full size." /></a>
         </details>
       </Section>
-      <Section {...sections[2]} claim="What if I’m aiming at the chicken?">
+      <Section {...sections[3]} claim="What if I’m aiming at the chicken?">
         <p className={cs.prose}>After the challenge, I built this demo to try out my priority rules. Pick 6. Even the boss has to give up its spot if I’m aiming at the chicken. Turn priority off to see all six names at once.</p>
         <PriorityDemo />
-        <p className={cs.prose}>I haven’t tested this in a headset yet. The first thing I’d check is whether the labels flicker in and out when I turn my head, especially around the 15 m cutoff I sketched out.</p>
+      </Section>
+      <Section {...sections[4]} claim="I’d hide the name. I’d keep the warning.">
+        <p className={cs.prose}>When I gave the chicken priority, I lost the boss’s health bar along with its name. I’d mapped out which details mattered on each plate, but once the plates overlapped, my rule treated them as all or nothing.</p>
+        <p className={cs.prose}>If Shellbrr’s coming after me, I can live without knowing he’s uncommon. I’d miss that little crosshair. Next I’d try keeping just the warning above him and see if players can tell who’s attacking them while they’re looking around in VR.</p>
+        <p className={cs.caption}>I explored these rules in Figma and in the browser. I haven’t tested them in a headset yet.</p>
       </Section>
     </CaseStudyLayout>
   )

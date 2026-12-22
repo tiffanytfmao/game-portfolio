@@ -54,3 +54,19 @@
 @media (prefers-reduced-motion:reduce) {
   .slot img { transition:none; }
 }
+
+/* Show the engagement branch at reading size. The link retains the full board. */
+.diagram {
+  display:grid;
+  grid-template-columns: 1fr 1.2fr;
+  align-items:center;
+  gap:28px;
+  margin:0;
+}
+.diagram a { color:var(--cs-ink); text-decoration:underline; text-underline-offset:4px; }
+.branch { aspect-ratio:323/410; overflow:hidden; border-radius:12px; background:white; }
+.branch img { display:block; width:208.7%; max-width:none; transform:translate(-45%, -9%); clip-path:polygon(0 0,100% 0,100% 100%,72% 100%,72% 44%,0 44%); }
+@media(max-width:740px){
+  .diagram { grid-template-columns:1fr; gap:18px; }
+  .branch { width:min(100%,430px); margin:auto; }
+}

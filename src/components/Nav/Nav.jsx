@@ -40,6 +40,7 @@ const WORK_GROUPS = [
     projects: [
       { id: 'hideandsqueak', label: 'Hide & Squeak', star: true },
       { id: 'wonder', label: 'Wonder Workshop', star: true },
+      { id: 'ruffnauts', label: 'Ruffnauts' },
       { id: 'graft',  label: 'Graft!' },
     ],
   },

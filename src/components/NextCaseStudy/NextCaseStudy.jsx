@@ -27,6 +27,15 @@ const PROJECTS = [
     video: asset('wonder workshop assets/gameplay video 2.mp4'),
   },
   {
+    id: 'ruffnauts',
+    title: 'Ruffnauts',
+    description: 'Ten players, ten pets, and a boss. How much can you put above everyone’s head before you lose sight of the game?',
+    tags: ['Game UI', 'Social VR', 'Design Systems'],
+    image: asset('ruffnauts/thumbnail.png'),
+    accent: '#6753BB',
+    accentLight: '#E5E0FF',
+  },
+  {
     id: 'graft',
     title: 'Graft!',
     description: 'I designed the UI and UX for a cozy game about grafting plants that we made at a game jam.',

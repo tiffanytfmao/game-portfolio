@@ -6,6 +6,7 @@ import Palbits from './Palbits'
 import Berky from './Berky'
 import HideAndSqueak from './HideAndSqueak'
 import Nudge from './Nudge'
+import Ruffnauts from './Ruffnauts'
 import Graft from './Graft'
 import LockedCaseStudy, { isLocked } from './LockedCaseStudy'
 import styles from './ProjectCaseStudy.module.css'
@@ -65,6 +66,7 @@ export default function ProjectCaseStudy() {
   if (id === 'berky') return <Berky />
   if (id === 'hideandsqueak') return <HideAndSqueak />
   if (id === 'nudge') return <Nudge />
+  if (id === 'ruffnauts') return <Ruffnauts />
   if (id === 'graft') return <Graft />
   const meta = PROJECT_META[id] ?? {
     title: 'Project',

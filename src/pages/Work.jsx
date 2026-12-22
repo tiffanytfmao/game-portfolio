@@ -58,6 +58,15 @@ const PROJECTS = [
     categories: ['games'],
   },
   {
+    id: 'ruffnauts',
+    title: 'Ruffnauts',
+    description: 'Ten players, ten pets, and a boss. How much can you put above everyone’s head before you lose sight of the game?',
+    tags: ['Game UI', 'Social VR', 'Design Systems'],
+    image: asset('ruffnauts/thumbnail.png'),
+    categories: ['games'],
+    rotate: -1,
+  },
+  {
     id: 'graft',
     video: asset('graft assets/title-designed-hover.mp4'),
     title: 'Graft!',

@@ -1,0 +1,49 @@
+.hero,.example,.demo,.trio,.matrix { max-width:840px; margin:28px 0; }
+.hero { margin:32px 0 62px; }
+.scene { position:relative; aspect-ratio:840/480; overflow:hidden; border-radius:16px; }
+.scene img,.boss { position:absolute; transform:translate(-50%,-50%); height:auto; max-width:none; }
+.scene .back { width:104%; left:50%; top:50%; }
+.scene img:not(.back) { filter:drop-shadow(0 1px 2px #100923aa); }
+.wild { width:31%; left:54%; top:36%; }
+.ring { width:16%; left:54%; top:66%; }
+.left { left:10%; top:27%; width:20%; }
+.boss { left:39%; top:34%; width:5%; aspect-ratio:1; background:url('/ruffnauts/icons.png') left center / auto 100% no-repeat; }
+.pet { width:24%; top:59%; left:25%; }
+.fight { width:24%; top:70%; left:66%; }
+.trio,.demo { background:#222630; color:#fafaff; border-radius:16px; padding:24px; }
+.trio { display:flex; justify-content:space-around; gap:12px; }
+.trio figure { flex:1; margin:0; text-align:center; font-size:15px; }
+.trio img { display:block; width:100%; margin:auto; aspect-ratio:1.8; object-fit:contain; }
+.trio figcaption { margin-top:12px; color:#eceef9; }
+.matrix summary { cursor:pointer; font-weight:500; color:var(--cs-ink); padding:10px 0; }
+.matrix img { width:100%; border-radius:12px; }
+.field { position:relative; aspect-ratio:3.4; margin-bottom:16px; }
+.slot { position:absolute; bottom:0; transform:translateX(-50%); pointer-events:none; }
+.slot img { width:100%; display:block; margin-bottom:12px; transition:opacity .16s; }
+.hidden { opacity:0; }
+.shown { opacity:1; }
+.slot button { display:block; margin:auto; pointer-events:auto; cursor:pointer; font:inherit; width:min(42px,7vw); aspect-ratio:1; color:white; background:#393f50; border:1px solid #838a9e; border-radius:50%; }
+.slot button[aria-pressed=true] { background:#ffce60; color:#291922; border-color:#ffce60; }
+.slot button:hover,.slot button:focus-visible { outline:2px solid white; outline-offset:2px; }
+.controls,.controls label { display:flex; gap:10px; align-items:center; flex-wrap:wrap; justify-content:space-between; }
+.controls,.demo p { font-size:15px; }
+.controls input { cursor:pointer; accent-color:#ffce60; }
+.demo p { margin:14px 0 0; color:#cacedf; }
+@media(max-width:600px){
+ .trio { flex-direction:column; padding:18px; gap:22px; }
+ .trio img { max-width:190px; }
+ .trio figcaption { margin-top:0; }
+ .demo { padding:14px; }
+ .field { aspect-ratio:2.65; }
+ .controls label:first-child { width:100%; }
+ .controls input[type=range]{ min-width:0; flex:1; }
+ .hero { margin-bottom:40px; }
+}
+/* Keep the original gameplay caption outside the hero crop. */
+.hero .scene { aspect-ratio:840/384; }
+.hero .back { top:61%; }
+.hero .wild { top:38%; }
+.hero .ring { top:81%; }
+@media (prefers-reduced-motion:reduce) {
+  .slot img { transition:none; }
+}

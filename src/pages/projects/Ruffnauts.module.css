@@ -11,10 +11,16 @@
 .pet { width:24%; top:59%; left:25%; }
 .fight { width:24%; top:70%; left:66%; }
 .trio,.demo { background:#222630; color:#fafaff; border-radius:16px; padding:24px; }
-.trio { display:flex; justify-content:space-around; gap:12px; }
-.trio figure { flex:1; margin:0; text-align:center; font-size:15px; }
-.trio img { display:block; width:100%; margin:auto; aspect-ratio:1.8; object-fit:contain; }
-.trio figcaption { margin-top:12px; color:#eceef9; }
+.pair { display:grid; grid-template-columns:1.1fr 1fr 1fr; align-items:center; gap:18px; padding:18px 0; }
+.pair:first-child { padding-top:0; }
+.pair:last-child { padding-bottom:0; }
+.pair + .pair { border-top:1px solid #ffffff24; }
+.context strong { font-size:18px; font-weight:600; }
+.context p { color:#cdd2df; font-size:15px; line-height:1.45; margin:5px 0 0; }
+.pair figure { margin:0; text-align:center; }
+.pair img { display:block; width:100%; aspect-ratio:1.7; object-fit:contain; }
+.pair figcaption { font-size:14px; color:#e0e4ef; }
+.pair:last-child figure:last-child figcaption { color:#ffcf68; }
 .matrix summary { cursor:pointer; font-weight:500; color:var(--cs-ink); padding:10px 0; }
 .matrix img { width:100%; border-radius:12px; }
 .field { position:relative; aspect-ratio:3.4; margin-bottom:16px; }
@@ -30,9 +36,10 @@
 .controls input { cursor:pointer; accent-color:#ffce60; }
 .demo p { margin:14px 0 0; color:#cacedf; }
 @media(max-width:600px){
- .trio { flex-direction:column; padding:18px; gap:22px; }
- .trio img { max-width:190px; }
- .trio figcaption { margin-top:0; }
+ .trio { padding:16px; }
+ .pair { grid-template-columns:1fr 1fr; gap:12px 4px; align-items:end; }
+ .context { grid-column:1/-1; }
+ .pair figcaption { font-size:12px; }
  .demo { padding:14px; }
  .field { aspect-ratio:2.65; }
  .controls label:first-child { width:100%; }

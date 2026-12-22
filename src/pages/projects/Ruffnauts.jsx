@@ -13,7 +13,7 @@ const sections = [
 const meta = [
   { label: 'Role', value: 'Game UI & UX designer' },
   { label: 'Platform', value: 'Social VR · Meta Quest' },
-  { label: 'Project', value: 'Nameplate redesign concept' },
+  { label: 'Design challenge', value: 'Vinci Games' },
 ]
 
 // FigJam order after the current target. All positions are measured from
@@ -75,17 +75,25 @@ export default function Ruffnauts() {
       <figure className={r.hero}>
         <div className={r.scene}>
           <img className={r.back} src={src('arena')} alt="Shellbrr in the Ruffnauts shop plaza" />
-          <img className={r.wild} src={src(505)} alt="Level 18 Shellbrr with rarity, combat icons and health" />
-          <img className={r.ring} src={src('ring')} alt="Target ring around Shellbrr" />
+          <img className={r.wild} src={src(505)} alt="A crosshair beside level 18 shows that wild Shellbrr is targeting me" />
+          <img className={r.ring} src={src('ring')} alt="The ring around Shellbrr shows I’ve targeted him too" />
         </div>
-        <figcaption className={cs.caption}>My nameplate designs over screenshots from Ruffnauts.</figcaption>
+        <figcaption className={cs.caption}>We’re targeting each other. The little crosshair next to Lv 18 means Shellbrr is targeting me. The ring around him means I’m targeting him.</figcaption>
       </figure>
-      <Section {...sections[0]} claim="Same little guy. Very different things I need to know.">
-        <p className={cs.prose}>In Ruffnauts, you run around tiny planets catching creatures with your friends. If Shellbrr is mine, I just want to find him. If he’s yours, I want to know whose he is. If he’s about to fight me, I’d really like to know his level.</p>
+      <Section {...sections[0]} claim="Wait, is that my Shellbrr or is he trying to fight me?">
+        <p className={cs.prose}>Vinci Games challenged me to redesign the creature nameplates in Ruffnauts, their open-world VR game. When I’m out catching creatures with friends, I want to know two things at a glance. Whose pet is that? And is it coming for me?</p>
         <div className={r.trio}>
-          {[[523, 'My pet', 'Gold paw and name'], [520, 'Your pet', 'Owner, name and rarity'], [505, 'Wild · in combat', 'Level, rarity, combat icons and health']].map(([id, label, alt]) =>
-            <figure key={id}><img loading="lazy" src={src(id)} alt={alt} /><figcaption>{label}</figcaption></figure>
-          )}
+          {[
+            ['My pet', 523, 524, 'The gold paw tells me he’s mine. Once he’s fighting, I can keep an eye on his health.'],
+            ['A party member’s pet', 520, 521, 'I can see who he belongs to. In a fight, I get his level too.'],
+            ['Wild Shellbrr', 512, 505, 'Now he’s targeting me. The crosshair tells me I’m in trouble, and the red bar shows how much health he has left.'],
+          ].map(([label, explore, combat, note]) => (
+            <div className={r.pair} key={label}>
+              <div className={r.context}><strong>{label}</strong><p>{note}</p></div>
+              <figure><figcaption>Exploring</figcaption><img loading="lazy" src={src(explore)} alt={label + ' while exploring'} /></figure>
+              <figure><figcaption>{combat === 505 ? 'In combat · targeting me' : 'In combat'}</figcaption><img loading="lazy" src={src(combat)} alt={combat === 505 ? 'Wild Shellbrr in combat targeting me, with a crosshair, combat icons and health bar' : label + ' in combat'} /></figure>
+            </div>
+          ))}
         </div>
         <p className={cs.prose}>I kept wild creatures unlabeled from far away. Bosses got the opposite treatment. A little pink marker gives everyone a place to meet up, even when the boss is behind a wall.</p>
       </Section>
@@ -97,7 +105,7 @@ export default function Ruffnauts() {
             <img className={r.left} src={src(512)} alt="A nearby wild Shellbrr" />
             <span className={r.boss} role="img" aria-label="Distant boss marker" />
             <img className={r.pet} src={src(524)} alt="My pet and its health bar" />
-            <img className={r.fight} src={src(505)} alt="A wild Shellbrr in combat" />
+            <img className={r.fight} src={src(505)} alt="A wild Shellbrr in combat targeting me" />
           </div>
           <figcaption className={cs.caption}>The target gets first dibs, followed by bosses, wild creatures in combat, my pet, friendly pets, other wild creatures and finally critters.</figcaption>
         </figure>
@@ -107,7 +115,7 @@ export default function Ruffnauts() {
         </details>
       </Section>
       <Section {...sections[2]} claim="What if I’m aiming at the chicken?">
-        <p className={cs.prose}>Try picking 6. Even the boss has to give up its spot if I’m aiming at the chicken. Turn priority off to see all six names at once.</p>
+        <p className={cs.prose}>After the challenge, I built this demo to try out my priority rules. Pick 6. Even the boss has to give up its spot if I’m aiming at the chicken. Turn priority off to see all six names at once.</p>
         <PriorityDemo />
         <p className={cs.prose}>I haven’t tested this in a headset yet. The first thing I’d check is whether the labels flicker in and out when I turn my head, especially around the 15 m cutoff I sketched out.</p>
       </Section>

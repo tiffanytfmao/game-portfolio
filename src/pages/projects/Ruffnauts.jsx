@@ -9,12 +9,12 @@ const sections = [
   { id: 'encounter', label: 'Meet Shellbrr' },
   { id: 'mapping', label: 'Mapping the encounter' },
   { id: 'crowd', label: 'A crowded planet' },
-  { id: 'try', label: 'Try it' },
+  { id: 'try', label: 'Overlap rules' },
 ]
 const meta = [
   { label: 'Role', value: 'Game UI & UX designer' },
   { label: 'Platform', value: 'Social VR · Meta Quest' },
-  { label: 'Design challenge', value: 'Vinci Games' },
+  { label: 'Design challenge', value: 'Vinci Games · 5-hour limit' },
 ]
 
 // FigJam order after the current target. All positions are measured from
@@ -69,6 +69,56 @@ function PriorityDemo() {
   )
 }
 
+const pets = [
+  ['My pet', 523, 524, 'Gold paw', 'Health bar'],
+  ['Party pet', 520, 521, 'Owner and rarity', 'Level added'],
+  ['Wild', 512, 505, 'Level and rarity', 'Targeting me'],
+]
+
+function Nameplates() {
+  const [combat, setCombat] = useState(true)
+  return (
+    <figure className={r.trio}>
+      <div className={r.switcher} role="group" aria-label="Compare Shellbrr’s nameplates">
+        <button aria-pressed={!combat} onClick={() => setCombat(false)}>Exploring</button>
+        <button aria-pressed={combat} onClick={() => setCombat(true)}>In combat</button>
+      </div>
+      <div className={r.plates} aria-live="polite">
+        {pets.map(([owner, idle, fighting, exploreCue, combatCue]) => (
+          <figure key={owner}>
+            <img src={src(combat ? fighting : idle)} alt={owner + ' Shellbrr'} />
+            <figcaption>{owner}<span>{combat ? combatCue : exploreCue}</span></figcaption>
+          </figure>
+        ))}
+      </div>
+    </figure>
+  )
+}
+
+function CrowdComparison() {
+  const [dense, setDense] = useState(false)
+  return (
+    <figure className={r.example}>
+      <div className={r.switcher} role="group" aria-label="Compare nameplate density">
+        {['By context', 'Full details'].map((label, i) => (
+          <button key={label} aria-pressed={dense === Boolean(i)} onClick={() => setDense(Boolean(i))}>{label}</button>
+        ))}
+      </div>
+      <div className={r.scene}>
+        <img className={r.back} loading="lazy" src={src('crowd')} alt="Friends and creatures sharing the plaza" />
+        <img className={r.left} src={src(dense ? 505 : 512)} alt="A nearby wild Shellbrr" />
+        {dense ? <img className={r.fullBoss} src={src(515)} alt="Full boss nameplate" />
+          : <span className={r.boss} role="img" aria-label="Distant boss marker" />}
+        <span className={r.pet} role="img" aria-label="My pet’s distant paw marker" />
+        <img className={r.fight} src={src(505)} alt="A wild Shellbrr in combat targeting me" />
+      </div>
+      <figcaption className={cs.caption} aria-live="polite">Density study using my designs. {dense
+        ? 'What if the distant boss and idle Shellbrr showed combat details too?'
+        : 'Only the Shellbrr coming after me needs a health bar here.'}</figcaption>
+    </figure>
+  )
+}
+
 export default function Ruffnauts() {
   return (
     <CaseStudyLayout id="ruffnauts" layout="single" variant="warm" breadcrumbLabel="Ruffnauts"
@@ -82,27 +132,27 @@ export default function Ruffnauts() {
         <figcaption className={cs.caption}>We’re targeting each other. The little crosshair next to Lv 18 means Shellbrr is targeting me. The ring around him means I’m targeting him.</figcaption>
       </figure>
       <Section {...sections[0]} claim="Wait, is that my Shellbrr or is he trying to fight me?">
-        <p className={cs.prose}>Vinci Games challenged me to redesign the creature nameplates in Ruffnauts, their open-world VR game. When I’m out catching creatures with friends, I want to know two things at a glance. Whose pet is that? And is it coming for me?</p>
-        <div className={r.trio}>
-          {[
-            ['My pet', 523, 524, 'The gold paw tells me he’s mine. Once he’s fighting, I can keep an eye on his health.'],
-            ['A party member’s pet', 520, 521, 'I can see who he belongs to. In a fight, I get his level too.'],
-            ['Wild Shellbrr', 512, 505, 'Now he’s targeting me. The crosshair tells me I’m in trouble, and the red bar shows how much health he has left.'],
-          ].map(([label, explore, combat, note]) => (
-            <div className={r.pair} key={label}>
-              <div className={r.context}><strong>{label}</strong><p>{note}</p></div>
-              <figure><figcaption>Exploring</figcaption><img loading="lazy" src={src(explore)} alt={label + ' while exploring'} /></figure>
-              <figure><figcaption>{combat === 505 ? 'In combat · targeting me' : 'In combat'}</figcaption><img loading="lazy" src={src(combat)} alt={combat === 505 ? 'Wild Shellbrr in combat targeting me, with a crosshair, combat icons and health bar' : label + ' in combat'} /></figure>
-            </div>
-          ))}
-        </div>
-        <p className={cs.prose}>I kept wild creatures unlabeled from far away. Bosses got the opposite treatment. A little pink marker gives everyone a place to meet up, even when the boss is behind a wall.</p>
+        <p className={cs.prose}>Vinci Games asked me to redesign the nameplates in Ruffnauts, an open-world VR game for kids. Picture riding past two friends and their pets, three wild creatures and a boss off in the distance. How much can you read before you’ve ridden right past them?</p>
+        <p className={cs.prose}>The original plate had eight things on it. Owner, pet name, rarity, HP, XP, level, class and affinity. I started with my own pet. I know who owns him. A gold paw and his name are plenty.</p>
+        <Nameplates />
       </Section>
       <Section {...sections[1]} claim="Who’s targeting whom?">
+        <div className={r.sequence}>
+          {['Far away', 'Nearby', 'He targets me', 'I target him too'].map((label, i) => (
+            <figure key={label}>
+              <div className={r.scene}>
+                <img loading="lazy" className={r.back} src={src('arena')} alt="" />
+                {i > 0 && <img className={r.wild} src={src(i === 1 ? 512 : 505)} alt={i === 1 ? 'Level and rarity' : 'Crosshair, class, affinity and health added'} />}
+                {i === 3 && <img className={r.ring} src={src('ring')} alt="Target ring added" />}
+              </div>
+              <figcaption>{label}</figcaption>
+            </figure>
+          ))}
+        </div>
         <figure className={r.diagram}>
           <figcaption>
             <p className={cs.prose}>I got stuck on what “in combat” actually meant. My pet could be attacking Shellbrr. Shellbrr could be coming after me. Or both could be happening at once.</p>
-            <p className={cs.prose}>I mapped those paths separately. That’s how I landed on two cues you can see at the same time. The ring belongs to my aim. The crosshair belongs to his.</p>
+            <p className={cs.prose}>If I switch targets, my ring can disappear. His crosshair needs to stay as long as he’s after me.</p>
             <a href={src('diagram')} target="_blank" rel="noreferrer">Open the full FigJam diagram ↗</a>
           </figcaption>
           <div className={r.branch}>
@@ -111,25 +161,22 @@ export default function Ruffnauts() {
         </figure>
       </Section>
       <Section {...sections[2]} claim="And then everyone shows up.">
-        <p className={cs.prose}>Ten players can bring ten pets. Add a few wild ones and suddenly I’m reading a wall of names. I drew out who gets to keep their label when two overlap.</p>
-        <figure className={r.example}>
-          <div className={r.scene}>
-            <img className={r.back} loading="lazy" src={src('crowd')} alt="Friends and creatures sharing the plaza" />
-            <img className={r.left} src={src(512)} alt="A nearby wild Shellbrr" />
-            <span className={r.boss} role="img" aria-label="Distant boss marker" />
-            <img className={r.pet} src={src(524)} alt="My pet and its health bar" />
-            <img className={r.fight} src={src(505)} alt="A wild Shellbrr in combat targeting me" />
-          </div>
-          <figcaption className={cs.caption}>The target gets first dibs, followed by bosses, wild creatures in combat, my pet, friendly pets, other wild creatures and finally critters.</figcaption>
+        <p className={cs.prose}>Up to ten people can play together. If I’m trying to meet my friends at the boss, I still need to find it from across the map. A wild Shellbrr that far away can wait.</p>
+        <CrowdComparison />
+        <p className={cs.prose}>I’d keep the pink boss marker visible through walls. For other creatures, I’d dim an obstructed label to half opacity so I can tell there’s something between us.</p>
+        <figure className={r.matrix}>
+          <a href={src('system')} target="_blank" rel="noreferrer"><img loading="lazy" src={src('system')} alt="Five creature types across distance, exploration, combat and targeting, with boss, party, water, tank and ownership icons. Open full size." /></a>
+          <figcaption className={cs.caption}>At a distance, my pet and my friends’ pets get markers. Wild creatures and critters disappear from the UI.</figcaption>
         </figure>
-        <p className={cs.prose}>I kept each name directly above its creature. I’d rather lose a chicken’s name for a second than accidentally give it the boss’s health bar.</p>
-        <details className={r.matrix}><summary>See all five creature types and their states</summary>
-          <a href={src('system')} target="_blank" rel="noreferrer"><img loading="lazy" src={src('system')} alt="Original Figma matrix of distant, exploring, engaged and targeted states. Open full size." /></a>
-        </details>
       </Section>
       <Section {...sections[3]} claim="What if I’m aiming at the chicken?">
-        <p className={cs.prose}>After the challenge, I built this demo to try out my priority rules. Pick 6. Even the boss has to give up its spot if I’m aiming at the chicken. Turn priority off to see all six names at once.</p>
-        <PriorityDemo />
+        <p className={cs.prose}>I’d rather lose a chicken’s name for a second than accidentally give it the boss’s health bar. So I kept labels anchored to their creatures. When two overlap, the boss wins. Unless I’m aiming at the chicken.</p>
+        <details className={r.matrix}>
+          <summary>Try the overlap rules</summary>
+          <p className={cs.prose}>I built this demo after the challenge. Pick 6 to target the chicken.</p>
+          <PriorityDemo />
+          <p className={cs.caption}>First dibs go to my target, then bosses, wild creatures in combat, my pet, party pets, other wild creatures and finally critters.</p>
+        </details>
         <p className={cs.prose}>I haven’t tested this in a headset yet. The first thing I’d check is whether the labels flicker in and out when I turn my head, especially around the 15 m cutoff I sketched out.</p>
       </Section>
     </CaseStudyLayout>

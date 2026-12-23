@@ -8,19 +8,9 @@
 .ring { width:16%; left:54%; top:66%; }
 .left { left:10%; top:27%; width:20%; }
 .boss { left:39%; top:34%; width:5%; aspect-ratio:1; background:url('/ruffnauts/icons.png') left center / auto 100% no-repeat; }
-.pet { width:24%; top:59%; left:25%; }
+.pet { position:absolute; transform:translate(-50%,-50%); width:5%; aspect-ratio:1; top:59%; left:37%; background:url("/ruffnauts/icons.png") right center / auto 100% no-repeat; }
 .fight { width:24%; top:70%; left:66%; }
-.trio,.demo { background:#222630; color:#fafaff; border-radius:16px; padding:24px; }
-.pair { display:grid; grid-template-columns:1.1fr 1fr 1fr; align-items:center; gap:18px; padding:18px 0; }
-.pair:first-child { padding-top:0; }
-.pair:last-child { padding-bottom:0; }
-.pair + .pair { border-top:1px solid #ffffff24; }
-.context strong { font-size:18px; font-weight:600; }
-.context p { color:#cdd2df; font-size:15px; line-height:1.45; margin:5px 0 0; }
-.pair figure { margin:0; text-align:center; }
-.pair img { display:block; width:100%; aspect-ratio:1.7; object-fit:contain; }
-.pair figcaption { font-size:14px; color:#e0e4ef; }
-.pair:last-child figure:last-child figcaption { color:#ffcf68; }
+.demo { background:#222630; color:#fafaff; border-radius:16px; padding:24px; }
 .matrix summary { cursor:pointer; font-weight:500; color:var(--cs-ink); padding:10px 0; }
 .matrix img { width:100%; border-radius:12px; }
 .field { position:relative; aspect-ratio:3.4; margin-bottom:16px; }
@@ -36,21 +26,12 @@
 .controls input { cursor:pointer; accent-color:#ffce60; }
 .demo p { margin:14px 0 0; color:#cacedf; }
 @media(max-width:600px){
- .trio { padding:16px; }
- .pair { grid-template-columns:1fr 1fr; gap:12px 4px; align-items:end; }
- .context { grid-column:1/-1; }
- .pair figcaption { font-size:12px; }
  .demo { padding:14px; }
  .field { aspect-ratio:2.65; }
  .controls label:first-child { width:100%; }
  .controls input[type=range]{ min-width:0; flex:1; }
  .hero { margin-bottom:40px; }
 }
-/* Keep the original gameplay caption outside the hero crop. */
-.hero .scene { aspect-ratio:840/384; }
-.hero .back { top:61%; }
-.hero .wild { top:38%; }
-.hero .ring { top:81%; }
 @media (prefers-reduced-motion:reduce) {
   .slot img { transition:none; }
 }
@@ -70,3 +51,52 @@
   .diagram { grid-template-columns:1fr; gap:18px; }
   .branch { width:min(100%,430px); margin:auto; }
 }
+.hero .scene { aspect-ratio:2; }
+.hero .back { width:182%; left:42%; top:39%; }
+.hero .wild { width:39%; left:50%; top:30%; }
+.hero .ring { width:23%; left:50%; top:72%; }
+.fullBoss { left:39%; top:24%; width:34%; }
+.switcher { display:flex; gap:4px; margin:0 auto 14px; width:fit-content; padding:4px; border-radius:28px; background:#222630; }
+.switcher button { cursor:pointer; font:inherit; font-size:15px; color:white; border:none; background:none; border-radius:24px; padding:8px 14px; }
+.switcher button[aria-pressed=true] { color:#222630; background:#ffce60; }
+.sequence { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin:24px 0 32px; }
+.sequence figure { margin:0; text-align:center; font-size:15px; color:var(--cs-ink); }
+.sequence .scene { aspect-ratio:1; margin-bottom:8px; }
+.sequence .back { width:365%; left:34%; top:39%; }
+.sequence figure:first-child .back { width:258%; left:39%; top:51%; }
+.sequence .wild { width:83%; top:30%; left:50%; }
+.sequence .ring { width:47%; top:72%; left:50%; }
+@media(max-width:740px) {
+  .sequence { grid-template-columns:repeat(2,1fr); }
+}
+
+.trio {
+  container-type:inline-size;
+  background:radial-gradient(ellipse at 50% 120%, #563e83, transparent 74%),
+             linear-gradient(120deg,#191b3a,#262649 60%,#13253f);
+  color:white;
+  padding:26px 5%;
+  border-radius:18px;
+}
+.trio .switcher { background:#10132999; margin-bottom:22px; }
+.trio button { min-height:40px; padding-inline:20px; }
+.trio button:hover { color:#ffce60; }
+.trio button[aria-pressed=true] { color:#291922; }
+.plates { display:grid; grid-template-columns:repeat(3,1fr); gap:5%; }
+.plates figure { margin:0; text-align:center; }
+.plates img { display:block; width:100%; aspect-ratio:1.45; object-fit:contain; }
+.plates figcaption { margin-top:12px; font-size:17px; font-weight:600; }
+.plates span { display:block; font-size:14px; font-weight:400; color:#dddaf6; margin-top:3px; }
+@container (max-width:540px) {
+  .plates { grid-template-columns:1fr; gap:12px; }
+  .plates figure { display:grid; grid-template-columns:39% 61%; align-items:center; }
+  .plates figcaption { grid-area:1/1; margin:0; text-align:left; }
+  .plates img { max-width:215px; justify-self:center; }
+  .trio button { padding-inline:12px; }
+}
+@media(max-width:900px) {
+  [data-page="ruffnauts"] > a:first-child { position:absolute; }
+}
+/* Align the names despite different amounts of stat text in each export. */
+.plates figure:first-child img { transform:translateY(-10%); }
+.plates figure:last-child img { transform:translateY(4%); }
